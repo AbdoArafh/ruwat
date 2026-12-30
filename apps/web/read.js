@@ -36,9 +36,8 @@ function showT(){document.querySelectorAll('.tb').forEach(e=>{const h=rowT(bookT
 const textRow=()=>`<button class="set go" id="txRow"><p>${t('texts')}<small>${S.texts.length&&TX.length?[...chosenT(),...S.texts.includes('words')?[bookT('words')]:[]].map(b=>b[S.ar?'ar':'en']).join(S.ar?'، ':', '):t('textsS')}</small></p>${svg('down')}</button>`;
 app.addEventListener('click',e=>{const g=e.target.closest('[data-get]'),d=e.target.closest('[data-del]');if(g){const b=g.dataset.get;if(g.closest('#sRead')&&b!=='words')S.text=b;takeT([b]);if(READ.on)readAll(1)}else if(d)dropT(d.dataset.del);else{const a=e.target.closest('.sheet [data-all]');if(a&&TX.length&&!a.closest('#sFind'))askAll(a.dataset.all)}});
 // one tap would start about 20 MB, so this one asks first
-const ask=$('ask');let askL='';function askAll(g){askL=g;const l=restT(g);ask.dir=S.ar?'rtl':'ltr';ask.innerHTML=`<h2 id="askH">${t(g?'askAll_'+g:'askAll')}</h2><p>${t('askAllS').replace('#',loc(l.length)).replace('#',mb(l.reduce((n,b)=>n+sizeT(b),0)))}</p><div><button value="no">${t('cancel')}</button><button class="act" value="yes" autofocus>${t('offGet')}</button></div>`;ask.showModal()}
-ask.onclick=e=>{const b=e.target.closest('button');if(b||e.target===ask){ask.close();if(b?.value==='yes')takeT(chosenLast())}};
-const chosenLast=()=>askL?TX.filter(b=>b.lang===askL).map(b=>b.id):[...grouped().flatMap(([,l])=>l).map(b=>b.id),'words'];
+function askAll(g){const l=restT(g);askBox(t(g?'askAll_'+g:'askAll'),t('askAllS').replace('#',loc(l.length)).replace('#',mb(l.reduce((n,b)=>n+sizeT(b),0))),t('cancel'),t('offGet'),()=>takeT(chosenLast(g)))}
+const chosenLast=g=>g?TX.filter(b=>b.lang===g).map(b=>b.id):[...grouped().flatMap(([,l])=>l).map(b=>b.id),'words'];
 
 // ---- the reading sheet ----
 // From the bottom, so the page and its ayah stay in sight. On a wide screen it stands beside the ayah instead.

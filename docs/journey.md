@@ -187,6 +187,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![«شاء» before and after in the five places](pictures/shaa.png)
 
+## 20. Installing the app
+
+- **The problem:** the button for adding the app to the home screen was small, deep in Settings, and missing in browsers that make no offer themselves.
+- **What was chosen:** the app asks once, when the reader has turned three pages and rests on one, never over an open panel. "Not now" is final.
+- **In Settings:** an Install button stays until the app is installed. Where the browser has no install window, as on iPhone, the row says which menu to use.
+- **Limit:** only the browser can install. Chrome on Android opens its own window after the tap; Safari on iPhone gives apps no way to ask.
+- **Checked:** 16 checks in desktop Chromium with a stand-in for the browser's offer. Not yet on a real phone.
+
+![The question, in Arabic and English, and the button in Settings](pictures/install.png)
+
 ## Numbers for posts
 
 | | |
