@@ -1,13 +1,20 @@
 {
-  "remove": [
+  "move": [
     {
       "book": 9,
       "page": 489,
-      "x": 329,
-      "y": 5462,
       "shape": "00ed01d140021e9da2c9015ba5d7b6e2",
-      "what": "A kasra standing alone after the marker of 42:52",
-      "why": "Its word, 42:53 صراط, is at the start of the next line; the PDF left the mark behind",
+      "from": [
+        329,
+        5462
+      ],
+      "to": [
+        16052,
+        7256
+      ],
+      "before": "4ad67090826e6f0e655a6e7bed12cfa7",
+      "what": "The kasra of صراط in 42:53",
+      "why": "The PDF has the word at the start of the fourth line but left its kasra at the end of the third, where Hafs has the word. The other mushafs print the kasra at exactly this place in the word, and the King Fahd Complex text of Shubah has it",
       "approved": "project owner, December 2026"
     }
   ]
