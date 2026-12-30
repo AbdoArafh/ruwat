@@ -32,9 +32,6 @@ SAME = [((40,), (270,)), ((118,), (332,)), ((135,), (419,)), ((280, 194), (383,)
         ((550, 74), (770,)), ((33,), (71,)), ((2, 49), (60, 422)), ((179,), (60, 508)), ((139,), (33,)), ((478,), (681,)),
         ((9,), (50,)), ((5,), (76,)), ((0,), (5,)), ((35,), (14,))]
 Bag = collections.Counter
-# The Hafs page has a fatha on this word (duni, 33:17) where the other mushafs and the published text have a kasra.
-# It is left out when learning what is alike.
-LEAVE = {(33, 17, 19)}
 
 
 def load(book):
@@ -128,7 +125,7 @@ def widths(drawn, text):
     """Changes of letters that do not change the word: learned from words Hafs spells the same and draws in more than one way."""
     ways = collections.defaultdict(Bag)
     for (s, n, i), w in drawn.items():
-        if (s, n) not in HAND and (s, n, i) not in LEAVE:
+        if (s, n) not in HAND:
             ways[text[s, n][i]][w] += 1
     seen = Bag()
     for w in ways.values():

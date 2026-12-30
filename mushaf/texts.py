@@ -113,6 +113,21 @@ def words():
            join word_content_irab i using (surahNo, ayahNo, wordNo) join word_content_sarf f using (surahNo, ayahNo, wordNo)
            join word_statistics w using (surahNo, ayahNo, wordNo) where surahNo=43 and ayahNo=20 and wordNo=3"""
     lacks.insert(2, [*db.execute(q).fetchone(), moved[4], ""])
+    # 40 notes say that some readers have imala in the present tense (yasha', nasha'...). No reader has: it is only in the
+    # past, sha'a, and the mushafs draw it so. Found by the notes themselves, confirmed by the project owner. Only the claim
+    # is taken out; nothing is put in.
+    wrong = 0
+    for (s, a), words in got.items():
+        spelled = [w for w, in db.execute("select wordText from word_statistics where surahNo=? and ayahNo=? order by wordNo", (s, a))]
+        for w, note in zip(spelled, words, strict=True):
+            if re.fullmatch("[ينتأ]شاء(ون)?", re.sub(r"[^\u0621-\u064a]", "", w)) and "إمال" in note[4]:
+                stop, *rest = note[4].split("\n#")
+                stop = re.sub(r"@[^@/]*/ ?قرأ بالإمالة، مع تحقيق الهمزة\.\s*", "", stop)
+                stop = stop.replace("قرأ بالإمالة مع تحقيق", "قرأ بتحقيق").replace("قرؤوا بالفتح مع تحقيق", "قرؤوا بتحقيق")
+                note[4] = "\n#".join([stop, *rest])
+                assert "إمال" not in note[4] and "الفتح" not in stop, (s, a, note[4])
+                wrong += 1
+    assert wrong == 40, (wrong, "the source changed")
     assert sum(map(len, got.values())) == 77432 and all(got.values())
     return [got[k] for k in AYAT]
 

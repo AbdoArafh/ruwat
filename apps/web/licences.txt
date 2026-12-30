@@ -4,7 +4,8 @@ Changes: cut into small files; web page codes and empty lines taken out; footnot
 The ends of four passages of Al-Baghawi (4:43, 17:4, 18:10, 33:9), missing in that database, are from
 https://github.com/spa5k/tafsir_api.
 Word by word: meaning, grammar, form, root and qiraat notes, from the same database. One note stored under the wrong
-ayah (50:35) was moved to its place (43:20).
+ayah (50:35) was moved to its place (43:20). A mistaken mention of imala was taken out of 40 notes on the present
+tense of the verb sha'a.
 
 English translations: QuranEnc.com, unchanged, with their version numbers shown in the app.
 Noor International Center (Saheeh International); Rowwad Translation Center;

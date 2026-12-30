@@ -79,5 +79,41 @@
       "why": "It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place",
       "approved": "project owner, December 2026"
     }
+  ],
+  "replace": [
+    {
+      "book": 10,
+      "page": 420,
+      "at": [
+        1452,
+        5390
+      ],
+      "shape": "9ea1c56da40b5fc8820220d90693ef33",
+      "with": "196f8023e5a9fb7e2325072546dba840",
+      "letter": "247694c3e975a1af1dcc93c825be3cd2",
+      "what": "The fatha of دون in 33:17 becomes a kasra",
+      "why": "A misprint. All the other mushafs and the King Fahd Complex text of Hafs have a kasra. The kasra is the shape this mushaf uses under the same letter, at the same place",
+      "approved": "project owner, December 2026"
+    }
+  ],
+  "ayah_end": [
+    {
+      "book": 6,
+      "page": 182,
+      "model": 5,
+      "lines": [
+        7,
+        14
+      ],
+      "numbers": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "what": "In surah 8, ayah 43 now begins after the first كان مفعولا, not the second, and the markers up to 45 follow",
+      "why": "Al-Duri, the other narrator from Abu Amr, has the marker after the first, and so does the published ayah count. The words take the places they have on the same page of al-Duri; their shapes and colours stay those of al-Susi",
+      "approved": "project owner, December 2026"
+    }
   ]
 }

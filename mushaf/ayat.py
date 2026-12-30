@@ -181,11 +181,6 @@ def main():
     with Pool() as pool:
         jobs = [(b, text[b], counts[b], hafs_text) for b in m.books]
         for book, ends, notes, low in pool.imap(match, jobs):
-            if book == 6:
-                # In 8:42 and 8:44 the words before the extra marker are the same, and the published count has it in
-                # the first. This mushaf prints it in the second. The map follows what is printed.
-                k = next(k for k in ends if int(k) == 8)
-                ends[k] = {{42: 44}.get(int(a), int(a)): v for a, v in ends[k].items()}
             result[book] = {"pages": [len(r[book][1]) for r in pages], "ends": ends}
             weak += low
             print(book, len(text[book]), "ayat", *notes, flush=True)

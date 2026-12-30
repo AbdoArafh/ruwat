@@ -44,7 +44,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
    - Built, except the books. Al-Mawsuah al-Quraniyyah opens at the ayah on [tafsir.app](https://tafsir.app) through a link; its text is not in this repository until its publisher or heirs allow it. Al-Mudih is still to be checked.
-   - For the owner to review in the printed mushafs: the fatha of دون in Hafs 33:17, and the place of ayah number 45 in As-Susi, surah 8.
+   - For review: in 41 of 56 places, the notes on «شاء» do not mention the imala that the mushafs draw. Three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.

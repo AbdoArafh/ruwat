@@ -43,6 +43,8 @@ These follow the source files, checked against the label inside each PDF. Qalun 
 
 It also lists five stray dots that belong to no letter. The PDFs use that shape nowhere else, and it is left out.
 
+Two more corrections are listed there: a kasra for a misprinted fatha in 33:17 of Hafs (page 420), and an ayah marker of al-Susi, surah 8 (page 182). Moving the marker moves the words after it to the places they have in al-Duri. `verify.py` shows both pages as different.
+
 ## Ayah ends
 
 `ayat.py` makes `shared/ayat.json`: how many ayat end on each page of each mushaf, and how each riwayah's ayah ends differ from Hafs. It stops if the printed numbers do not run 1, 2, 3... in every surah, or if the letters before the markers do not match Hafs. Run it again whenever the mushaf file changes.
