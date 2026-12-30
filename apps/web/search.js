@@ -77,12 +77,14 @@ function findSheet(){const e=$('sFind');if(!e.firstChild){const F=FIND,opt=(v,l)
   field().oninput=()=>{F.q=field().value;later_()};$('qX').onclick=()=>{field().value=F.q='';field().focus();run()};
   field().onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const f=$('found').querySelector('[data-n],[data-i]');f?.click()}else if(ev.key==='ArrowDown'){ev.preventDefault();$('found').querySelector('button')?.focus()}};
   $('found').onscroll=more;$('found').onclick=chosen;$('found').onkeydown=ev=>{const d={ArrowDown:1,ArrowUp:-1}[ev.key];if(!d)return;ev.preventDefault();const l=[...$('found').querySelectorAll('button')],i=l.indexOf(document.activeElement)+d;i<0?field().focus():l[i]?.focus()}}
+  // the same search again keeps its place in the list
+  const same=[F_(),IX2].join();if(IX2&&FIND.last===same)return;
   IX2?run():(run(),indexed().then(x=>{IX2=x;run()}).catch(()=>{IX=null;$('found').innerHTML=`<p class="say">${t('fail')}</p>`}));if(!FIND.q)setTimeout(()=>field().focus({preventScroll:true}),60)}
 let findT=0;const later_=()=>{FIND.tab=0;FIND.wide=false;clearTimeout(findT);findT=setTimeout(run,90)};
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),said=(k,...v)=>t(k).replace(/#/g,()=>v.shift());
 const ayatN=n=>S.ar?n===1?'آية واحدة':n===2?'آيتان':`${num(n)} ${n%100>2&&n%100<11?'آيات':'آية'}`:`${n} ${n===1?'ayah':'ayat'}`;
 const span=(b,o,e)=>{const x=ayatOf(b).all,a=x[o],n=INDEX[a.s-1];return`${n[S.ar?0:1]} ${loc(a.n)}${e>o?'–'+loc(x[e].n):''}`};
-let RES=null,drawer=null;
+let RES=null,drawer=null;const F_=()=>[S.riw,S.theme,S.colour,S.alike,S.ar,FIND.q,FIND.tab].join();
 function run(){const F=FIND,box=$('found');if(!box)return;$('qX').hidden=!F.q;for(const i of['fPlace','fScope','fDiffers','fWith','fWithout'])$(i).parentNode.classList.toggle('on',!!$(i).value);drawer?.disconnect();F.shown=0;F.hits=[];const names=named(F.q);let h='';
   RES=IX2&&answer();scopes();
   const row=(x,i)=>x.p?`<button class="row" data-n="${i}"><b class="no"></b><span>${t('page')} ${loc(x.p)}</span><i></i></button>`:`<button class="row" data-n="${i}"><b class="no" style="font-weight:400">${S.ar?'\u06dd'+num(x.s):x.s}</b><span>${S.ar?`<i class="ar">${INDEX[x.s-1][0]}</i>`:INDEX[x.s-1][1]}</span><i class="ref">${x.a?`${t('ayah')} ${loc(x.a)}`:`${t('page')} ${loc(INDEX[x.s-1][3])}`}</i></button>`;
@@ -96,7 +98,7 @@ function run(){const F=FIND,box=$('found');if(!box)return;$('qX').hidden=!F.q;fo
   else if(!F.q&&S.recent?.length)h+=`<p class="say">${t('recent')} <button data-forget>${t('forget')}</button></p>`+S.recent.map((q,i)=>`<button class="rec" data-r="${i}">${svg('clock')}<span>${esc(q)}</span></button>`).join('');
   else if(!F.q)h+=`<div class="help">${t('help').split('|').map(x=>{const[a,b]=x.split('=');return`<p><b>${a}</b>${b}</p>`}).join('')}</div>`;
   else if(!IX2)h+='';else if(!names.length)h+=`<p class="say">${t('short')}</p>`;
-  box.innerHTML=h+'<div id="hits"></div>';box.scrollTop=0;
+  F.last=IX2&&[F_(),IX2].join();box.innerHTML=h+'<div id="hits"></div>';box.scrollTop=0;
   drawer=new IntersectionObserver(l=>l.forEach(x=>{const c=x.target;c.near=x.isIntersecting;if(c.near)drawRow(c);else if(c.dataset.ok){c.width=0;c.dataset.ok=''}}),{root:box,rootMargin:'600px'});more()}
 function scopes(){const F=FIND,opt=(v,l)=>`<option value="${v}" ${v===F.scope?'selected':''}>${l}</option>`,per=RES?.per||{},some=RES&&F.q.trim();$('fScope').innerHTML=opt('',t('allMushaf'))+`<optgroup label="${t('surahs')}">${INDEX.map((x,i)=>!some||per[i+1]||F.scope==='s'+(i+1)?opt('s'+(i+1),(S.ar?plainName(x[0]):x[1])+(some&&per[i+1]?` (${loc(per[i+1])})`:'')):'').join('')}</optgroup><optgroup label="${t('juz')}">${JUZ.map((_,i)=>opt('j'+(i+1),S.ar?'الجزء '+ORD[i]:'Juz '+(i+1))).join('')}</optgroup>`;
   const mine=textName(S.riw);if(F.differs===mine)F.differs='';$('fDiffers').innerHTML=`<option value="">${t('differs')}</option>`+TEXTS.filter(r=>r.text!==mine).map(r=>`<option value="${r.text}" ${F.differs===r.text?'selected':''}>${said('differsFrom',S.ar?r.ar:r.en)}</option>`).join('');$('fDiffers').parentNode.classList.toggle('on',!!F.differs)}
@@ -108,7 +110,7 @@ function more(){const box=$('found'),F=FIND,hits=$('hits');if(!hits||F.shown>=F.
   const from=hits.childElementCount;hits.insertAdjacentHTML('beforeend',h);F.shown=to;[...hits.children].slice(from).forEach(e=>e.querySelectorAll('canvas').forEach(c=>drawer.observe(c)));more()}
 const head_=(b,o,e)=>`<b class="${S.ar?'ar':''}">${span(b,o,e)}</b>`;
 async function drawRow(c){if(c.width&&c.dataset.ok==='1')return;const[b,o,e]=c.dataset.d.split(',').map(Number),w=c.parentNode.clientWidth;if(!w)return;const all=await rowsFrom(b,o,e);if(!c.isConnected||!c.near)return;const cut=all.rows.length>7,l=cut?{...all,rows:all.rows.slice(0,7)}:all,q=Math.min(3,devicePixelRatio||1),W2=Math.round(w*q),h=drawRows(null,l,W2,0);c.width=W2;c.height=Math.round(h);c.style.height=h/q+'px';drawRows(c.getContext('2d'),l,W2,0,S.theme);c.classList.toggle('cut',cut);c.dataset.ok=1}
-function remember(q){q=q.trim();if(!q)return;S.recent=[q,...(S.recent||[]).filter(x=>x!==q)].slice(0,8);save()}
+function remember(q){if(!q.trim())return;q=q.trim();if(!q)return;S.recent=[q,...(S.recent||[]).filter(x=>x!==q)].slice(0,8);save()}
 function chosen(ev){const x=ev.target.closest('button');if(!x)return;const d=x.dataset,F=FIND;if(d.t!==undefined){F.pickT=+d.t;run();delete F.pickT;return}
   if(d.all!==undefined){F.q=field().value=F.q.trim();return run()}if(d.wide!==undefined){F.wide=true;return run()}if(d.forget!==undefined){S.recent=[];save();return run()}
   if(d.r!==undefined){F.q=field().value=S.recent[d.r];return run()}
