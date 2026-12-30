@@ -80,6 +80,22 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Shubah, page 490 on a tall phone: before, and after filling the screen](pictures/full-screen.png)
 
+## 11. Decoration, like a printed mushaf
+
+- **Request:** mushaf themes, with the plain look staying the default. The first try was four new colour sets. That was a misunderstanding: what was meant was decoration. The colours went back to the original four.
+- **Not only ornament:** in some printed mushafs the frame itself says where you are. So the bands hold the surah, juz, riwayah and page, and a heading before each surah holds its place in the order and its number of ayat.
+- **Where headings go:** this mushaf prints no headings, so lines move apart to make room. No letter is touched.
+- **What went wrong:** the first drawings had two bars above and two below, because the frame sat next to the app's own bars. They became one band. The button's icon was also drawn filled in the samples, and looked wrong; the real outline icon came back.
+- **Five styles:** copper, geometric, Ottoman, Mamluk and Maghribi. Copper follows a look the owner saw in another app, drawn again from nothing. Every ornament is drawn by code from simple shapes, so all of them together add a few kilobytes. The calligraphy for surah names adds 88 KB.
+- **The first two pages:** our first version was a frame around a bare page, then an oval on a flat colour. Open projects mostly show the same: a circle on plain green. So we looked at scans of printed mushafs, and they share one plan: a pointed crest with fine rays, a woven strap, scrolls with lotus flowers, a scalloped window, and a cartouche above and below joined to it by a loop.
+- **Chosen:** the same plan, drawn by us in each style. In print the lower cartouche holds only an ornament. Here it holds the riwayah and page number, so these pages need no other bars.
+- **Speed:** on a processor slowed four times, an opening page took up to half a second to draw. Its scenery is the same in every riwayah, so it is now drawn once and kept: changing riwayah takes about 0.05 seconds.
+- **Checked:** 114 surahs headed in every one of the 20 mushafs; no heading touches a line; no letter leaves the window in 294 combinations of page, riwayah and screen size; and the plain look is the same as before, pixel for pixel, on 225 pages. That last check caught a mistake: 54 pixels of empty paper at the end of pages on half screens.
+
+![An-Nisa and Al-Maidah, page 106: plain, copper, Ottoman](pictures/decoration.png)
+
+![Al-Fatihah: plain, copper, Ottoman](pictures/opening.png)
+
 ## Numbers for posts
 
 | | |
@@ -95,4 +111,5 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 ## What is not proven yet
 
 - Automatic tests run in a desktop browser at phone sizes, not on real phones.
+- Five pages have a small dot printed where no dot seems to belong. They are waiting for a decision.
 - The full review against published mushafs is stage 7 of the [plan](plan.md).

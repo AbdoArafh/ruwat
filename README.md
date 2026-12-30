@@ -24,7 +24,7 @@ The pages are those published by [Islamweb](https://www.islamweb.net), Ministry 
 
 The PDFs have some misprinted ayah numbers, such as 1390 for 139. The converter corrects 190 of them, all listed in [`mushaf/ayah_numbers.json`](mushaf/ayah_numbers.json). It also puts one mark back on its word, listed in [`mushaf/marks.json`](mushaf/marks.json). Nothing else in the file is changed.
 
-On screens with room to spare, the app draws the letters up to 10% taller and slightly heavier, and opens the lines, for easier reading. Every letter stays in its line and place.
+On screens with room to spare, the app draws the letters up to 10% taller and slightly heavier, and opens the lines, for easier reading. Every letter stays in its line and place. The optional decorations and surah headings are ours, drawn around the text. They are not part of the published pages.
 
 Found a mistake in a page? Please open an issue with the riwayah and the page number.
 

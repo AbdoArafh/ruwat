@@ -143,3 +143,10 @@ Quran text for search (search.bin; letters only, never shown)
 Text: King Fahd Glorious Quran Printing Complex, https://qurancomplex.gov.sa/
 Data: https://github.com/quran-ws/quran-text, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changed: vowel marks removed, and only the words that differ from Hafs are kept for other riwayat.
+
+----------------------------------------
+
+Surah names in calligraphy (titles.woff2)
+
+From quran.com, https://github.com/quran/quran.com-frontend-next, whose code is marked as under the MIT License.
+The font file does not name its calligrapher.

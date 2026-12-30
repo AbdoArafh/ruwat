@@ -7,7 +7,7 @@ const LOGO=/*shared:logo*/;
 const RIWAYAT=/*shared:riwayat*/,R=RIWAYAT.map(r=>[r.book,r.ar,r.arFrom]);
 const who=i=>{const r=RIWAYAT[i];return S.ar?[r.ar,'عن '+r.arFrom]:[r.en,'from '+r.enFrom]};
 const T=/*shared:strings*/;
-const S=Object.assign({riw:10,page:1,theme:'white',colour:true,keep:false,pick:true,left:false,ar:true,marks:[],ayat:[],tip:true},(()=>{try{return JSON.parse(localStorage.tqm2)}catch{}})());
+const S=Object.assign({riw:10,page:1,theme:'white',deco:'none',colour:true,keep:false,pick:true,left:false,ar:true,marks:[],ayat:[],tip:true},(()=>{try{return JSON.parse(localStorage.tqm2)}catch{}})());
 // The browser writes localStorage to the phone seconds later, so a sudden stop would lose the page.
 // IndexedDB is written at once. At opening, the newer of the two counts.
 const disk=new Promise(ok=>{try{const r=indexedDB.open('ruwat',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch{ok(null)}});
@@ -32,13 +32,13 @@ function load(n){return pages[n]??=(async()=>{const c=(n-1)>>3;chunks[c]??=block
 const INK={white:'#141414',sepia:'#2a2116',dark:'#e6e6e4',black:'#dcdcda'};
 function ink(s,th=S.theme){const [,,r,g,b]=s;if(r+g+b<90||!S.colour)return INK[th];return th==='dark'||th==='black'?`color-mix(in srgb,rgb(${r} ${g} ${b}) 70%,white)`:`rgb(${r} ${g} ${b})`}
 // `p.tall` makes letters a little taller and as much heavier, see layOut
-function paint(g,p,s,ox,oy,th){const {box,L,tall=1}=p,col=styles.length&&{};g.save();g.beginPath();g.rect(ox,oy,(box[2]-box[0])*s,(box[3]-box[1])*s);g.clip();
-  for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],st=styles[L[i+3]],k=st[0]/100*50/h.u*s,c=col[L[i+3]]??=ink(st,th);h.p??=new Path2D(h.d);g.setTransform(k,0,0,-k*tall,ox+(L[i+1]-box[0])*s,oy+(L[i+2]-box[1])*s);if(st[1]){g.strokeStyle=c;g.lineWidth=st[1]/100*50*s/k;g.stroke(h.p)}else{g.fillStyle=c;g.fill(h.p);if(tall>1){g.strokeStyle=c;g.lineWidth=60*(tall-1)*s/k;g.stroke(h.p)}}}g.restore()}
+function paint(g,p,s,ox,oy,th,mark){const {box,L,tall=1}=p,col=styles.length&&{};g.save();g.beginPath();g.rect(ox,oy,(box[2]-box[0])*s,(box[3]-box[1])*s);g.clip();
+  for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],st=styles[L[i+3]],k=st[0]/100*50/h.u*s,c=mark&&L[i]===AYAT.marker&&st[2]+st[3]+st[4]<90?mark:col[L[i+3]]??=ink(st,th);h.p??=new Path2D(h.d);g.setTransform(k,0,0,-k*tall,ox+(L[i+1]-box[0])*s,oy+(L[i+2]-box[1])*s);if(st[1]){g.strokeStyle=c;g.lineWidth=st[1]/100*50*s/k;g.stroke(h.p)}else{g.fillStyle=c;g.fill(h.p);if(tall>1){g.strokeStyle=c;g.lineWidth=60*(tall-1)*s/k;g.stroke(h.p)}}}g.restore()}
 
 // ---- window size: text never shrinks because a window is short ----
 let W=400,H=700,K=1,spread=false,short=false,back=0;
 function resize(){const w=app.clientWidth,h=app.clientHeight;if(!w||!h)return;W=w;H=h;short=H<430;spread=W>=700&&W/H>1.05;
-  for(const [c,v] of [['short',short],['wide',W>=700]])app.classList.toggle(c,v);
+  for(const [c,v] of [['short',short],['wide',W>=700],['pair',spread]])app.classList.toggle(c,v);
   if(spread&&S.page%2===0){back=S.page;S.page--}else if(!spread&&back){if(S.page===back-1)S.page=back;back=0}
   z=1;ty=0;tx=0;show();if(mode)close(false)}
 const pt=e=>{const r=app.getBoundingClientRect();return[(e.clientX-r.left)/K,(e.clientY-r.top)/K]};
@@ -48,10 +48,10 @@ function fit(box,colW,h){const bw=Math.max(box[2]-box[0],17100),bh=box[3]-box[1]
 // Where a page has room to spare, letters grow up to a tenth taller and the lines spread to fill it. A line keeps its
 // letters and marks together. Pages that only just fit, or scroll, stay as printed. Short pages open as much as full ones.
 const TALL=1.1,OPEN=1.4;
-function layOut(n,book,p,s,h){const{box,L}=p,bh=box[3]-box[1],tall=Math.min(TALL,h/s/bh);if(tall<1.005)return p;const{ys,pitch,list}=ayatOn({n,book,p}),at=[...ys];
-  for(let i=0;i<L.length;i+=4)if(!at.some(y=>Math.abs(y-L[i+2])<900))at.push(L[i+2]);at.sort((a,b)=>a-b);
-  const edge=bh-(at.at(-1)-at[0]),room=(h/s-edge*tall)/(Math.max(bh,23000)-edge),open=clamp(room,tall,OPEN),top=box[1]+(at[0]-box[1])*tall,line=y=>at.reduce((a,v)=>Math.abs(v-y)<Math.abs(a-y)?v:a),to=y=>top+(line(y)-at[0])*open+(y-line(y))*tall,M=Int32Array.from(L);
-  for(let i=2;i<M.length;i+=4)M[i]=Math.round(to(L[i]));const Y=ys.map(to);return{box:[box[0],box[1],box[2],top+(at.at(-1)-at[0])*open+(box[3]-at.at(-1))*tall],L:M,tall,ys:Y,ay:{ys:Y,pitch:pitch*open,list}}}
+function layOut(n,book,p,s,h,wide){const{box,L}=p,bh=box[3]-box[1],tall=wide?TALL:Math.min(TALL,h/s/bh);if(tall<1.005)return p;const{ys,pitch,list}=ayatOn({n,book,p}),at=[...ys];
+  for(let i=0;i<L.length;i+=4)if(!at.some(y=>Math.abs(y-L[i+2])<900))at.push(L[i+2]);const rows=[...at];p.heads?.forEach(d=>at.push(d.y-d.d));at.sort((a,b)=>a-b);
+  const edge=bh-(at.at(-1)-at[0]),room=(h/s-edge*tall)/(Math.max(bh,23000)-edge),open=wide||clamp(room,tall,OPEN),top=box[1]+(at[0]-box[1])*tall,line=y=>rows.reduce((a,v)=>Math.abs(v-y)<Math.abs(a-y)?v:a),to=y=>top+(line(y)-at[0])*open+(y-line(y))*tall,M=Int32Array.from(L);
+  for(let i=2;i<M.length;i+=4)M[i]=Math.round(to(L[i]));const Y=ys.map(to);return{box:[box[0],box[1],box[2],top+(at.at(-1)-at[0])*open+(box[3]-at.at(-1))*tall],L:M,tall,heads:p.heads?.map(d=>({...d,y:to(d.y),d:d.d*open,h:d.h*open})),ys:Y,ay:{ys:Y,pitch:pitch*open,list}}}
 
 // ---- springs: k is stiffness, c is friction; motion can be caught by a finger at any moment ----
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -61,12 +61,13 @@ function spring(from,to,v,set,{k=420,c=33,eps=.4}={},done){if(calm.matches){set(
 // ---- pages ----
 const wrap=$('pages'),slots=[-1,0,1].map(d=>{const e=document.createElement('div');e.className='slot';e.innerHTML='<svg class="glow"><path></path></svg><canvas></canvas>';wrap.append(e);return{e,c:e.lastChild,l:e.firstChild,d,key:'',h:0}});
 let z=1,tx=0,ty=0,rz=1;const step=()=>spread?2:1,strip=()=>short?6:32,cur=()=>slots.find(s=>s.d===0);
-async function fill(sl,zoom=1){const n=S.page+sl.d*step(),book=R[shown()][0],key=[n,book,W,H,zoom,S.theme,S.colour,S.pick,spread].join();if(sl.key===key)return;
+async function fill(sl,zoom=1){const n=S.page+sl.d*step(),riw=shown(),book=R[riw][0],dk=deco(),key=[n,book,W,H,zoom,S.theme,S.colour,S.pick,spread,S.deco,dk&&[S.ar,S.left]].join();if(sl.key===key)return;
   if(n<1||n>604){sl.key=key;sl.c.width=0;return}
-  sl.want=key;sl.e.classList.toggle('wait',!sl.key||sl.key.split(',')[0]!==String(n));const list=spread?[n,n+1]:[n];let P;try{P=await Promise.all(list.map(async i=>i<=604?(await load(i))(book):null))}catch{if(sl.d===0)toast(t('fail'));return}
-  if(sl.want!==key)return;const top=strip(),pad=S.pick&&!short?54:0,av=H-top*2-(spread?0:pad),mg=spread&&S.pick&&!short?68:0,col=(W-mg*2)/list.length,ss=P.map(p=>p?fit(p.box,col,av):0),hh=Math.max(...P.map((p,i)=>p?(p.box[3]-p.box[1])*ss[i]:0)),full=Math.max(H,hh+top*2);sl.tight=short||hh>av+1;
-  let dpr=Math.min(3,(devicePixelRatio||1)*Math.max(K,.6));dpr=Math.min(dpr,Math.sqrt(11e6/(W*full*zoom*zoom)));const q=dpr*zoom,c=sl.c;c.width=W*q;c.height=full*q;c.style.width=W*zoom+'px';c.style.height=full*zoom+'px';const g=c.getContext('2d');
-  sl.geo=[];P.forEach((raw,i)=>{if(!raw)return;const s=ss[i],p=layOut(list[i],book,raw,s,av),pw=(p.box[2]-p.box[0])*s,ph=(p.box[3]-p.box[1])*s,x=mg+(spread&&!i?col:0)+(col-pw)/2,y=ph<av?top+(av-ph)*(n<3?.45:.3):top;sl.geo.push({n:list[i],book,p,s,x,y});paint(g,p,s*q,x*q,y*q)});
+  sl.want=key;sl.e.classList.toggle('wait',!sl.key||sl.key.split(',')[0]!==String(n));const list=spread?[n,n+1]:[n];let P;try{P=await Promise.all(list.map(async i=>{if(i>604)return null;const p=(await load(i))(book);if(!dk||!AYAT)return p;await decoFonts();return withHeads(p,i,book)}))}catch{if(sl.d===0)toast(t('fail'));return}
+  if(sl.want!==key)return;const mg=spread&&S.pick&&!short?68:0,col=(W-mg*2)/list.length,u=clamp(col/400,.8,1.5),rim=dk?(dk.side?5+dk.side*u+4:0):0,top=dk?BAND*u+13:strip(),end=dk?BAND*u+16:top,low=dk?Math.max(end,S.pick&&!spread?54:0):top+(spread||!S.pick||short?0:54),av=H-top-low,ss=P.map(p=>p?fit(p.box,col-rim*2+(rim?8:0),av):0),ws=P.map((p,i)=>p?Math.min(col,Math.max(17100,p.box[2]-p.box[0])*ss[i]+rim*2+(rim?2:20)):0),op=P.map((p,i)=>dk&&AYAT&&p&&list[i]<3?opening(p,list[i],book,ws[i]=Math.min(col,Math.max(400,H*.7)),H):null),hh=Math.max(...P.map((p,i)=>p?op[i]?op[i].h-top-end:(p.box[3]-p.box[1])*ss[i]:0)),full=Math.max(H,hh+top+end);sl.tight=short||(op.some(o=>o)?full>H+1:hh>av+1);
+  let dpr=Math.min(3,(devicePixelRatio||1)*Math.max(K,.6));dpr=Math.min(dpr,Math.sqrt(11e6/(W*full*zoom*zoom)));const q=dpr*zoom,c=sl.c;c.width=W*q;c.height=full*q;c.style.width=W*zoom+'px';c.style.height=full*zoom+'px';const g=c.getContext('2d');C=tones(S.theme);
+  sl.geo=[];P.forEach((raw,i)=>{if(!raw)return;const o=op[i],s=o?.s||ss[i],p=o?.p||layOut(list[i],book,raw,s,av),pw=(p.box[2]-p.box[0])*s,ph=(p.box[3]-p.box[1])*s,x=mg+(spread&&!i?col:0)+(col-pw)/2,y=o?o.y:ph<av?top+(av-ph)*(n<3?.45:.3):top,w=ws[i],X=mg+(spread&&!i?col:0)+(col-w)/2;if(o){g.save();g.setTransform(q,0,0,q,0,0);drawOpening(g,list[i],Math.round(X*q)/q,o,riw,q);g.restore()}sl.geo.push({n:list[i],book,p,s,x,y});paint(g,p,s*q,x*q,y*q,S.theme,dk&&dk.mark());
+    if(dk&&!o){const hw=w-rim*2-2;g.save();g.setTransform(q,0,0,q,0,0);frame(g,X,w,full,u,list[i],riw,ayatOf(book).all[(p.ay||ayatOn({n:list[i],book,p})).list[0].o].s);for(const d of p.heads||[]){const h=Math.min(d.h*s,46*u);drawHead(g,d.s,X+(w-hw)/2+(rim?0:6),y+(d.y-d.d-p.box[1])*s-h/2,hw-(rim?0:12),h,book)}g.restore()}});
   if(spread){const m=c.width/2,w=26*q,l=g.createLinearGradient(m-w,0,m+w,0),a=S.theme==='dark'||S.theme==='black'?'#000000':'#141414';g.setTransform(1,0,0,1,0,0);l.addColorStop(0,a+'00');l.addColorStop(.5,a+'2a');l.addColorStop(1,a+'00');g.fillStyle=l;g.fillRect(m-w,0,w*2,c.height)}
   sl.key=key;sl.e.classList.remove('wait');sl.h=full;if(sl.d===0)rz=zoom;place();if(sl.d===0)glow()}
 let px=0,stopX=()=>{},stopZ=()=>{},later=0;
@@ -97,7 +98,7 @@ function ayatOn(g){return g.p.ay??=(()=>{const{L,box}=g.p,A=ayatOf(g.book),rows=
   marks.sort((a,b)=>a.l-b.l||b.x-a.x);const gaps=ys.slice(1).map((y,i)=>y-ys[i]).sort((a,b)=>a-b),pitch=gaps[gaps.length>>1]||1800,left=box[0],right=box[2],list=[];let l=0,x=right;
   const add=(o,l2,x2)=>{const parts=[];for(let i=l;i<=l2;i++){const q=[i,i===l2?x2:left,i===l?x:right];if(letters(g,...q).length)parts.push(q)}if(parts.length)list.push({o,parts})};
   marks.forEach((m,i)=>{const o=A.first[g.n]+i,a=A.all[o];if(a.n===1){l=i?marks[i-1].l+1:0;x=right;if(title[l]||a.s===1&&a.v>1)l++}add(o,m.l,m.x);l=m.l;x=m.x});
-  add(A.first[g.n]+marks.length,ys.length-1,left);return{ys,pitch,list}})()}
+  add(A.first[g.n]+marks.length,ys.length-1,left);return{ys,pitch,list,title}})()}
 let SEL=null;const book=()=>R[shown()][0];
 // the ayah of this mushaf that holds the chosen place
 const selAyah=(b=book())=>{const A=ayatOf(b);for(let o=A.from[SEL.s];;o++)if(A.all[o].v>SEL.v||A.all[o+1]?.s!==SEL.s)return o};
@@ -106,7 +107,7 @@ const startOf=(b,o)=>{const a=ayatOf(b).all[o];return{s:a.s,v:a.n>1?ayatOf(b).al
 const lastSel=(b,o)=>{const A=ayatOf(b).all;while(SEL.e&&A[o].v<SEL.e&&A[o+1]?.s===SEL.s)o++;return o},nameOf=(b,o)=>span(b,o,lastSel(b,o));
 const kept=()=>S.ayat.findIndex(a=>a.s===SEL.s&&a.v===SEL.v);
 function glow(){const c=slots.find(s=>s.d===0);for(const s of slots)if(s!==c||!SEL)s.l.classList.remove('on');if(!SEL||!AYAT)return;const o=selAyah(),oE=lastSel(book(),o);$('ay').setAttribute('aria-label',nameOf(book(),o));clearTimeout(picT);picT=setTimeout(()=>SEL&&!mode&&ready(),150);$('ayKeep').innerHTML=svg(kept()<0?'mark':'marked');$('ayKeep').style.color=kept()<0?'':'var(--lapis)';
-  if(!c.geo||c.geo[0]?.book!==book())return;let d='';AT=null;for(const g of c.geo){const{ys,pitch,list}=ayatOn(g),l2=list.filter(a=>a.o>=o&&a.o<=oE);for(const a of l2)for(const[l,x1,x2]of a.parts){const X=x=>(g.x+(x-g.p.box[0])*g.s).toFixed(1),Y=y=>(g.y+(y-g.p.box[1])*g.s).toFixed(1),t=l?(ys[l-1]+(ys[l]-ys[l-1])*.36):ys[l]-pitch*.64,b=l<ys.length-1?ys[l]+(ys[l+1]-ys[l])*.36:ys[l]+pitch*.36;AT??={t:+Y(t),first:[+X(x1),+X(x2)]};AT.b=+Y(b);AT.last=[+X(x1),+X(x2)];d+=`M${X(x1)} ${Y(t)}H${X(x2)}V${Y(b)}H${X(x1)}Z`}}
+  if(!c.geo||c.geo[0]?.book!==book())return;let d='';AT=null;for(const g of c.geo){const{ys,pitch,list}=ayatOn(g),l2=list.filter(a=>a.o>=o&&a.o<=oE);for(const a of l2)for(const[l,x1,x2]of a.parts){const X=x=>(g.x+(x-g.p.box[0])*g.s).toFixed(1),Y=y=>(g.y+(y-g.p.box[1])*g.s).toFixed(1),t=l?Math.max(ys[l-1]+(ys[l]-ys[l-1])*.36,ys[l]-pitch*.8):ys[l]-pitch*.64,b=l<ys.length-1?Math.min(ys[l]+(ys[l+1]-ys[l])*.36,ys[l]+pitch*.5):ys[l]+pitch*.36;AT??={t:+Y(t),first:[+X(x1),+X(x2)]};AT.b=+Y(b);AT.last=[+X(x1),+X(x2)];d+=`M${X(x1)} ${Y(t)}H${X(x2)}V${Y(b)}H${X(x1)}Z`}}
   if(AT&&seek){seek=false;const a=AT.t*z+ty,b=AT.b*z+ty;if(b>H-12||a<70)slide(a<70||b-a>H-90?70-a:H-12-b)}
   c.l.firstChild.setAttribute('d',d);c.l.classList.toggle('on',!!d);popAt()}
 function pick(a){if(!a&&!SEL)return;SEL=a;if(a)app.classList.remove('ctl');else AT=null;app.classList.toggle('sel',!!a);place();glow();stepper()}
@@ -212,6 +213,7 @@ btn.onpointermove=e=>{if(!btn.hasPointerCapture(e.pointerId))return;const n=clam
 btn.onpointerup=()=>{clearTimeout(holdT);if(mode)close(true);else if(app.classList.contains('tight')&&!app.classList.contains('ctl')&&!SEL&&!mode)app.classList.add('ctl');else browse()};btn.onpointercancel=()=>{clearTimeout(holdT);if(mode)close(false)};
 btn.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();S.riw=sel=clamp(S.riw+d,0,R.length-1);show()}else if(e.key==='Escape'&&mode)close(false);else if(e.key==='Enter'){e.preventDefault();if(mode)close(true);else browse()}};
 
+/*deco.js*/
 /*search.js*/
 // ---- sheets ----
 let tab='surahs';const head=k=>`<header><h2>${t(k)}</h2><button class="ic" data-x aria-label="${t('close')}">${svg('x')}</button></header>`;
@@ -250,10 +252,11 @@ if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){
 
 const PAPER={white:'#fdfdfb',sepia:'#f4e9d2',dark:'#1a1b1d',black:'#000'};
 function setSheet(){const sw=(k,s)=>`<div class="set"><p>${t(k)}${s?`<small>${t(s)}</small>`:''}</p><button class="sw" role="switch" data-s="${k}" aria-checked="${S[k]}" aria-label="${t(k)}"></button></div>`;
-  $('sSet').innerHTML=head('settings')+`<div class="body"><div class="themes">${Object.keys(PAPER).map(k=>`<button data-c="${k}" class="${S.theme===k?'on':''}"><canvas width="180" height="240" style="background:${PAPER[k]}"></canvas>${t(k)}</button>`).join('')}</div>${sw('colour','colourS')}${sw('keep')}${sw('pick','pickS')}${sw('left','leftS')+sw('alike','alikeS')}${addRow()}${offRow()}<div class="set"><p>${t('lang')}</p><div class="pickone" role="radiogroup" aria-label="${t('lang')}">${[[true,'العربية'],[false,'English']].map(([v,n])=>`<button role="radio" data-l="${v}" aria-checked="${S.ar===v}">${n}</button>`).join('')}</div></div><section class="about"><h3>${t('about')}</h3><div class="logo" aria-hidden="true">${LOGO}</div><p><b>${t('aboutName')}</b><br>${t('aboutText')}</p><a href="https://github.com/AbdoArafh" target="_blank" rel="noopener">${svg('github')}<span>${t('by')} <bdi>AbdoArafh</bdi><small><bdi>github.com/AbdoArafh</bdi></small></span></a><p class="credit">${t('credit')}</p></section></div>`;
-  load(S.page).then(f=>{const p=f(R[S.riw][0]);document.querySelectorAll('.themes canvas').forEach((c,i)=>{const s=520/Math.max(17100,p.box[2]-p.box[0]);paint(c.getContext('2d'),p,s,180-(p.box[2]-p.box[0])*s-12,S.page<3?-60:14,Object.keys(PAPER)[i])})}).catch(()=>{})}
-$('sSet').onclick=e=>{if(e.target.id==='offGet'){S.offline=true;save();getAll(true);return}if(e.target.id==='addGo'){const a=addAsk;addAsk=null;a?.prompt();a?.userChoice.finally(setSheet);return}const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]'),l=e.target.closest('[data-l]');if(c)S.theme=c.dataset.c;else if(l){S.ar=l.dataset.l==='true';S.picked=true}else if(s)S[s.dataset.s]=!S[s.dataset.s];else return;apply();setSheet()};
-function apply(){$('sFind').innerHTML='';FIND.last='';$('bar').content=PAPER[S.theme];document.documentElement.lang=S.ar?'ar':'en';for(const k of ['sepia','dark','black'])app.classList.toggle(k,S.theme===k);app.classList.toggle('nopick',!S.pick);app.classList.toggle('left',S.left);$('tip').textContent=t('tip');$('tip').hidden=!S.tip;app.classList.toggle('en',!S.ar);$('head').dir=S.ar?'rtl':'ltr';nameRows();$('tip').dir=$('bot').dir=S.ar?'rtl':'ltr';for(const [b,k] of [['bIndex','index'],['bMark','marks'],['bSet','settings'],['bFind','find'],['stP','prev'],['stN2','next'],['stL','find'],['stX','close'],['ayKeep','keepAyah'],['ayShare','share'],['pick','riw']])$(b).setAttribute('aria-label',t(k));document.querySelectorAll('.sheet').forEach(s=>s.dir=S.ar?'rtl':'ltr');document.documentElement.lang=S.ar?'ar':'en';show();}
+  $('sSet').innerHTML=head('settings')+`<div class="body"><div class="themes">${Object.keys(PAPER).map(k=>`<button data-c="${k}" class="${S.theme===k?'on':''}"><canvas width="180" height="240" style="background:${PAPER[k]}"></canvas>${t(k)}</button>`).join('')}</div><div class="themes looks">${['none',...Object.keys(DECO)].map(k=>`<button data-d="${k}" class="${S.deco===k?'on':''}"><canvas width="330" height="190"></canvas>${t('deco_'+k)}</button>`).join('')}</div>${sw('colour','colourS')}${sw('keep')}${sw('pick','pickS')}${sw('left','leftS')+sw('alike','alikeS')}${addRow()}${offRow()}<div class="set"><p>${t('lang')}</p><div class="pickone" role="radiogroup" aria-label="${t('lang')}">${[[true,'العربية'],[false,'English']].map(([v,n])=>`<button role="radio" data-l="${v}" aria-checked="${S.ar===v}">${n}</button>`).join('')}</div></div><section class="about"><h3>${t('about')}</h3><div class="logo" aria-hidden="true">${LOGO}</div><p><b>${t('aboutName')}</b><br>${t('aboutText')}</p><a href="https://github.com/AbdoArafh" target="_blank" rel="noopener">${svg('github')}<span>${t('by')} <bdi>AbdoArafh</bdi><small><bdi>github.com/AbdoArafh</bdi></small></span></a><p class="credit">${t('credit')}</p></section></div>`;
+  load(S.page).then(f=>{const p=f(R[S.riw][0]);document.querySelectorAll('[data-c] canvas').forEach((c,i)=>{const s=520/Math.max(17100,p.box[2]-p.box[0]);paint(c.getContext('2d'),p,s,180-(p.box[2]-p.box[0])*s-12,S.page<3?-60:14,Object.keys(PAPER)[i])})}).catch(()=>{});
+  decoFonts().then(()=>document.querySelectorAll('[data-d]').forEach(b=>looks(b.firstChild.getContext('2d'),DECO[b.dataset.d])))}
+$('sSet').onclick=e=>{if(e.target.id==='offGet'){S.offline=true;save();getAll(true);return}if(e.target.id==='addGo'){const a=addAsk;addAsk=null;a?.prompt();a?.userChoice.finally(setSheet);return}const c=e.target.closest('[data-c]'),d=e.target.closest('[data-d]'),s=e.target.closest('[data-s]'),l=e.target.closest('[data-l]');if(c)S.theme=c.dataset.c;else if(d)S.deco=d.dataset.d;else if(l){S.ar=l.dataset.l==='true';S.picked=true}else if(s)S[s.dataset.s]=!S[s.dataset.s];else return;apply();setSheet()};
+function apply(){$('sFind').innerHTML='';FIND.last='';$('bar').content=PAPER[S.theme];const dk=deco();app.classList.toggle('deco',!!dk);C=tones(S.theme);['--pb','--pi','--pr'].forEach((k,i)=>app.style.setProperty(k,dk?dk.pick()[i]:''));document.documentElement.lang=S.ar?'ar':'en';for(const k of ['sepia','dark','black'])app.classList.toggle(k,S.theme===k);app.classList.toggle('nopick',!S.pick);app.classList.toggle('left',S.left);$('tip').textContent=t('tip');$('tip').hidden=!S.tip;app.classList.toggle('en',!S.ar);$('head').dir=S.ar?'rtl':'ltr';nameRows();$('tip').dir=$('bot').dir=S.ar?'rtl':'ltr';for(const [b,k] of [['bIndex','index'],['bMark','marks'],['bSet','settings'],['bFind','find'],['stP','prev'],['stN2','next'],['stL','find'],['stX','close'],['ayKeep','keepAyah'],['ayShare','share'],['pick','riw']])$(b).setAttribute('aria-label',t(k));document.querySelectorAll('.sheet').forEach(s=>s.dir=S.ar?'rtl':'ltr');document.documentElement.lang=S.ar?'ar':'en';show();}
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1900)}
 
 for(const [b,i] of [['bIndex','list'],['bMark','mark'],['bSet','set'],['ayShare','share'],['bFind','find'],['stP','up'],['stN2','down'],['stL','find'],['stX','x']])$(b).innerHTML=svg(i);

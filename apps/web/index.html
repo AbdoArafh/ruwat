@@ -6,6 +6,7 @@
 <style>
 @font-face{font-family:"Markazi Text";font-weight:400 700;src:url(ui.woff2)}
 @font-face{font-family:Mushaf;src:url(names.ttf);unicode-range:U+20,U+621-652,U+670-671}
+@font-face{font-family:Title;src:url(titles.woff2)}
 @font-face{font-family:Marker;src:url(names.ttf);unicode-range:U+660-669,U+6DD}
 :root{--glide:linear(0,0.075 5%,0.228 10%,0.391 15%,0.537 20%,0.657 25%,0.751 30%,0.874 40%,0.939 50%,0.971 60%,0.994 80%,1);--spring:linear(0,.036 3%,.14 6.500%,.54 15%,.86 23%,1.02 30%,1.050 36%,1.045 43%,1.012 55%,.998 66%,1)}
 *{box-sizing:border-box;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
@@ -34,7 +35,7 @@ svg{fill:currentColor;pointer-events:none;display:block}
 .strip{position:absolute;left:20px;right:20px;height:30px;display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:17px;pointer-events:none;transition:opacity .15s}
 #foot{bottom:2px;justify-content:center;gap:60px}#head{top:2px}
 #foot .no{font-size:23px;color:var(--ink)}
-.short .strip{display:none}.zoomed .strip,.ctl .strip,.tight #foot{opacity:0}
+.short .strip,.deco .strip{display:none}.zoomed .strip,.ctl .strip,.tight #foot{opacity:0}
 
 .bar{position:absolute;left:0;right:0;z-index:3;background:var(--paper);display:flex;align-items:center;transition:transform .55s var(--glide),visibility .55s}
 #top{top:0;height:60px;padding:0 6px;border-bottom:1px solid var(--line);box-shadow:0 -40px 0 var(--paper)}
@@ -56,6 +57,7 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 #list b{font-size:38px;font-weight:400;line-height:1.500}#list i{font-style:normal;font-size:20px;color:var(--soft)}
 #pick{position:absolute;right:16px;bottom:36px;z-index:6;width:48px;height:48px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;touch-action:none;transition:opacity .15s,transform .4s var(--spring),background .12s,color .12s,bottom .4s var(--spring)}
 #pick svg{width:24px;fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.short #pick{bottom:12px}.ctl #pick,.up #pick{bottom:92px}
+.deco:not(.pair):not(.short):not(.ctl):not(.up) #pick{bottom:3px;right:10px;width:46px;height:46px}.deco:not(.pair):not(.open) #pick{background:var(--pb);color:var(--pi);border:1.5px solid var(--pr);box-shadow:0 0 0 2px var(--paper)}.deco.left:not(.pair) #pick{right:auto;left:10px}
 .open #pick{transform:scale(1.150);background:var(--lapis);color:var(--on);border-color:#0000}.nopick #pick{display:none}
 /* no spare height: the button comes and goes with the bars, but its corner still answers a hold */
 .tight:not(.ctl):not(.open):not(.sel) #pick:not(:focus-visible){opacity:0}
@@ -83,7 +85,7 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 .row.on .ar,.row.on .no,.row.on span{color:var(--lapis)}
 .set{display:flex;align-items:center;gap:16px;min-height:70px;border-top:1px solid var(--line)}.set p{flex:1;margin:0;font-size:22px;line-height:1.050}.set small{display:block;margin-top:3px;font-size:18px;color:var(--soft)}
 .sw{flex:none;width:46px;height:26px;border-radius:13px;border:1.500px solid var(--soft);position:relative}.sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--soft);top:3.500px;left:4px;transition:left .4s var(--spring)}.sw[aria-checked=true]{background:var(--lapis);border-color:var(--lapis)}.sw[aria-checked=true]::after{left:23px;background:var(--on)}
-.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px;padding:6px 5px 0}.themes button{font-size:18px;color:var(--soft)}.themes canvas{display:block;width:100%;aspect-ratio:3/4;margin-bottom:6px;outline:1px solid var(--line)}.themes .on{color:var(--ink)}.themes .on canvas{outline:2px solid var(--lapis);outline-offset:3px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px;padding:6px 5px 0}.themes button{font-size:18px;color:var(--soft)}.themes canvas{display:block;width:100%;aspect-ratio:3/4;margin-bottom:6px;outline:1px solid var(--line)}.themes .on{color:var(--ink)}.looks{grid-template-columns:repeat(3,1fr)}.looks canvas{aspect-ratio:33/19}.themes .on canvas{outline:2px solid var(--lapis);outline-offset:3px}
 .pickone{flex:none;display:flex;border:1px solid var(--soft);border-radius:4px;overflow:hidden}.pickone button{height:44px;padding:0 16px;font-size:20px;color:var(--soft)}.pickone [aria-checked=true]{background:var(--lapis);color:var(--on)}
 #head,#title,#list div{font-family:Mushaf,"Markazi Text",serif;direction:rtl}
 .en #head,.en #title,.en #list div{font-family:"Markazi Text",serif;direction:ltr}.en #title{font-size:25px}.en #list b{font-size:33px}.en .row .no{font:400 22px "Markazi Text",serif}

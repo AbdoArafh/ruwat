@@ -40,12 +40,13 @@ assert len(rows) == 115 and len(rows[114]) == 30
 shutil.copy(shared / "surahs.json", out / "index.json")
 
 # The names font goes out exactly as it came: its licence does not allow changing it.
-shutil.copy(shared / "names.ttf", out / "names.ttf")
+for f in ["names.ttf", "titles.woff2"]:
+    shutil.copy(shared / f, out / f)
 
 # The app, with the shared names and texts put in.
 app = (web / "app.js").read_text()
 assert app.count("/*search.js*/") == 1
-app = app.replace("/*search.js*/", (web / "search.js").read_text()).replace("MUSHAF/", data + "/")
+app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("MUSHAF/", data + "/")
 for name in ["strings", "riwayat"]:
     mark = f"/*shared:{name}*/"
     assert app.count(mark) == 1
