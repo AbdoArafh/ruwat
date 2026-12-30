@@ -7,9 +7,13 @@ const LOGO=/*shared:logo*/;
 const RIWAYAT=/*shared:riwayat*/,R=RIWAYAT.map(r=>[r.book,r.ar,r.arFrom]);
 const who=i=>{const r=RIWAYAT[i];return S.ar?[r.ar,'عن '+r.arFrom]:[r.en,'from '+r.enFrom]};
 const T=/*shared:strings*/;
-const S=Object.assign({riw:10,page:50,theme:'white',colour:true,keep:false,pick:true,left:false,ar:true,marks:[],ayat:[],tip:true},(()=>{try{return JSON.parse(localStorage.tqm2)}catch{}})());
+const S=Object.assign({riw:10,page:1,theme:'white',colour:true,keep:false,pick:true,left:false,ar:true,marks:[],ayat:[],tip:true},(()=>{try{return JSON.parse(localStorage.tqm2)}catch{}})());
+// The browser writes localStorage to the phone seconds later, so a sudden stop would lose the page.
+// IndexedDB is written at once. At opening, the newer of the two counts.
+const disk=new Promise(ok=>{try{const r=indexedDB.open('ruwat',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch{ok(null)}});
+const restore=()=>Promise.race([disk.then(d=>d&&new Promise(ok=>{const q=d.transaction('state').objectStore('state').get('S');q.onsuccess=()=>{if(q.result?.at>(S.at||0))Object.assign(S,q.result);ok()};q.onerror=ok})).catch(()=>{}),new Promise(ok=>setTimeout(ok,1500))]);
 if(!S.picked)S.ar=!/^en/i.test(navigator.language); // English phones start in English, all others in Arabic, until a language is picked in settings
-const save=()=>{try{localStorage.tqm2=JSON.stringify(S)}catch{}},t=k=>T[S.ar?'ar':'en'][k],loc=n=>S.ar?num(n):n,num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const save=()=>{S.at=Date.now();try{localStorage.tqm2=JSON.stringify(S)}catch{}const s=structuredClone(S);disk.then(d=>d?.transaction('state','readwrite',{durability:'strict'}).objectStore('state').put(s,'S')).catch(()=>{})},t=k=>T[S.ar?'ar':'en'][k],loc=n=>S.ar?num(n):n,num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 
 // ---- the mushaf file ----
 let shapes=[],styles=[],INDEX=[],JUZ=[],AYAT;const chunks={},pages={};
@@ -18,7 +22,7 @@ const reader=(b,at=0)=>{const r={at,int(){let n=0,m=1,c;do{c=b[r.at++];n+=(c&127
 // a file of blocks: how many, the length of each, then the blocks
 const blocks=u=>fetch(u).then(async r=>{if(!r.ok)throw Error(u);const b=await r.arrayBuffer(),v=new DataView(b),n=v.getUint32(0,true);let at=4+n*4;return Array.from({length:n},(_,i)=>{const l=v.getUint32(4+i*4,true);return new Uint8Array(b,(at+=l)-l,l)})});
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
-async function boot(){const [s,ix,ay]=await Promise.all([blocks('MUSHAF/shapes.bin'),json('index.json'),json('ayat.json')]);AYAT=ay;JUZ=ix.pop();INDEX=ix;const b=await unz(s[0]),r=reader(b);
+async function boot(){const [s,ix,ay]=await Promise.all([blocks('MUSHAF/shapes.bin'),json('index.json'),json('ayat.json'),restore()]);AYAT=ay;JUZ=ix.pop();INDEX=ix;const b=await unz(s[0]),r=reader(b);
   for(let n=r.int();n--;){const u=r.int(),adv=r.sig(),c=r.int(),ops=b.subarray(r.at,r.at+c);r.at+=c;let x=0,y=0,d='';for(const o of ops){d+=String.fromCharCode(o);for(let i={77:1,76:1,81:2,67:3,90:0}[o];i--;){x+=r.sig();y+=r.sig();d+=x+' '+y+' '}}shapes.push({u:u*2,adv,d})}
   for(let n=r.int();n--;){const size=r.int(),st=r.int();styles.push([size,st,b[r.at],b[r.at+1],b[r.at+2]]);r.at+=3}}
 const BOOKS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21];
@@ -60,6 +64,8 @@ let px=0,stopX=()=>{},stopZ=()=>{},later=0;
 function place(){const c=cur();app.classList.toggle('tight',short||!!c.tight);ty=clamp(ty,Math.min(0,H-(c.h||H)*z),0);tx=clamp(tx,W-W*z,0);app.classList.toggle('zoomed',z>1.02||ty<-6);
   for(const s of slots){s.e.style.transform=`translateX(${-s.d*W+px}px)`;s.c.style.transform=s.d?'':`translate(${tx}px,${ty}px) scale(${z/rz})`;s.l.style.transform=s.d?'':`translate(${tx}px,${ty}px) scale(${z})`}popAt()}
 const settle=v=>{stopX();stopX=spring(px,0,v,x=>{px=x;place()},{k:330,c:31})};
+// moves a tall page up or down; false when it is already at that end
+let stopY=()=>{};function slide(d){const to=clamp(ty+d,Math.min(0,H-(cur().h||H)*z),0);if(Math.abs(to-ty)<1)return false;stopY();stopY=spring(ty,to,0,y=>{ty=y;place()});return true}
 function zoomTo(Z,x,y){stopZ();const a=[z,tx,ty],b=Z===1?[1,0,0]:[Z,x-(x-tx)*Z/z,y-(y-ty)*Z/z];stopZ=spring(0,1,0,p=>{z=Math.max(1,a[0]+(b[0]-a[0])*p);tx=a[1]+(b[1]-a[1])*p;ty=a[2]+(b[2]-a[2])*p;place()},{k:380,c:30,eps:.002},()=>fill(cur(),z))}
 function show(){glow();const m=S.page,su=surah(m);$('head').children[0].textContent=su?(S.ar?'سورة '+su[0]:su[1]):'';$('head').children[1].textContent=JUZ.length?(S.ar?'الجزء '+ORD[juz(m)-1]:'Juz '+juz(m)):'';$('foot').innerHTML=(spread?[m+1,m]:[m]).map(n=>`<span style="font-size:19px">${loc(n)}</span>`).join('');
   $('title').innerHTML=`${who(shown())[0]} <small>${who(shown())[1]}</small>`;$('seek').value=m;where(m);$('bMark').innerHTML=svg(S.marks.includes(m)?'marked':'mark');$('bMark').style.color=S.marks.includes(m)?'var(--lapis)':'';
@@ -92,8 +98,11 @@ const nameOf=(b,o)=>{const a=ayatOf(b).all[o],x=INDEX[a.s-1];return S.ar?`${x[0]
 const kept=()=>S.ayat.findIndex(a=>a.s===SEL.s&&a.v===SEL.v);
 function glow(){const c=slots.find(s=>s.d===0);for(const s of slots)if(s!==c||!SEL)s.l.classList.remove('on');if(!SEL||!AYAT)return;const o=selAyah();$('ay').setAttribute('aria-label',nameOf(book(),o));clearTimeout(picT);picT=setTimeout(()=>SEL&&!mode&&ready(),150);$('ayKeep').innerHTML=svg(kept()<0?'mark':'marked');$('ayKeep').style.color=kept()<0?'':'var(--lapis)';
   if(!c.geo||c.geo[0]?.book!==book())return;let d='';AT=null;for(const g of c.geo){const{ys,pitch,list}=ayatOn(g),a=list.find(a=>a.o===o);if(a)for(const[l,x1,x2]of a.parts){const X=x=>(g.x+(x-g.p.box[0])*g.s).toFixed(1),Y=y=>(g.y+(y-g.p.box[1])*g.s).toFixed(1),t=l?(ys[l-1]+(ys[l]-ys[l-1])*.36):ys[l]-pitch*.64,b=l<ys.length-1?ys[l]+(ys[l+1]-ys[l])*.36:ys[l]+pitch*.36;AT??={t:+Y(t),first:[+X(x1),+X(x2)]};AT.b=+Y(b);AT.last=[+X(x1),+X(x2)];d+=`M${X(x1)} ${Y(t)}H${X(x2)}V${Y(b)}H${X(x1)}Z`}}
+  if(AT&&seek){seek=false;const a=AT.t*z+ty,b=AT.b*z+ty;if(b>H-12||a<70)slide(a<70||b-a>H-90?70-a:H-12-b)}
   c.l.firstChild.setAttribute('d',d);c.l.classList.toggle('on',!!d);popAt()}
 function pick(a){if(!a&&!SEL)return;SEL=a;if(a)app.classList.remove('ctl');else AT=null;app.classList.toggle('sel',!!a);place();glow()}
+// keyboard: the ayah after or before the chosen one, or the first one on the page
+let seek=false;function stepAyah(d){const b=book(),A=ayatOf(b),o=SEL?clamp(selAyah()+d,0,A.all.length-1):A.first[S.page],n=pageOf(b,o);if(n<S.page||n>=S.page+step())go(n);seek=true;pick(startOf(b,o))}
 // the pop-up stands above the chosen ayah, or below it when there is no room, and moves with the page
 let AT=null;function popAt(){const e=$('ay');if(!SEL||!AT)return e.classList.remove('on');const X=x=>x*z+tx+px,Y=y=>y*z+ty,w=e.offsetWidth,h=e.offsetHeight,t=Y(AT.t),b=Y(AT.b),up=t>=h+16,down=!up&&b+h+16<=H,part=down?AT.last:AT.first;
   const x=(X(part[0])+X(part[1]))/2,y=up?t-h-8:down?b+8:clamp((Math.max(t,0)+Math.min(b,H)-h)/2,8,H-h-8);let l=clamp(x-w/2,8,W-w-8);
@@ -200,7 +209,7 @@ async function getAll(asked){if(getting||!navigator.serviceWorker?.controller)re
   }catch{if(off$.ready){off$.state='offStop';offShow()}}finally{getting=false}}
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();addAsk=e});addEventListener('appinstalled',()=>{addAsk=null;protect()});
-  navigator.serviceWorker.addEventListener('controllerchange',()=>getAll());addEventListener('online',()=>getAll());document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&getAll());
+  navigator.serviceWorker.addEventListener('controllerchange',()=>getAll());addEventListener('online',()=>getAll());document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;getAll();navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>setTimeout(getAll,1500)).catch(()=>{});
 }
 
@@ -216,7 +225,15 @@ for(const [b,i] of [['bIndex','list'],['bMark','mark'],['bSet','set'],['ayShare'
 $('ayKeep').onclick=keepAyah;$('ayShare').onclick=shareAyah;$('bIndex').onclick=()=>sheet('sIndex');$('bSet').onclick=()=>sheet('sSet');$('title').onclick=()=>browse();
 $('bMark').onclick=()=>{const p=S.page,i=S.marks.indexOf(p);i<0?S.marks.push(p):S.marks.splice(i,1);S.marks.sort((a,b)=>a-b);toast(t(i<0?'saved':'gone'));show()};
 $('seek').oninput=e=>where(+e.target.value);$('seek').onchange=e=>go(+e.target.value);
-addEventListener('keydown',e=>{if(e.target.matches('input'))return;const a={ArrowLeft:1,ArrowRight:-1}[e.key];if(a&&e.target!==btn)turn(a);if(e.key==='Escape'){sheet('');pick(null);if(mode)close(false)}});
+addEventListener('keydown',e=>{const k=e.key,on=e.target;if(k==='Escape'){sheet('');pick(null);if(mode)close(false);return}
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||on.matches('input')||mode||document.querySelector('.sheet.on'))return;const button=on.closest('button'),screen=H*.85;
+  if(k==='ArrowLeft'||k==='ArrowRight')turn(k==='ArrowLeft'?1:-1);
+  else if(k==='Home')go(1);else if(k==='End')go(604);
+  else if(k==='PageDown'||k===' '&&!button&&!e.shiftKey)slide(-screen)||turn(1);
+  else if(k==='PageUp'||k===' '&&!button)slide(screen)||turn(-1);
+  else if(k==='Enter'&&!button)stepAyah(0);
+  else if(k==='ArrowDown'||k==='ArrowUp'){const d=k==='ArrowDown'?1:-1;SEL?stepAyah(d):slide(-d*H*.25)}
+  else return;e.preventDefault()});
 
 app.oncontextmenu=e=>{if(!e.target.matches('#sPic img'))e.preventDefault()};
 boot().then(()=>{apply();resize();const ro=new ResizeObserver(resize);ro.observe(app)}).catch(()=>toast(t('fail')));

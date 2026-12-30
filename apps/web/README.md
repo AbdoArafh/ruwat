@@ -25,6 +25,19 @@ The whole reader as a web app that installs to the home screen and works offline
 - **Sharing** draws the ayah from the mushaf's own letters, line by line as printed. Text is never typed. The picture is made as soon as an ayah is chosen, so that sharing opens at once.
 - **Checked:** on all 12,080 pages, each of the 12,647,062 letters and marks belongs to one ayah or to a basmala line, and no mark is separated from its letter. The exceptions are three stray dots printed below the text.
 
+## Keyboard
+
+| Key | What it does |
+|---|---|
+| ← → | Next or previous page |
+| Page Down, Page Up, Space, Shift+Space | Move down or up a tall page, then turn it |
+| Home, End | First or last page |
+| Enter | Choose the first ayah on the page |
+| ↑ ↓ | Previous or next ayah when one is chosen, otherwise scroll a tall page |
+| Tab, Enter | Move between buttons and press them |
+| ↑ ↓ on the mushaf button | Change riwayah |
+| Esc | Close whatever is open |
+
 ## Build
 
     python3 apps/web/build.py OUT
@@ -43,9 +56,9 @@ Everything it needs is in this repository:
 
 - `sw.js` carries a list of every file with its fingerprint. A file is saved only if its fingerprint matches, so a wifi login page or a broken download can never become a mushaf page.
 - After opening, `app.js` downloads whatever is missing, nearest pages first, and continues after an interruption. On mobile data or with data saver on, it waits for the reader to tap Download in settings.
-- Files live in Cache Storage. Settings, bookmarks and the last page live in localStorage. The app asks the browser for persistent storage once everything is downloaded.
+- Files live in Cache Storage. Settings, bookmarks and the last page are saved at every change, in localStorage and in IndexedDB. Browsers write localStorage to the phone seconds later, so only IndexedDB keeps the page when the app is stopped suddenly. The app asks the browser for persistent storage once everything is downloaded.
 - The pages are stored exactly as compressed in `mushaf.bin`, 8 to a file, and unpacked when opened. The whole app takes about 9.6 MB.
-- A new version downloads only the files that changed, and takes over the next time the app is opened, once it is complete.
+- The app looks for a new version whenever it is opened or comes back to the front. It downloads only the files that changed, and once complete it takes over by itself and reopens on the same page.
 - `_headers` is for Cloudflare Pages and [`vercel.json`](../../vercel.json) for Vercel. Both ask browsers to check for new versions and search engines not to list the site.
 - Vercel builds and serves the site on every push, with no settings of its own. The Root Directory must be the base of this repository.
 - The host must send the files unchanged. Turn off any option that rewrites HTML or JavaScript.

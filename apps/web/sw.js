@@ -29,16 +29,21 @@ async function get(p, strict) {
 
 // A new version takes over only when everything it needs is here. If the reader had the whole
 // mushaf offline, that means the whole mushaf again (only changed files are downloaded).
+// It then takes over at once and reopens the app on the same page: phones keep an installed
+// app in the background for days, so waiting until it is closed could mean never.
 self.addEventListener('install', e => e.waitUntil((async () => {
   const whole = await (await caches.open(CACHE)).match(root + 'complete');
   const need = Object.keys(FILES).filter(p => whole || !isData(p));
   for (let i = 0; i < need.length; i += 4) await Promise.all(need.slice(i, i + 4).map(p => get(p, true)));
+  await self.skipWaiting();
 })()));
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE), keep = new Set([root + 'complete', ...Object.keys(FILES).map(key)]);
-  for (const r of await cache.keys()) if (!keep.has(r.url)) await cache.delete(r);
+  let update = false;
+  for (const r of await cache.keys()) if (!keep.has(r.url)) { update = true; await cache.delete(r); }
   await self.clients.claim();
+  if (update) for (const c of await self.clients.matchAll({type: 'window'})) c.navigate(c.url).catch(() => {});
 })()));
 
 self.addEventListener('fetch', e => {
