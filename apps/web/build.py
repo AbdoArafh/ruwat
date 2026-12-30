@@ -34,6 +34,9 @@ shutil.copy(shared / "ayat.json", out / "ayat.json")
 # Search index, made by mushaf/search_index.py.
 (out / "search.bin").write_bytes(pack([zlib.compress((shared / "search.json").read_bytes(), 9)]))
 
+# Which word of every mushaf is which word of Hafs, made by mushaf/words.py.
+(out / "words.bin").write_bytes(pack([zlib.compress((shared / "words.json").read_bytes(), 9)]))
+
 # Surah list: Arabic name, English name, ayat, page. The last row holds the first page of each juz.
 rows = json.loads((shared / "surahs.json").read_text())
 assert len(rows) == 115 and len(rows[114]) == 30
@@ -51,7 +54,7 @@ for f in ["names.ttf", "titles.woff2"]:
 # The app, with the shared names and texts put in.
 app = (web / "app.js").read_text()
 assert app.count("/*search.js*/") == 1
-app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("MUSHAF/", data + "/")
+app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("MUSHAF/", data + "/")
 for name in ["strings", "riwayat"]:
     mark = f"/*shared:{name}*/"
     assert app.count(mark) == 1

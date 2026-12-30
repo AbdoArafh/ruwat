@@ -7,7 +7,7 @@ QURANENC_DIR  list.json   from https://quranenc.com/api/v1/translations/list/en
 
 Writes shared/texts.json and shared/texts/ID/N.bin. Every .bin holds the texts of some ayat, one after another in the
 order of the Hafs mushaf, as deflated JSON. `null` means the same text as the ayah before it: the author explained them
-together. Inside a text, \\u0001...\\u0002 is a footnote and \\u0003...\\u0004 is a word the author marked.
+together. In words/ each file has six lists (see words()), each with a list per ayah. Inside a text, \\u0001...\\u0002 is a footnote and \\u0003...\\u0004 is a word the author marked.
 No word is changed. Only web page codes, empty lines and page-joining codes are taken out.
 """
 import hashlib, json, pathlib, re, shutil, sqlite3, sys, zlib
@@ -31,6 +31,7 @@ db = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True)
 enc, out = pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
 AYAT = [(s, a) for s, a in ((int(s), int(a)) for s, a in db.execute("select sura,aya from tafsir_moyassar"))]
 AYAT.sort()
+ENDS = json.loads((pathlib.Path(__file__).parent / "baghawi_ends.json").read_text())["ends"]
 assert len(AYAT) == 6236
 version = {t["key"]: t["version"] for t in json.loads((enc / "list.json").read_text())["translations"]}
 
@@ -56,6 +57,10 @@ def center(place):
     table, column = place.split(".")
     keys = ("surahNo", "ayahNo") if table == "QuranTafseer" else ("sura", "aya")
     got = {(int(s), int(a)): t or "" for s, a, t in db.execute(f"select {keys[0]},{keys[1]},{column} from {table}")}
+    # Excel keeps 32,767 characters in a cell. Four passages lost their ends there; baghawi_ends.json completes them.
+    for k in [k for k, t in got.items() if len(t) == 32767]:
+        keep, rest = ENDS[f"{k[0]}:{k[1]}"]
+        got[k] = got[k][:keep] + rest
     texts = [clean(got[k]) for k in AYAT]
     if column == "Mukhtasarar":  # _the words that are explained_
         texts = [re.sub(r"_([^_]*)_", "\3\\1\4", t).replace("_", "") for t in texts]
@@ -79,37 +84,75 @@ def pack(texts):
     return zlib.compress(json.dumps(texts, ensure_ascii=False, separators=(",", ":")).encode(), 9)
 
 
+def words():
+    """Per ayah, per word: [meaning, grammar, form, root, readings, note on the readings].
+
+    Readings are "" when all readers agree, else the lines "@readers/how" for stopping on the word, then those for
+    joining it to the next under their own title. The words on agreement are left out; the app says it."""
+    q = """select m.surahNo, m.ayahNo, m.meaning, i.irabMushakkal, f.sarf, w.root, q.content, q.note from word_content_meaning m
+           join word_content_irab i using (surahNo, ayahNo, wordNo) join word_content_sarf f using (surahNo, ayahNo, wordNo)
+           join word_statistics w using (surahNo, ayahNo, wordNo) join qeraat_info q using (surahNo, ayahNo, wordNo)
+           order by cast(m.surahNo as int), cast(m.ayahNo as int), cast(m.wordNo as int), q.rowid"""
+    got = {k: [] for k in AYAT}
+    for s, a, meaning, grammar, form, root, readings, note in db.execute(q):
+        parts = re.split(r"\s*---[{\[﴿]?([^{}\[\]\n-]+?)[}\]]?---\s*", readings.strip().strip('"').strip())
+        say = "" if parts[0].strip(" .") == AGREE else parts[0].strip()
+        for title, text in zip(parts[1::2], parts[2::2]):
+            if text.strip(" .") != AGREE:
+                say += f"\n#{title}\n{text.strip()}"
+        got[int(s), int(a)].append([(x or "").strip() for x in (meaning, grammar, form, root, say, note)])
+    # One note is filed under the wrong word: 50:35 has two for its third word, and 43:20 has none for its third.
+    # The second is word for word the note of 14 other places of the word 43:20 has there.
+    twice, lacks = got[50, 35], got[43, 20]
+    same = """select count(*) from qeraat_info q join word_statistics w using (surahNo, ayahNo, wordNo) where q.content =
+              (select content from qeraat_info where surahNo=50 and ayahNo=35 and wordNo=3 order by rowid desc limit 1)
+              and w.wordText = (select wordText from word_statistics where surahNo=43 and ayahNo=20 and wordNo=3)"""
+    assert len(twice) == 7 and len(lacks) == 14 and db.execute(same).fetchone()[0] == 14, "the source changed"
+    moved = twice.pop(3)
+    q = """select m.meaning, i.irabMushakkal, f.sarf, w.root from word_content_meaning m
+           join word_content_irab i using (surahNo, ayahNo, wordNo) join word_content_sarf f using (surahNo, ayahNo, wordNo)
+           join word_statistics w using (surahNo, ayahNo, wordNo) where surahNo=43 and ayahNo=20 and wordNo=3"""
+    lacks.insert(2, [*db.execute(q).fetchone(), moved[4], ""])
+    assert sum(map(len, got.values())) == 77432 and all(got.values())
+    return [got[k] for k in AYAT]
+
+
+AGREE = "لا خلاف بين القراء في هذا الموضع"
 folder, listed = out / "texts", []
 shutil.rmtree(folder, ignore_errors=True)
-for id_, lang, ar, en, by_ar, by_en, place in BOOKS:
-    texts = center(place) if "." in place else quranenc(place)
-    # Excel keeps 32,767 letters in a cell, so a text of exactly that length has lost its end before it reached us.
-    raw = db.execute(f"select sura,aya,{place.split('.')[1]} from {place.split('.')[0]}").fetchall() if place.endswith(".tafsir") else []
-    cut = sorted(AYAT.index((int(s), int(a))) for s, a, t in raw if len(t or "") == 32767)
-    short = [None if i and t == texts[i - 1] and AYAT[i][0] == AYAT[i - 1][0] else t for i, t in enumerate(texts)]
-    (folder / id_).mkdir(parents=True)
+
+
+def store(row, texts, turn=lambda t: t):
+    """Cuts the texts of all ayat in pieces and lists them."""
+    (folder / row["id"]).mkdir(parents=True)
+    length = lambda t: len(t if isinstance(t, str) else json.dumps(t, ensure_ascii=False)) if t else 0
     # ponytail: size is guessed from the letters, not measured; pieces come out within about a third of PIECE
-    whole = len(pack(short)) / max(1, sum(len(t or "") for t in short))
+    whole = len(pack(turn(texts))) / max(1, sum(map(length, texts)))
     pieces, start, size = [], 0, 0
-    for i, t in enumerate(short + [""]):
-        n = len(t or "") * whole
+    for i, t in enumerate(texts + [""]):
+        n = length(t) * whole
         # a new piece never starts with null, so that each can be read alone
-        if i == len(short) or (size + n / 2 > PIECE and t is not None and i > start):
-            body = pack(short[start:i])
-            (folder / id_ / f"{len(pieces)}.bin").write_bytes(body)
+        if i == len(texts) or (size + n / 2 > PIECE and t is not None and i > start):
+            body = pack(turn(texts[start:i]))
+            (folder / row["id"] / f"{len(pieces)}.bin").write_bytes(body)
             pieces.append([start, len(body), hashlib.sha256(body).hexdigest()[:32]])
             start, size = i, 0
         size += n
-    row = {"id": id_, "lang": lang, "ar": ar, "en": en, "byAr": by_ar, "byEn": by_en}
-    if "." not in place:
-        row["version"] = version[place]
-        row["url"] = f"https://quranenc.com/en/browse/{place}"
-    if cut:
-        row["cut"] = cut
     # the folder on the website carries this, so two versions never mix
     row["key"] = hashlib.sha256("".join(p[2] for p in pieces).encode()).hexdigest()[:10]
     row["pieces"] = pieces
     listed.append(row)
-    print(f"{id_:13} {len(pieces):3} files {sum(p[1] for p in pieces) / 1e6:6.2f} MB, largest {max(p[1] for p in pieces) // 1000} KB, "
-          f"{short.count(None)} shared, {sum(not t for t in texts)} empty, cut {cut}")
+    print(f"{row['id']:13} {len(pieces):3} files {sum(p[1] for p in pieces) / 1e6:6.2f} MB, largest {max(p[1] for p in pieces) // 1000} KB, "
+          f"{texts.count(None)} shared, {sum(t is not None and not t for t in texts)} empty")
+
+
+for id_, lang, ar, en, by_ar, by_en, place in BOOKS:
+    texts = center(place) if "." in place else quranenc(place)
+    row = {"id": id_, "lang": lang, "ar": ar, "en": en, "byAr": by_ar, "byEn": by_en}
+    if "." not in place:
+        row["version"] = version[place]
+        row["url"] = f"https://quranenc.com/en/browse/{place}"
+    store(row, [None if i and t == texts[i - 1] and AYAT[i][0] == AYAT[i - 1][0] else t for i, t in enumerate(texts)])
+store({"id": "words", "lang": "word", "ar": "معاني الكلمات وإعرابها", "en": "Word by word", "byAr": CENTER[0], "byEn": CENTER[1]}, words(),
+      lambda ayat: [[[w[k] for w in a] for a in ayat] for k in range(6)])  # all meanings, then all grammar...: smaller
 (out / "texts.json").write_text(json.dumps(listed, ensure_ascii=False, separators=(",", ":")) + "\n")

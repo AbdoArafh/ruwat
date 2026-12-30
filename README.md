@@ -30,7 +30,7 @@ Found a mistake in a page? Please open an issue with the riwayah and the page nu
 
 ## Tafsir and translations
 
-Six tafsirs in Arabic and one in English come from the [Tafsir Center for Quranic Studies](https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three English translations come from [QuranEnc.com](https://quranenc.com), with their version numbers. [`mushaf/texts.py`](mushaf/texts.py) cuts them into small files and changes no word: it only takes out web page codes and empty lines, and marks the footnotes. Found a mistake in a translation? Please report it to QuranEnc.com too.
+Six tafsirs in Arabic and one in English come from the [Tafsir Center for Quranic Studies](https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three English translations come from [QuranEnc.com](https://quranenc.com), with their version numbers. [`mushaf/texts.py`](mushaf/texts.py) cuts them into small files and changes no word: it only takes out web page codes and empty lines, and marks the footnotes. The ends of four passages of Al-Baghawi, cut off in that database, come from [tafsir_api](https://github.com/spa5k/tafsir_api). The meaning, grammar and qiraat notes of each word are from the Tafsir Center too. Found a mistake in a translation? Please report it to QuranEnc.com too.
 
 ## Licence
 

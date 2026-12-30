@@ -43,6 +43,8 @@ Each stage is built and tested in the web app first. The Android app then follow
    - **Books on the qiraat** the owner asked for: the qiraat section of Al-Mawsuah al-Quraniyyah, as in Al-Bahith al-Qurani, and Al-Mudih fi Wujuh al-Qiraat by Ibn Abi Maryam. To check first: a source we may republish, and whether the text can be matched to ayat.
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
+   - Built, except the books. Al-Mawsuah al-Quraniyyah opens at the ayah on [tafsir.app](https://tafsir.app) through a link; its text is not in this repository until its publisher or heirs allow it. Al-Mudih is still to be checked.
+   - For the owner to review in the printed mushafs: the fatha of دون in Hafs 33:17, and the place of ayah number 45 in As-Susi, surah 8.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.

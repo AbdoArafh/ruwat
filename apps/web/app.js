@@ -106,11 +106,17 @@ const pageOf=(b,o)=>{const f=ayatOf(b).first;let n=1;while(n<604&&f[n+1]<=o)n++;
 const startOf=(b,o)=>{const a=ayatOf(b).all[o];return{s:a.s,v:a.n>1?ayatOf(b).all[o-1].v:a.s===1&&a.v>1?1:0}};
 const lastSel=(b,o)=>{const A=ayatOf(b).all;while(SEL.e&&A[o].v<SEL.e&&A[o+1]?.s===SEL.s)o++;return o},nameOf=(b,o)=>span(b,o,lastSel(b,o));
 const kept=()=>S.ayat.findIndex(a=>a.s===SEL.s&&a.v===SEL.v);
-function glow(){const c=slots.find(s=>s.d===0);for(const s of slots)if(s!==c||!SEL)s.l.classList.remove('on');if(!SEL||!AYAT)return;const o=selAyah(),oE=lastSel(book(),o);$('ay').setAttribute('aria-label',nameOf(book(),o));clearTimeout(picT);picT=setTimeout(()=>SEL&&!mode&&ready(),150);for(const k of['ayKeep','rdKeep']){$(k).innerHTML=svg(kept()<0?'mark':'marked');$(k).style.color=kept()<0?'':'var(--lapis)'}
-  if(!c.geo||c.geo[0]?.book!==book())return;let d='';AT=null;for(const g of c.geo){const{ys,pitch,list}=ayatOn(g),l2=list.filter(a=>a.o>=o&&a.o<=oE);for(const a of l2)for(const[l,x1,x2]of a.parts){const X=x=>(g.x+(x-g.p.box[0])*g.s).toFixed(1),Y=y=>(g.y+(y-g.p.box[1])*g.s).toFixed(1),t=l?Math.max(ys[l-1]+(ys[l]-ys[l-1])*.36,ys[l]-pitch*.8):ys[l]-pitch*.64,b=l<ys.length-1?Math.min(ys[l]+(ys[l+1]-ys[l])*.36,ys[l]+pitch*.5):ys[l]+pitch*.36;AT??={t:+Y(t),first:[+X(x1),+X(x2)]};AT.b=+Y(b);AT.last=[+X(x1),+X(x2)];d+=`M${X(x1)} ${Y(t)}H${X(x2)}V${Y(b)}H${X(x1)}Z`}}
+function glow(){const c=slots.find(s=>s.d===0),token=glow.n=(glow.n||0)+1;for(const s of slots)if(s!==c||!SEL)s.l.classList.remove('on');if(!SEL||!AYAT)return;const o=selAyah(),oE=lastSel(book(),o),word=wordy();$('ay').setAttribute('aria-label',nameOf(book(),o));$('ay').classList.toggle('word',word);$('ayTo').textContent=t(word?'ayah':'word');clearTimeout(picT);if(!word)picT=setTimeout(()=>SEL&&!mode&&ready(),150);for(const k of['ayKeep','rdKeep']){$(k).innerHTML=svg(kept()<0?'mark':'marked');$(k).style.color=kept()<0?'':'var(--lapis)'}
+  if(!c.geo||c.geo[0]?.book!==book())return;
+  if(word){const at=SEL,b=book();hereW(b).then(ws=>{if(SEL!==at||token!==glow.n||c.geo?.[0]?.book!==b)return;if(ws.length&&ws[0].o!==selAyah()){Object.assign(SEL,startOf(b,ws[0].o));if(READ.on&&!READ.moving)readName()}
+    const boxes=g=>ws.filter(w=>w.n===g.n).flatMap(w=>{const j=w.i-w.first,q=wordsOn(g).filter(v=>v.o===w.o&&v.real)[j];return q?[[q.l,q.x0-70,q.x1+70]]:[]});glowOn(c,ws.length?boxes:g=>ayatOn(g).list.filter(a=>a.o===selAyah()).flatMap(a=>a.parts),ws.length?'w':'a')}).catch(()=>{});return}
+  glowOn(c,g=>ayatOn(g).list.filter(a=>a.o>=o&&a.o<=oE).flatMap(a=>a.parts),'a')}
+// marks parts of the page: from word to word the mark glides, between a word and an ayah it fades over
+function glowOn(c,partsOf,kind){let d='';AT=null;for(const g of c.geo){const{ys,pitch}=ayatOn(g);for(const[l,x1,x2]of partsOf(g)){const X=x=>(g.x+(x-g.p.box[0])*g.s).toFixed(1),Y=y=>(g.y+(y-g.p.box[1])*g.s).toFixed(1),t=l?Math.max(ys[l-1]+(ys[l]-ys[l-1])*.36,ys[l]-pitch*.8):ys[l]-pitch*.64,b=l<ys.length-1?Math.min(ys[l]+(ys[l+1]-ys[l])*.36,ys[l]+pitch*.5):ys[l]+pitch*.36;AT??={t:+Y(t),first:[+X(x1),+X(x2)]};AT.b=+Y(b);AT.last=[+X(x1),+X(x2)];d+=`M${X(x1)} ${Y(t)}H${X(x2)}V${Y(b)}H${X(x1)}Z`}}
   if(AT&&seek){seek=false;const a=AT.t*z+ty,b=AT.b*z+ty;top=READ.low?14:70,V=H-READ.low;if(b>V-12||a<top)slide(a<top||b-a>V-top-20?top-a:V-12-b)}
-  c.l.firstChild.setAttribute('d',d);c.l.classList.toggle('on',!!d);popAt()}
-function pick(a){if(!a&&!SEL)return;SEL=a;if(a)app.classList.remove('ctl');else AT=null;app.classList.toggle('sel',!!a);place();glow();stepper();a?readSync():READ.moving||sheet_()}
+  const e=c.l.firstChild,was=c.l.classList.contains('on');if(was&&d&&e.getAttribute('d')!==d&&!calm.matches){$('ay').classList.add('mv');clearTimeout(glowOn.t);glowOn.t=setTimeout(()=>$('ay').classList.remove('mv'),380);if(c.l.kind!==kind||kind==='a')e.animate([{opacity:.15},{opacity:1}],{duration:300,easing:'ease-out'})}
+  c.l.classList.toggle('glide',was&&kind==='w'&&c.l.kind==='w');c.l.kind=kind;e.setAttribute('d',d);c.l.classList.toggle('on',!!d);popAt()}
+function pick(a){pick.n=(pick.n||0)+1;if(!a&&!SEL)return;SEL=a;if(a)app.classList.remove('ctl');else AT=null;app.classList.toggle('sel',!!a);place();glow();stepper();a?readSync():READ.moving||sheet_()}
 // keyboard: the ayah after or before the chosen one, or the first one on the page
 let seek=false;function stepAyah(d){const b=book(),A=ayatOf(b),o=SEL?clamp(selAyah()+d,0,A.all.length-1):A.first[S.page],n=pageOf(b,o);if(n<S.page||n>=S.page+step())go(n);seek=true;pick(startOf(b,o))}
 // the pop-up stands above the chosen ayah, or below it when there is no room, and moves with the page
@@ -118,7 +124,8 @@ let AT=null;function popAt(){const e=$('ay');if(!SEL||!AT)return e.classList.rem
   const x=(X(part[0])+X(part[1]))/2,y=up?t-h-8:down?b+8:clamp((Math.max(t,0)+Math.min(b,H)-h)/2,8,H-h-8);let l=clamp(x-w/2,8,W-w-8);
   if(S.pick&&y+h>btn.offsetTop-8&&y<btn.offsetTop+56)l=S.left?Math.max(l,btn.offsetLeft+60):Math.min(l,btn.offsetLeft-w-12);
   e.style.left=l+'px';e.style.top=y+'px';e.style.transformOrigin=`${clamp(x-l,14,w-14)}px ${down?0:100}%`;e.classList.toggle('on',b>0&&t<H)}
-function ayahAt(x,y){const c=cur();if(!c.geo||!AYAT)return null;const X=(x-tx)/z,Y=(y-ty)/z,g=c.geo.length>1&&X<W/2?c.geo[1]:c.geo[0];if(!g)return null;const{ys,pitch,list}=ayatOn(g),px=g.p.box[0]+(X-g.x)/g.s,py=g.p.box[1]+(Y-g.y)/g.s+pitch*.14;let l=0;ys.forEach((v,i)=>{if(Math.abs(v-py)<Math.abs(ys[l]-py))l=i});if(Math.abs(ys[l]-py)>pitch)return null;
+function spotAt(x,y){const c=cur();if(!c.geo||!AYAT)return null;const X=(x-tx)/z,Y=(y-ty)/z,g=c.geo.length>1&&X<W/2?c.geo[1]:c.geo[0];if(!g)return null;const{ys,pitch,list}=ayatOn(g),px=g.p.box[0]+(X-g.x)/g.s,py=g.p.box[1]+(Y-g.y)/g.s+pitch*.14;let l=0;ys.forEach((v,i)=>{if(Math.abs(v-py)<Math.abs(ys[l]-py))l=i});return Math.abs(ys[l]-py)>pitch?null:{g,l,px,list}}
+function ayahAt(x,y){const p=spotAt(x,y);if(!p)return null;const{g,l,px,list}=p;
   let best=null,far=1e9;for(const a of list)for(const[i,x1,x2]of a.parts)if(i===l){const d=px<x1?x1-px:px>x2?px-x2:0;if(d<far){far=d;best=a}}return best&&startOf(g.book,best.o)}
 function keepAyah(){const i=kept();if(i<0)S.ayat.push({s:SEL.s,v:SEL.v});else S.ayat.splice(i,1);S.ayat.sort((a,b)=>a.s-b.s||a.v-b.v);save();toast(t(i<0?'aySaved':'ayGone'));glow()}
 // the letters of one line between two places; the middle of the ink decides, and the page edges leave nothing out
@@ -135,7 +142,7 @@ function wordsOf({L}){const runs=[],loose=[];let run=null,end=null;
     if(b[1]*k>420&&r-l<420)run.up=(run.up??true);else if(adv)run.up=false;
     if(adv>0){run.x0=Math.min(run.x0,x);run.x1=Math.max(run.x1,x+adv)}else if(adv<0){run.x0=Math.min(run.x0,l);run.x1=Math.max(run.x1,r)}
     run.l=Math.min(run.l??1e9,l);run.r=Math.max(run.r??-1e9,r);end=adv<0?null:x+adv}
-  const words=[];for(const r of runs.sort((a,b)=>b.x1-a.x1)){const w=words.at(-1);if(r.x1-r.x0<30||r.up)loose.push(r);else if(w&&w.x0-r.x1<100){w.x0=Math.min(w.x0,r.x0);w.L.push(...r.L)}else words.push(r)}
+  const words=[];for(const r of runs.sort((a,b)=>b.x1-a.x1)){const w=words.at(-1);if(r.x1-r.x0<30||r.up||r.L.every((v,i)=>i%4||PAUSE.has(v)))loose.push(r);else if(w&&w.x0-r.x1<100){w.x0=Math.min(w.x0,r.x0);w.L.push(...r.L)}else words.push(r)}
   // Signs drawn on their own. A pause sign belongs to the word it follows, another mark to the word it is on or nearest to,
   // and a wide one, such as the star of a quarter, stands as a word.
   // Marks trail behind their letter, so the word on the right is preferred when both are near.
@@ -143,7 +150,7 @@ function wordsOf({L}){const runs=[],loose=[];let run=null,end=null;
   for(const w of words)w.end=w.x0;for(const r of loose){const stop=r.L.some((v,i)=>i%4===0&&PAUSE.has(v));const m=(r.l+r.r)/2,on=stop?least(w=>Math.abs(w.end-r.r)):least(w=>far(w,m));if(on&&(r.r-r.l<500||!far(on,m))){on.L.push(...r.L);if(stop)on.x0=Math.min(on.x0,r.l)}else{r.x0=r.end=r.l;r.x1=r.r;words.push(r);words.sort((a,b)=>b.x1-a.x1)}}
   const gaps=words.map((w,i)=>i?words[i-1].end-w.x1:0),usual=[...gaps.slice(1)].sort((a,b)=>a-b)[gaps.length>>1]||0;words.forEach((w,i)=>{w.gap=i?Math.max(60,words[i-1].x0-w.x1):0;w.tight=i>0&&gaps[i]<Math.min(190,usual*.62)||w.L.includes(AYAT.marker)&&w.L.indexOf(AYAT.marker)%4===0});return words}
 // The words of some ayat, set one after another from the right in lines of the usual width. Nothing is typed or reshaped.
-const WIDE=17000,SPACE=290,PAUSE=new Set([82,87,167,389,490,527,556,737,829]);
+const WIDE=17000,SPACE=290,PAUSE=new Set([82,87,167,389,475,490,514,527,556,589,737,829]);
 async function rowsFrom(b,o,e){const lines=await linesOf(b,o,e),rows=[],chain=[];
   for(const l of lines)wordsOf(l).forEach((w,i)=>{const x={...w,y:l.y,gap:i?Math.min(w.gap,SPACE):SPACE};if(w.tight&&chain.length)chain.at(-1).push(x);else chain.push([x])});
   let row=null;const wide=c=>c.reduce((n,x,i)=>n+x.x1-x.x0+(i?x.gap:0),0);
@@ -164,10 +171,10 @@ async function shareAyah(){const p=ready(),{c,file}=p.done||await p.made;
   if(navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
   $('sPic').innerHTML=head('picture')+`<div class="body"><p>${t('pictureS')}</p><img alt="${nameOf(book(),selAyah())}" src="${c.toDataURL()}"></div>`;sheet('sPic')}
 
-// ---- touch: swipe turns, drag scrolls, pinch zooms, tap shows controls, hold chooses an ayah ----
+// ---- touch: swipe turns, drag scrolls, pinch zooms, tap shows controls, hold chooses a word, or an ayah on its number ----
 let held=0;
 const P=new Map();let g0=null,tapT=0,tapAt=null,fling=0;
-wrap.onpointerdown=e=>{wrap.setPointerCapture(e.pointerId);cancelAnimationFrame(fling);stopX();stopZ();P.set(e.pointerId,pt(e));start();clearTimeout(held);if(P.size===1&&!e.button)held=setTimeout(()=>{const g=g0;if(!g||g.n!==1||g.ax)return;const a=ayahAt(g.x,g.y);if(!a)return;g0=null;if(px)settle(0);try{navigator.vibrate?.(12)}catch{}pick(a)},380)};
+wrap.onpointerdown=e=>{wrap.setPointerCapture(e.pointerId);cancelAnimationFrame(fling);stopX();stopZ();P.set(e.pointerId,pt(e));start();clearTimeout(held);if(P.size===1&&!e.button)held=setTimeout(()=>{const g=g0;if(!g||g.n!==1||g.ax)return;const a=ayahAt(g.x,g.y);if(!a)return;g0=null;if(px)settle(0);try{navigator.vibrate?.(12)}catch{}const n=pick.n=(pick.n||0)+1;spotWord(g.x,g.y).catch(()=>null).then(w=>{if(n===pick.n)w?pickWord(w):pick(a)})},380)};
 function start(){const a=[...P.values()];if(a.length===2){const[p,q]=a;g0={n:2,d:Math.hypot(p[0]-q[0],p[1]-q[1]),z,cx:(p[0]+q[0])/2,cy:(p[1]+q[1])/2,tx,ty}}else if(a.length===1)g0={n:1,x:a[0][0],y:a[0][1],tx,ty,px,vx:0,lx:a[0][0],t:performance.now(),ax:'',dx:0,vy:0,ly:a[0][1],lt:performance.now(),after:g0?.n===2}}
 wrap.onpointermove=e=>{if(!P.has(e.pointerId)||!g0)return;P.set(e.pointerId,pt(e));const a=[...P.values()];
   if(g0.n===2&&a.length>1){const[p,q]=a,cx=(p[0]+q[0])/2,cy=(p[1]+q[1])/2;z=clamp(g0.z*Math.hypot(p[0]-q[0],p[1]-q[1])/g0.d,1,4);tx=cx-(g0.cx-g0.tx)*z/g0.z;ty=cy-(g0.cy-g0.ty)*z/g0.z;return place()}
@@ -215,6 +222,7 @@ btn.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault
 
 /*deco.js*/
 /*search.js*/
+/*words.js*/
 /*read.js*/
 // ---- sheets ----
 let tab='surahs';const head=k=>`<header><h2>${t(k)}</h2><button class="ic" data-x aria-label="${t('close')}">${svg('x')}</button></header>`;
@@ -263,12 +271,13 @@ function apply(){$('sFind').innerHTML='';FIND.last='';$('bar').content=PAPER[S.t
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1900)}
 
 for(const [b,i] of [['bIndex','list'],['bMark','mark'],['bSet','set'],['ayShare','share'],['ayRead','read'],['bFind','find'],['stP','up'],['stN2','down'],['stL','find'],['stX','x']])$(b).innerHTML=svg(i);
-$('ayKeep').onclick=keepAyah;$('ayShare').onclick=shareAyah;$('bFind').onclick=()=>sheet('sFind');$('stL').onclick=()=>{pick(null);sheet('sFind')};$('stP').onclick=()=>step_(FIND.at-1);$('stN2').onclick=()=>step_(FIND.at+1);$('stX').onclick=()=>pick(null);$('bIndex').onclick=()=>sheet('sIndex');$('bSet').onclick=()=>sheet('sSet');$('title').onclick=()=>browse();
+$('ayTo').onclick=()=>turnTo(wordy());$('ayKeep').onclick=keepAyah;$('ayShare').onclick=shareAyah;$('bFind').onclick=()=>sheet('sFind');$('stL').onclick=()=>{pick(null);sheet('sFind')};$('stP').onclick=()=>step_(FIND.at-1);$('stN2').onclick=()=>step_(FIND.at+1);$('stX').onclick=()=>pick(null);$('bIndex').onclick=()=>sheet('sIndex');$('bSet').onclick=()=>sheet('sSet');$('title').onclick=()=>browse();
 $('bMark').onclick=()=>{const p=S.page,i=S.marks.indexOf(p);i<0?S.marks.push(p):S.marks.splice(i,1);S.marks.sort((a,b)=>a-b);toast(t(i<0?'saved':'gone'));show()};
 $('seek').oninput=e=>where(+e.target.value);$('seek').onchange=e=>go(+e.target.value);
 addEventListener('keydown',e=>{const k=e.key,on=e.target;if(ask.open)return;if(k==='Escape'){if(from)return sheet(from);sheet('');pick(null);if(mode)close(false);return}
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||on.matches('input')||mode)return;if(READ.on&&(k==='ArrowLeft'||k==='ArrowRight')){readKey(k==='ArrowLeft'?1:-1);return e.preventDefault()}if(READ.on&&!on.closest('button')&&['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(k)){panes[1].scrollBy({top:(k==='ArrowUp'||k==='PageUp'||k===' '&&e.shiftKey?-1:1)*(k.startsWith('Arrow')?90:view.clientHeight*.85),behavior:calm.matches?'auto':'smooth'});return e.preventDefault()}if(panel())return;const button=on.closest('button'),screen=H*.85;
-  if(k==='ArrowLeft'||k==='ArrowRight')turn(k==='ArrowLeft'?1:-1);
+  if(wordy()&&(k==='ArrowLeft'||k==='ArrowRight'))stepWord(k==='ArrowLeft'?1:-1);
+  else if(k==='ArrowLeft'||k==='ArrowRight')turn(k==='ArrowLeft'?1:-1);
   else if(k==='Home')go(1);else if(k==='End')go(604);
   else if(k==='PageDown'||k===' '&&!button&&!e.shiftKey)slide(-screen)||turn(1);
   else if(k==='PageUp'||k===' '&&!button)slide(screen)||turn(-1);
