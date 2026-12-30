@@ -117,10 +117,34 @@ function letters(g,l,x1,x2){const{L,box,ys}=g.p,out=[];for(let i=0;i<L.length;i+
 // the printed lines of some ayat; ayat that share a printed line stay on it together
 async function linesOf(b,o,e){const A=ayatOf(b),lines=[];for(let n=pageOf(b,o)-(o===A.first[pageOf(b,o)]&&o?1:0),to=pageOf(b,e);n<=to;n++){const g={n,book:b,p:(await load(n))(b)},{ys,pitch,list}=ayatOn(g);
     for(const a of list)if(a.o>=o&&a.o<=e)for(const[l,x1,x2]of a.parts){const L=letters(g,l,x1,x2),was=lines.at(-1);if(!L.length)continue;if(was?.n===n&&was.i===l){was.L.push(...L);was.x1=Math.min(was.x1,x1)}else lines.push({n,i:l,L,y:ys[l],pitch,x1,x2,w:g.p.box[2]-g.p.box[0],l:g.p.box[0]})}}return lines}
-// draws them to fill the width, and says how high they are; without `g` it only measures
-function drawLines(g,lines,w,pad,th){const s=(w-pad*2)/Math.max(...lines.map(l=>l.w)),lh=Math.max(...lines.map(l=>l.pitch))*s;
-  if(g)lines.forEach((l,i)=>{const one=lines.length===1,ox=one?(w-(l.x2-l.x1)*s)/2-(l.x1-l.l)*s:(w-l.w*s)/2,up=l.pitch*.95;paint(g,{box:[l.l,l.y-up,l.l+l.w,l.y+l.pitch*.7],L:l.L},s,ox,pad+lh*(i+.68)-up*s,th)});return pad+lines.length*lh}
-async function picture(){const b=book(),o=selAyah();await document.fonts.ready;const lines=await linesOf(b,o,lastSel(b,o)),w=1080,pad=56,h=Math.ceil(drawLines(null,lines,w,pad)+150),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle=PAPER[S.theme];g.fillRect(0,0,w,h);drawLines(g,lines,w,pad,S.theme);
+// Words on a printed line, right to left: [{x0,x1,L,gap}]. The mushaf draws a word in one go: its letters meet,
+// and between words the pen jumps. `gap` is the space before a word, and `tight` means a line may not break there.
+const bounds=h=>h.b??=(()=>{const v=h.d.match(/-?\d+/g)||[0,0],b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<v.length;i+=2){b[0]=Math.min(b[0],v[i]);b[2]=Math.max(b[2],v[i]);b[1]=Math.min(b[1],v[i+1]);b[3]=Math.max(b[3],v[i+1])}return b})();
+function wordsOf({L}){const runs=[],loose=[];let run=null,end=null;
+  for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],x=L[i+1],size=styles[L[i+3]][0],adv=h.adv*size/2000,k=size/2/h.u,b=bounds(h),l=x+b[0]*k,r=x+b[2]*k;if(end===null||Math.abs(x-end)>40)runs.push(run={x0:1e9,x1:-1e9,L:[]});run.L.push(L[i],x,L[i+2],L[i+3]);
+    if(b[1]*k>420&&r-l<420)run.up=(run.up??true);else if(adv)run.up=false;
+    if(adv>0){run.x0=Math.min(run.x0,x);run.x1=Math.max(run.x1,x+adv)}else if(adv<0){run.x0=Math.min(run.x0,l);run.x1=Math.max(run.x1,r)}
+    run.l=Math.min(run.l??1e9,l);run.r=Math.max(run.r??-1e9,r);end=adv<0?null:x+adv}
+  const words=[];for(const r of runs.sort((a,b)=>b.x1-a.x1)){const w=words.at(-1);if(r.x1-r.x0<30||r.up)loose.push(r);else if(w&&w.x0-r.x1<100){w.x0=Math.min(w.x0,r.x0);w.L.push(...r.L)}else words.push(r)}
+  // Signs drawn on their own. A pause sign belongs to the word it follows, another mark to the word it is on or nearest to,
+  // and a wide one, such as the star of a quarter, stands as a word.
+  // Marks trail behind their letter, so the word on the right is preferred when both are near.
+  const far=(w,m)=>m<w.x0?Math.max(0,w.x0-m-180):Math.max(0,m-w.x1),least=f=>words.reduce((a,w)=>!a||f(w)<f(a)?w:a,null);
+  for(const w of words)w.end=w.x0;for(const r of loose){const stop=r.L.some((v,i)=>i%4===0&&PAUSE.has(v));const m=(r.l+r.r)/2,on=stop?least(w=>Math.abs(w.end-r.r)):least(w=>far(w,m));if(on&&(r.r-r.l<500||!far(on,m))){on.L.push(...r.L);if(stop)on.x0=Math.min(on.x0,r.l)}else{r.x0=r.end=r.l;r.x1=r.r;words.push(r);words.sort((a,b)=>b.x1-a.x1)}}
+  const gaps=words.map((w,i)=>i?words[i-1].end-w.x1:0),usual=[...gaps.slice(1)].sort((a,b)=>a-b)[gaps.length>>1]||0;words.forEach((w,i)=>{w.gap=i?Math.max(60,words[i-1].x0-w.x1):0;w.tight=i>0&&gaps[i]<Math.min(190,usual*.62)||w.L.includes(AYAT.marker)&&w.L.indexOf(AYAT.marker)%4===0});return words}
+// The words of some ayat, set one after another from the right in lines of the usual width. Nothing is typed or reshaped.
+const WIDE=17000,SPACE=290,PAUSE=new Set([82,87,167,389,490,527,556,737,829]);
+async function rowsFrom(b,o,e){const lines=await linesOf(b,o,e),rows=[],chain=[];
+  for(const l of lines)wordsOf(l).forEach((w,i)=>{const x={...w,y:l.y,gap:i?Math.min(w.gap,SPACE):SPACE};if(w.tight&&chain.length)chain.at(-1).push(x);else chain.push([x])});
+  let row=null;const wide=c=>c.reduce((n,x,i)=>n+x.x1-x.x0+(i?x.gap:0),0);
+  for(const c of chain){const n=wide(c);if(row&&row.n+c[0].gap+n<=WIDE){row.n+=c[0].gap+n;row.w.push(...c)}else rows.push(row={n,w:[...c]})}
+  return{rows,pitch:Math.max(...lines.map(l=>l.pitch))}}
+// Draws the rows and says how high they are; without `g` it only measures. Full lines reach both edges, as in a mushaf.
+function drawRows(g,{rows,pitch},w,pad,th,middle){const s=(w-pad*2)/WIDE,lh=pitch*s;
+  if(g)rows.forEach((r,i)=>{const last=i===rows.length-1,free=r.w.filter((q,j)=>j&&!q.tight).length,more=last||!free?0:Math.min(420,(WIDE-r.n)/free),up=pitch*1.05;let x=last&&middle&&rows.length===1?(WIDE+r.n)/2:WIDE;const L=[];
+    r.w.forEach((q,j)=>{if(j)x-=q.gap+(q.tight?0:more);const d=Math.round(x-q.x1);for(let k=0;k<q.L.length;k+=4)L.push(q.L[k],q.L[k+1]+d,q.L[k+2]-q.y,q.L[k+3]);x-=q.x1-q.x0});
+    paint(g,{box:[-300,-up,WIDE+300,pitch*.8],L},s,pad-300*s,pad+lh*(i+.68)-up*s,th)});return pad+rows.length*lh}
+async function picture(){const b=book(),o=selAyah();await document.fonts.ready;const text=await rowsFrom(b,o,lastSel(b,o)),w=1080,pad=56,h=Math.ceil(drawRows(null,text,w,pad)+150),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle=PAPER[S.theme];g.fillRect(0,0,w,h);drawRows(g,text,w,pad,S.theme,true);
   const css=getComputedStyle(app);g.fillStyle=css.getPropertyValue('--line').trim();g.fillRect(pad,h-112,w-pad*2,2);g.fillStyle=css.getPropertyValue('--soft').trim();g.direction=S.ar?'rtl':'ltr';g.textBaseline='middle';g.font='36px Mushaf,Marker,"Markazi Text",serif';if(!S.ar)g.font='36px "Markazi Text",serif';
   const[q,f]=who(shown());g.textAlign=S.ar?'right':'left';g.fillText(nameOf(b,o),S.ar?w-pad:pad,h-58);g.textAlign=S.ar?'left':'right';g.fillText(`${q} ${f}`,S.ar?pad:w-pad,h-58);return c}
 // the picture is made as soon as an ayah is chosen, so that sharing opens at once

@@ -26,7 +26,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Filters that can be combined: start or end of the ayah, surah or juz, a word it must have, a word it must not have, and where the letters differ from another riwayah.
    - Built.
 
-   **3.5. Flowing ayah text:** in search results and shared pictures, an ayah starts at the right and runs on, instead of keeping the empty space of the printed line. The words are still the mushaf's own drawings, moved and never typed. Needs a way to tell words apart on the page, which stages 8 and 9 also need.
+   **3.5. Flowing ayah text:** in search results and shared pictures, an ayah starts at the right and runs on, instead of keeping the empty space of the printed line. The words are still the mushaf's own drawings, moved and never typed. Built. The mushafs draw each word in one go, so the app can tell words apart: in Hafs, 6,230 of 6,236 ayat have exactly as many words as the published text. Stages 8 and 9 can build on this.
 4. **Tafsir and meanings:** in the chosen language, from sources we may include.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
@@ -35,6 +35,12 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Every difference is shown to a qualified reviewer with both sources side by side. Nothing is changed automatically.
    - Every approved correction is listed with its reason and sources, as `mushaf/ayah_numbers.json` does for ayah numbers.
    - This comes before tapping words and our own layout, because both build on it.
+
+   **7.5. Text for every riwayah,** so that search covers all twenty. Seven have a published text; thirteen are searched in the Hafs text today.
+   - First look for published texts we may include.
+   - For the rest, start from the closest riwayah that has a text and apply the known differences, from published datasets of the qiraat.
+   - Check the result against the mushaf itself: every printed word is known, so a word whose letters are drawn differently must be a listed difference, and the other way round.
+   - A text made this way is for searching only and says how it was made. Quran text shown in the app still comes only from the mushafs, or from a text approved in stage 7.
 8. **Tap a word:** how each riwayah reads it. Needs a map from shapes to words, and a review of the differences.
 9. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps.
    - Needs a checked text for every riwayah; today 13 have none. Text is never made by editing Hafs.
