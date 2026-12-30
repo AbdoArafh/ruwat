@@ -17,5 +17,67 @@
       "why": "The PDF has the word at the start of the fourth line but left its kasra at the end of the third, where Hafs has the word. The other mushafs print the kasra at exactly this place in the word, and the King Fahd Complex text of Shubah has it",
       "approved": "project owner, December 2026"
     }
+  ],
+  "remove": [
+    {
+      "book": 5,
+      "page": 308,
+      "shape": "4a71a34a7f1413942185b449189808f5",
+      "at": [
+        17531,
+        28433
+      ],
+      "what": "A small dot, below the last line",
+      "why": "It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 9,
+      "page": 604,
+      "shape": "4a71a34a7f1413942185b449189808f5",
+      "at": [
+        6670,
+        25219
+      ],
+      "what": "A small dot, before the last marker of the mushaf",
+      "why": "It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 11,
+      "page": 531,
+      "shape": "4a71a34a7f1413942185b449189808f5",
+      "at": [
+        18260,
+        28740
+      ],
+      "what": "A small dot, below the last line",
+      "why": "It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 14,
+      "page": 568,
+      "shape": "4a71a34a7f1413942185b449189808f5",
+      "at": [
+        18740,
+        28196
+      ],
+      "what": "A small dot, below the last line",
+      "why": "It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 18,
+      "page": 477,
+      "shape": "4a71a34a7f1413942185b449189808f5",
+      "at": [
+        12472,
+        8578
+      ],
+      "what": "A small dot, inside 41:5, after وفي",
+      "why": "It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place",
+      "approved": "project owner, December 2026"
+    }
   ]
 }

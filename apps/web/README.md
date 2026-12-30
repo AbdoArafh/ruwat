@@ -26,7 +26,7 @@ The whole reader as a web app that installs to the home screen and works offline
 - **Flowing ayah text:** `wordsOf` in `app.js` finds the words of a printed line by the jumps of the pen, and `rowsFrom` sets them one after another from the right. Search results and shared pictures use it.
 - **Where ayat are:** the app finds the markers on the page itself. `shared/ayat.json`, made by `mushaf/ayat.py`, only says how many ayat end on each page and where a riwayah's ayah ends differ from Hafs.
 - **Sharing** draws the ayah from the mushaf's own letters, line by line as printed. Text is never typed. The picture is made as soon as an ayah is chosen, so that sharing opens at once.
-- **Checked:** on all 12,080 pages, each of the 12,647,062 letters and marks belongs to one ayah or to a basmala line, and no mark is separated from its letter. The exceptions are three stray dots printed below the text.
+- **Checked:** on all 12,080 pages, each of the 12,647,057 letters and marks belongs to one ayah or to a basmala line, and no mark is separated from its letter.
 
 ## Keyboard
 

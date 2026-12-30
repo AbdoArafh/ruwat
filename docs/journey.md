@@ -5,7 +5,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 ## 1. One small file instead of twenty big ones (`eff6469`)
 
 - **Problem:** the twenty mushafs are PDFs of about 95 MB together. That is too much for a slow or limited connection.
-- **What we saw:** a mushaf page uses the same letter drawings again and again. In all twenty there are only 995 different ones.
+- **What we saw:** a mushaf page uses the same letter drawings again and again. In all twenty there are only 994 different ones.
 - **What we did:** keep each drawing once, then only where it stands on each page: about 12.6 million letters.
 - **Result:** one file of about 9 MB. No letter was typed or redrawn, and all 12,080 pages were drawn again and compared with their PDFs. Nine differ slightly, by a decorative line or a few pixels.
 - **Also:** all pages live in one format, so changing the riwayah is instant and works without internet.
@@ -96,6 +96,12 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Al-Fatihah: plain, copper, Ottoman](pictures/opening.png)
 
+## 12. Five stray dots, and choosing sources for tafsir
+
+- **The dots:** while testing decorations, a dot stood out before the last marker of Shubah, page 604. The same dot shape appears only five times among 12.6 million letters and marks, and never belongs to a letter. All five were removed, after the owner approved it. A comparison of all 12,080 pages with the old file shows that nothing else changed.
+- **Tafsir sources:** most open collections offer dozens of tafsirs without saying who allowed it. The Tafsir Center for Quranic Studies publishes its own database under CC BY 4.0, with six tafsirs, one of them also in English.
+- **A surprise in the same database:** the meaning, root and grammar of every one of 77,432 words, and a note on how the readers differ in 29,674 of them. So choosing a word moved from stage 8 to 4.5.
+
 ## Numbers for posts
 
 | | |
@@ -103,13 +109,13 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Riwayat | 20 names of narrators, plus a second way of Warsh, in 20 mushafs |
 | PDFs | about 95 MB |
 | Mushaf file | about 9 MB |
-| Different letter drawings | 995 |
+| Different letter drawings | 994 |
 | Letters placed on pages | about 12.6 million |
 | Misprinted ayah numbers corrected | 190 |
 | Marks put back on their word | 1 |
+| Stray dots removed | 5 |
 
 ## What is not proven yet
 
 - Automatic tests run in a desktop browser at phone sizes, not on real phones.
-- Five pages have a small dot printed where no dot seems to belong. They are waiting for a decision.
 - The full review against published mushafs is stage 7 of the [plan](plan.md).
