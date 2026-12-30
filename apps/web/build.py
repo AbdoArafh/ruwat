@@ -1,23 +1,19 @@
-"""Builds the website: python3 apps/web/build.py INPUTS OUT
+"""Builds the website: python3 apps/web/build.py OUT
 
-INPUTS holds three files that are not in this repository (see README.md):
-  mushaf.bin   made by mushaf/convert.py
-  hafs.json    surah names, and where each surah, juz and page starts
-  names.ttf    the King Fahd Complex font Uthmanic Hafs
+Everything comes from this repository, and Python needs nothing installed.
 OUT must not exist yet. It becomes the folder to put online.
 """
-import base64, bisect, hashlib, json, pathlib, shutil, struct, sys
-from fontTools import subset
+import base64, hashlib, json, pathlib, shutil, struct, sys
 
 web = pathlib.Path(__file__).resolve().parent
 shared = web.parent.parent / "shared"
-inputs, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+out = pathlib.Path(sys.argv[1])
 assert not out.exists(), f"{out} already exists; choose a new folder"
 out.mkdir(parents=True)
 
 # The mushaf: shapes, then 8 page numbers per file, each with that page of every book.
 # The folder is named after the content, so shapes and pages of two builds can never mix.
-raw = (inputs / "mushaf.bin").read_bytes()
+raw = (shared / "mushaf.bin").read_bytes()
 assert raw[:4] == b"TQM1"
 books, pages = struct.unpack_from("<HH", raw, 4)
 offsets = struct.unpack_from(f"<{pages + 2}I", raw, 8 + books)
@@ -34,20 +30,12 @@ assert data == "mushaf-" + ayat["mushaf"], "shared/ayat.json belongs to another 
 shutil.copy(shared / "ayat.json", out / "ayat.json")
 
 # Surah list: Arabic name, English name, ayat, page. The last row holds the first page of each juz.
-hafs = json.loads((inputs / "hafs.json").read_text())
-page_of = lambda position: bisect.bisect_right(hafs["page_starts"], position)
-rows = [[s["name_ar"], s["name_en"], s["ayah_count"], page_of(p)] for s, p in zip(hafs["surahs"], hafs["surah_starts"])]
-assert len(rows) == 114 and len(hafs["juz_starts"]) == 30
-(out / "index.json").write_text(json.dumps(rows + [[page_of(p) for p in hafs["juz_starts"]]], ensure_ascii=False))
+rows = json.loads((shared / "surahs.json").read_text())
+assert len(rows) == 115 and len(rows[114]) == 30
+shutil.copy(shared / "surahs.json", out / "index.json")
 
-# Names font: only the letters, marks and digits the interface needs.
-options = subset.Options()
-options.layout_features, options.flavor = ["*"], "woff2"
-font = subset.load_font(str(inputs / "names.ttf"), options)
-cut = subset.Subsetter(options)
-cut.populate(unicodes=[0x20, *range(0x621, 0x653), *range(0x660, 0x66A), 0x670, 0x671, 0x6DD])
-cut.subset(font)
-subset.save_font(font, str(out / "names.woff2"), options)
+# The names font goes out exactly as it came: its licence does not allow changing it.
+shutil.copy(shared / "names.ttf", out / "names.ttf")
 
 # The app, with the shared names and texts put in.
 app = (web / "app.js").read_text().replace("MUSHAF/", data + "/")

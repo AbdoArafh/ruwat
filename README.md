@@ -10,7 +10,7 @@ A free, offline mushaf for the ten qiraat, with no ads and no accounts. *Ruwat* 
 |---|---|
 | [`apps/web`](apps/web/README.md) | The web app. Installs to the home screen and works offline |
 | [`apps/android`](apps/android/README.md) | The Android app. Not started yet |
-| [`shared`](shared) | Used by both apps: where every ayah ends, names of the riwayat, all interface text in Arabic and English, and the logo |
+| [`shared`](shared) | Used by both apps: where every ayah ends, the mushaf file, the surah list, the names font, names of the riwayat, all interface text in Arabic and English, and the logo |
 | [`mushaf`](mushaf/FORMAT.md) | Turns the PDF mushafs into one small file, and checks every page against the originals |
 | [`docs`](docs/plan.md) | Plan and design decisions |
 
@@ -18,7 +18,7 @@ A free, offline mushaf for the ten qiraat, with no ads and no accounts. *Ruwat* 
 
 ## The mushaf pages
 
-The pages are those published by [Islamweb](https://www.islamweb.net), Ministry of Awqaf and Islamic Affairs, Qatar. They are not part of this repository and are not ours to license. The same goes for the King Fahd Complex font used for surah and riwayah names.
+The pages are those published by [Islamweb](https://www.islamweb.net), Ministry of Awqaf and Islamic Affairs, Qatar. The converted file is [`shared/mushaf.bin`](shared/mushaf.bin). The pages are not ours to license, and neither is the King Fahd Complex font used for surah and riwayah names.
 
 20 PDFs of about 95 MB become one file of 9.2 MB. The letters are never typed or redrawn: their outlines are copied from the PDFs. Every one of the 12,080 pages was drawn again and compared with its PDF. Nine still differ slightly: one lacks a decorative line at the bottom edge, and the rest differ by a few pixels.
 

@@ -1,9 +1,10 @@
-# Mushaf files and fonts that are not ours to share
+# PDFs, and trial mushaf files and fonts. The ones the apps use are in shared/
 *.pdf
 *.bin
 *.ttf
 *.otf
-names.woff2
+!shared/mushaf.bin
+!shared/names.ttf
 
 # Secrets
 *.jks

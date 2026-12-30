@@ -27,16 +27,15 @@ The whole reader as a web app that installs to the home screen and works offline
 
 ## Build
 
-    pip install fonttools brotli
-    python3 apps/web/build.py INPUTS OUT
+    python3 apps/web/build.py OUT
 
-`INPUTS` holds three files that are not in this repository:
+Everything it needs is in this repository:
 
-| File | Where from |
+| File in `shared/` | What it is |
 |---|---|
-| `mushaf.bin` | Made by [`mushaf/convert.py`](../../mushaf/FORMAT.md) from the Islamweb PDFs |
-| `hafs.json` | Surah names and starts, from [quran-text](https://github.com/quran-ws/quran-text) |
-| `names.ttf` | The King Fahd Complex font Uthmanic Hafs |
+| `mushaf.bin` | All the mushafs, made by [`mushaf/convert.py`](../../mushaf/FORMAT.md) from the Islamweb PDFs |
+| `surahs.json` | Surah names, number of ayat and first page, then the first page of each juz. From [quran-text](https://github.com/quran-ws/quran-text) |
+| `names.ttf` | The King Fahd Complex font Uthmanic Hafs, unchanged |
 
 `OUT` is the finished website. Open it through a local web server, such as `python3 -m http.server`, or put it online. The mushaf folder inside is named after its content, so files of two builds can never mix.
 
@@ -47,7 +46,7 @@ The whole reader as a web app that installs to the home screen and works offline
 - Files live in Cache Storage. Settings, bookmarks and the last page live in localStorage. The app asks the browser for persistent storage once everything is downloaded.
 - A new version downloads only the files that changed, and takes over the next time the app is opened, once it is complete.
 - `_headers` is for Cloudflare Pages and [`vercel.json`](../../vercel.json) for Vercel. Both ask browsers to check for new versions and search engines not to list the site.
-- Vercel builds the site itself with [`vercel.sh`](vercel.sh). It fetches the three input files from a private repository, so it needs two environment variables, explained in that file. Without them the build stops with a message.
+- Vercel builds and serves the site on every push, with no settings of its own. The Root Directory must be the base of this repository.
 - The host must send the files unchanged. Turn off any option that rewrites HTML or JavaScript.
 
 `ui.woff2` is a subset of [Markazi Text](https://github.com/google/fonts/tree/main/ofl/markazitext), under the SIL Open Font License.

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "bash apps/web/vercel.sh",
+  "buildCommand": "python3 -X utf8 apps/web/build.py dist",
   "outputDirectory": "dist",
   "headers": [
     {
