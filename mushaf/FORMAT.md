@@ -47,6 +47,8 @@ Two more corrections are listed there: a kasra for a misprinted fatha in 33:17 o
 
 `places` and `swap` put three ayah numbers back before the word they were printed after (Qunbul page 75, Ruways 122, Khallad 575). `words` puts in the «من» missing from 2:200 in Ibn Wardan and Ibn Jammaz (page 31): it and the next word are copied from 2:8 of the same mushaf. `verify.py` shows these five pages as different too.
 
+In «شاء», `remove` takes out a fatha printed over the imala dot in Khalaf 6:35 and Khallad 25:10, 25:45 and 25:57, and `words` copies the word of 80:22 to 80:12 in Ibn Dhakwan, with its colour. That is five more pages.
+
 ## Ayah ends
 
 `ayat.py` makes `shared/ayat.json`: how many ayat end on each page of each mushaf, and how each riwayah's ayah ends differ from Hafs. It stops if the printed numbers do not run 1, 2, 3... in every surah, or if the letters before the markers do not match Hafs. Run it again whenever the mushaf file changes.

@@ -44,9 +44,8 @@ Each stage is built and tested in the web app first. The Android app then follow
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
    - Built. The qiraat section of Al-Mawsuah al-Quraniyyah is read live, ayah by ayah, from the official [Quranpedia API](https://api.quranpedia.net/api-docs), which is free for apps. Its text is not in this repository or in the offline files: the site's licence says contemporary books remain their owners'. Al-Mudih is still to be checked.
-   - To check: older qiraat books on Quranpedia, such as «إتحاف فضلاء البشر» (author died 1117 AH), which could be downloaded for offline use.
-   - For review, likely misprints in «شاء»: no imala in Ibn Dhakwan 80:12, and a fatha together with the imala in Khalaf 6:35 and Khallad 25:10, 25:45 and 25:57.
-   - For review: in 41 of 56 places, the notes on «شاء» do not mention the imala that the mushafs draw. Three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
+   - Offline only with permission from the owners of the book; a message asking for it is ready. The owner does not want «إتحاف فضلاء البشر» instead: too big, and not divided by ayah.
+   - For review: three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.

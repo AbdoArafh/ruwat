@@ -78,6 +78,54 @@
       "what": "A small dot, inside 41:5, after وفي",
       "why": "It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place",
       "approved": "project owner, December 2026"
+    },
+    {
+      "book": 11,
+      "page": 131,
+      "shape": "18a4a3ae1c6d72a31c48f9892b0193bd",
+      "at": [
+        17311,
+        26331
+      ],
+      "what": "The fatha of شاء in 6:35, printed over the imala dot",
+      "why": "The word has the imala dot and a fatha at the same place, which are two different readings. The other places of the word in this mushaf have the dot alone. Al-Nashr (2:59): Hamzah reads شاء with imala wherever it comes",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 12,
+      "page": 360,
+      "shape": "18a4a3ae1c6d72a31c48f9892b0193bd",
+      "at": [
+        11160,
+        25202
+      ],
+      "what": "The fatha of شاء in 25:10, printed over the imala dot",
+      "why": "The word has the imala dot and a fatha at the same place, which are two different readings. The other places of the word in this mushaf have the dot alone. Al-Nashr (2:59): Hamzah reads شاء with imala wherever it comes",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 12,
+      "page": 364,
+      "shape": "18a4a3ae1c6d72a31c48f9892b0193bd",
+      "at": [
+        14380,
+        5414
+      ],
+      "what": "The fatha of شاء in 25:45, printed over the imala dot",
+      "why": "The word has the imala dot and a fatha at the same place, which are two different readings. The other places of the word in this mushaf have the dot alone. Al-Nashr (2:59): Hamzah reads شاء with imala wherever it comes",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 12,
+      "page": 365,
+      "shape": "18a4a3ae1c6d72a31c48f9892b0193bd",
+      "at": [
+        13939,
+        3630
+      ],
+      "what": "The fatha of شاء in 25:57, printed over the imala dot",
+      "why": "The word has the imala dot and a fatha at the same place, which are two different readings. The other places of the word in this mushaf have the dot alone. Al-Nashr (2:59): Hamzah reads شاء with imala wherever it comes",
+      "approved": "project owner, December 2026"
     }
   ],
   "replace": [
@@ -233,6 +281,33 @@
       ],
       "what": "مَن يَقُولُ in 2:200",
       "why": "The word من is missing in 2:200, with a stray noon after يقول. Both words are copied from 2:8 in the same mushaf, where they are whole, and set with equal spaces",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 8,
+      "page": 585,
+      "y": 9027,
+      "out": [
+        5700,
+        6700
+      ],
+      "count": 6,
+      "from": {
+        "page": 585,
+        "words": [
+          [
+            14687,
+            380,
+            1400,
+            6
+          ]
+        ]
+      },
+      "to": [
+        5723
+      ],
+      "what": "شَآءَ in 80:12",
+      "why": "It has a fatha and no imala dot, only here in this mushaf. The word is copied, with its colour, from 80:22 on the same page. Al-Nashr (2:60): Ibn Dhakwan reads شاء with imala wherever it comes",
       "approved": "project owner, December 2026"
     }
   ]

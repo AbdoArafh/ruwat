@@ -141,7 +141,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Correcting without typing:** the kasra is the same shape the mushaf uses under the same letter elsewhere, at the same place. In As-Susi, moving a marker moves the words after it, over eight lines. They took the places they have on the same page of Ad-Duri, and kept their own shapes and colours, so the joined «منامك قليلا» of As-Susi stays. The page has the same 987 shapes as before.
 - **Checked:** of 12,080 pages, exactly these three changed. The third came from a last look before reporting: Ruways had the same fatha as Hafs, and the other 18 mushafs a kasra.
 - **Forty wrong notes:** the word database said that Hamzah, Ibn Dhakwan and Khalaf have imala in the present tense, «يشاء», «نشاء» and the like. No reader has. The mushafs show it: imala is drawn in the past, «شاء», and never in those forty places. The wrong claim was taken out of the notes and nothing was put in. The first report said about 15; a full count gave 40.
-- **Still open:** for 41 of 56 places of «شاء», the database does not mention the imala that the mushafs draw.
+- **Left open here, closed in step 19:** for 41 of 56 places of «شاء», the database does not mention the imala that the mushafs draw.
 - **Download by language:** Arabic and English each have their own "download all", with its size and a question first.
 
 ![Before and after: the kasra of 33:17, and the ayah marker in As-Susi](pictures/two-misprints.png)
@@ -176,6 +176,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The book under the notes on a word](pictures/book-live.png)
 
+## 19. One word, five misprints and 41 notes
+
+- **The question:** the owner read a note on «شاء» that mentions imala and asked why others don't. Of the 56 places of the word, the notes on 15 have it, all in the same words. The other 41 leave it out.
+- **The source:** Al-Nashr by Ibn al-Jazari (2:59 and 2:60) says that Hamzah reads «شاء» with imala wherever it comes, and Khalaf and Ibn Dhakwan with him. The mushafs draw it so.
+- **The notes:** the 41 now have the words of the 15 for stopping on «شاء». Their notes on joining it to the next word are as they were.
+- **The mushafs:** the same check found five misprints. In Khalaf 6:35 and Khallad 25:10, 25:45 and 25:57, a fatha is printed over the imala dot; the fatha was removed. In Ibn Dhakwan 80:12 there was a fatha and no dot; the word was copied from 80:22, further down the same page.
+- **Checked:** of 12,080 pages, exactly these five changed, and of 77,432 notes, exactly 41.
+- **The book again:** the front and last pages of all eleven printed volumes of Al-Mawsuah al-Quraniyyah were looked at for a permission or a dedication. There is none, and no "all rights reserved" either. So it stays read live, and a message asking for permission was written.
+
+![«شاء» before and after in the five places](pictures/shaa.png)
+
 ## Numbers for posts
 
 | | |
@@ -188,9 +199,11 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted ayah numbers corrected | 190 |
 | Marks put back on their word | 1 |
 | Stray dots removed | 5 |
+| Fathas printed over an imala removed | 4 |
 | Misprinted vowels corrected | 2 |
 | Ayah markers moved | 4 |
 | Missing words put in | 2 |
+| Misprinted words replaced | 1 |
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
 | Words drawn alike in all 20 mushafs | 52,294 of 77,432 |

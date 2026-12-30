@@ -89,16 +89,16 @@ def swap(w, books):
 
 
 def words(w, books):
-    """Puts whole words, copied from another page of the same mushaf, in the place of damaged ones."""
+    """Puts whole words, copied with their colours from the same mushaf, in the place of damaged ones."""
     page, source = (books[w["book"]][p - 1][2] for p in (w["page"], w["from"]["page"]))
     out = [i for i in on_line(page, w["y"]) if w["out"][0] <= page[i][1] < w["out"][1]]
     assert len(out) == w["count"] and out == list(range(out[0], out[-1] + 1)), ("not as listed", w, len(out))
-    style, new = page[out[0]][3:], []
+    size, new = page[out[0]][3], []
     for (y, left, right, count), to in zip(w["from"]["words"], w["to"]):
         word = [source[i] for i in on_line(source, y) if left <= source[i][1] < right]
-        assert len(word) == count and all(g[4:] == style[1:] for g in word), ("not as listed", w, len(word))
+        assert len(word) == count, ("not as listed", w, len(word))
         start = min(g[1] for g in word)
-        new += [(g[0], to + round((g[1] - start) * style[0] / g[3]), page[out[0]][2], *style) for g in word]
+        new += [(g[0], to + round((g[1] - start) * size / g[3]), page[out[0]][2], size, *g[4:]) for g in word]
     page[out[0]:out[-1] + 1] = new
 
 
@@ -132,6 +132,6 @@ def fix(books):
         swap(w, books)
     for w in LIST["words"]:
         words(w, books)
-    print(len(LIST["places"]) + len(LIST["swap"]), "ayah numbers moved back one word,", len(LIST["words"]), "missing words put in")
+    print(len(LIST["places"]) + len(LIST["swap"]), "ayah numbers moved back one word,", len(LIST["words"]), "words copied in")
     print(len(LIST["replace"]), "vowels corrected,", len(LIST["ayah_end"]), "ayah end moved")
-    print(len(LIST["move"]), "marks put back,", len(LIST["remove"]), "stray dots removed")
+    print(len(LIST["move"]), "marks put back,", len(LIST["remove"]), "stray marks removed")

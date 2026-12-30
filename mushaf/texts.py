@@ -128,6 +128,15 @@ def words():
                 assert "إمال" not in note[4] and "الفتح" not in stop, (s, a, note[4])
                 wrong += 1
     assert wrong == 40, (wrong, "the source changed")
+    # 41 of the 56 notes on sha'a leave out the imala, which the other 15 have, all in the same words. Al-Nashr (2:59-60) has
+    # it wherever the word comes, and so do the mushafs. The 41 get the words of the 15 for stopping; approved by the owner.
+    past = [(note, w) for (s, a), words in got.items() for note, (w,) in
+            zip(words, db.execute("select wordText from word_statistics where surahNo=? and ayahNo=? order by wordNo", (s, a)), strict=True)
+            if re.sub(r"[^\u0621-\u064a]", "", w) == "شاء"]
+    full = [n[4].split("\n#")[0] for n, _ in past if "إمال" in n[4]]
+    assert len(past) == 56 and len(full) == 15 and len(set(full)) == 1, (len(past), len(full), "the source changed")
+    for note, _ in past:
+        note[4] = "\n#".join([full[0], *note[4].split("\n#")[1:]])
     assert sum(map(len, got.values())) == 77432 and all(got.values())
     return [got[k] for k in AYAT]
 
