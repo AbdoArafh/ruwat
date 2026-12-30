@@ -164,6 +164,18 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The five places before and after](pictures/five-misprints.png)
 
+## 18. A book that can't be inside, but can be read
+
+- **The problem:** the owner wanted the qiraat section of Al-Mawsuah al-Quraniyyah in the app, ayah by ayah. Its author died in 1994 and no permission to republish it was found, so its text could not go into a public repository.
+- **What was tried:** showing the tafsir.app page inside the app. The site does not allow being shown inside another.
+- **What was found:** Quranpedia has the same book, and an official API that is free for apps, needs no key and may be called straight from a phone. So the reader's phone asks Quranpedia, and nothing of the book is stored in the app or the repository.
+- **Finding the ayah:** the API gives printed pages, not ayat. A script read the 764 pages once and wrote down only numbers: which page has which of the 2,274 headings. A tap now fetches one to three pages, about 3 KB, instead of a whole surah, 45 KB for al-Baqarah.
+- **What went wrong:** trusting the numbers printed before the ayat. 21 are misprinted, such as 348 for 248. The quoted words decide now. Five page numbers in the source also had digits too many, such as 852 for 85.
+- **Checked:** for all 2,274 headings, the pages fetched give exactly the same words as the whole book.
+- **For the reader:** it opens in place in the Readings tab, after a tap, and needs internet. Without it, the app says so and offers to try again.
+
+![The book under the notes on a word](pictures/book-live.png)
+
 ## Numbers for posts
 
 | | |

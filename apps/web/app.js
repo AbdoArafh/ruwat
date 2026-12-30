@@ -226,6 +226,7 @@ btn.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault
 /*search.js*/
 /*words.js*/
 /*read.js*/
+/*book.js*/
 // ---- sheets ----
 let tab='surahs';const head=k=>`<header><h2>${t(k)}</h2><button class="ic" data-x aria-label="${t('close')}">${svg('x')}</button></header>`;
 // the list of texts opens on top of the settings or the reading sheet, and closing it returns there

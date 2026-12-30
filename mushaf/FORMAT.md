@@ -72,3 +72,7 @@ The published places come from [qiraat-ayah-map](https://github.com/quran-ws/qir
     python3 verify.py PDF_FOLDER mushaf.bin     # every page, about 10 minutes
 
 `words_dump.js` and `words.py` make `shared/words.json`, which says which word of each mushaf is which word in Hafs, and which mushafs draw it alike. Run them again whenever the pages, `ayat.json` or the way the app finds words changes. The start of `words.py` explains how to run them and what the file holds.
+
+## Pages of the qiraat book
+
+`qiraat_book.js` makes `shared/qiraat_book.json`: for each surah, `[first ayah, last ayah, volume, page, how many pages, ...]` for each heading in the qiraat section of Al-Mawsuah al-Quraniyyah. Numbers only, none of its text. The app asks the [Quranpedia API](https://api.quranpedia.net/api-docs) for those pages when the reader opens the book.

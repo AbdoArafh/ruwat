@@ -43,7 +43,9 @@ Each stage is built and tested in the web app first. The Android app then follow
    - **Books on the qiraat** the owner asked for: the qiraat section of Al-Mawsuah al-Quraniyyah, as in Al-Bahith al-Qurani, and Al-Mudih fi Wujuh al-Qiraat by Ibn Abi Maryam. To check first: a source we may republish, and whether the text can be matched to ayat.
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
-   - Built, except the books. Al-Mawsuah al-Quraniyyah opens at the ayah on [tafsir.app](https://tafsir.app) through a link; its text is not in this repository until its publisher or heirs allow it. Al-Mudih is still to be checked.
+   - Built. The qiraat section of Al-Mawsuah al-Quraniyyah is read live, ayah by ayah, from the official [Quranpedia API](https://api.quranpedia.net/api-docs), which is free for apps. Its text is not in this repository or in the offline files: the site's licence says contemporary books remain their owners'. Al-Mudih is still to be checked.
+   - To check: older qiraat books on Quranpedia, such as «إتحاف فضلاء البشر» (author died 1117 AH), which could be downloaded for offline use.
+   - For review, likely misprints in «شاء»: no imala in Ibn Dhakwan 80:12, and a fatha together with the imala in Khalaf 6:35 and Khallad 25:10, 25:45 and 25:57.
    - For review: in 41 of 56 places, the notes on «شاء» do not mention the imala that the mushafs draw. Three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
