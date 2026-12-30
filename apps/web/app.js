@@ -31,8 +31,9 @@ function load(n){return pages[n]??=(async()=>{const c=(n-1)>>3;chunks[c]??=block
     for(let j=0,o=start[1][i];j<N;j++,o+=2){const s=b[o]|b[o+1]<<8;if(!run){run=Z.int();st=Z.int()}run--;x+=Math.floor((adv*size*50+50000)/1e5)+X.sig();y+=Y.sig();adv=shapes[s].adv;size=styles[st][0];L.set([s,x,y,st],j*4)}return{box,L}})()})().catch(e=>{delete pages[n];delete chunks[(n-1)>>3];throw e})}
 const INK={white:'#141414',sepia:'#2a2116',dark:'#e6e6e4',black:'#dcdcda'};
 function ink(s,th=S.theme){const [,,r,g,b]=s;if(r+g+b<90||!S.colour)return INK[th];return th==='dark'||th==='black'?`color-mix(in srgb,rgb(${r} ${g} ${b}) 70%,white)`:`rgb(${r} ${g} ${b})`}
-function paint(g,p,s,ox,oy,th){const {box,L}=p,col=styles.length&&{};g.save();g.beginPath();g.rect(ox,oy,(box[2]-box[0])*s,(box[3]-box[1])*s);g.clip();
-  for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],st=styles[L[i+3]],k=st[0]/100*50/h.u*s,c=col[L[i+3]]??=ink(st,th);h.p??=new Path2D(h.d);g.setTransform(k,0,0,-k,ox+(L[i+1]-box[0])*s,oy+(L[i+2]-box[1])*s);if(st[1]){g.strokeStyle=c;g.lineWidth=st[1]/100*50*s/k;g.stroke(h.p)}else{g.fillStyle=c;g.fill(h.p)}}g.restore()}
+// `p.tall` makes letters a little taller and as much heavier, see layOut
+function paint(g,p,s,ox,oy,th){const {box,L,tall=1}=p,col=styles.length&&{};g.save();g.beginPath();g.rect(ox,oy,(box[2]-box[0])*s,(box[3]-box[1])*s);g.clip();
+  for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],st=styles[L[i+3]],k=st[0]/100*50/h.u*s,c=col[L[i+3]]??=ink(st,th);h.p??=new Path2D(h.d);g.setTransform(k,0,0,-k*tall,ox+(L[i+1]-box[0])*s,oy+(L[i+2]-box[1])*s);if(st[1]){g.strokeStyle=c;g.lineWidth=st[1]/100*50*s/k;g.stroke(h.p)}else{g.fillStyle=c;g.fill(h.p);if(tall>1){g.strokeStyle=c;g.lineWidth=60*(tall-1)*s/k;g.stroke(h.p)}}}g.restore()}
 
 // ---- window size: text never shrinks because a window is short ----
 let W=400,H=700,K=1,spread=false,short=false,back=0;
@@ -43,6 +44,14 @@ function resize(){const w=app.clientWidth,h=app.clientHeight;if(!w||!h)return;W=
 const pt=e=>{const r=app.getBoundingClientRect();return[(e.clientX-r.left)/K,(e.clientY-r.top)/K]};
 // scale for a page: whole page if it stays as large as on a phone, otherwise full width and scroll
 function fit(box,colW,h){const bw=Math.max(box[2]-box[0],17100),bh=box[3]-box[1],s=Math.min(colW-20,760)/bw;if(bh*s<=h)return s;const f=h/bh;return bw*f>=340||f>=s*.86?f:s}
+
+// Where a page has room to spare, letters grow up to a tenth taller and the lines spread to fill it. A line keeps its
+// letters and marks together. Pages that only just fit, or scroll, stay as printed. Short pages open as much as full ones.
+const TALL=1.1,OPEN=1.4;
+function layOut(n,book,p,s,h){const{box,L}=p,bh=box[3]-box[1],tall=Math.min(TALL,h/s/bh);if(tall<1.005)return p;const{ys,pitch,list}=ayatOn({n,book,p}),at=[...ys];
+  for(let i=0;i<L.length;i+=4)if(!at.some(y=>Math.abs(y-L[i+2])<900))at.push(L[i+2]);at.sort((a,b)=>a-b);
+  const edge=bh-(at.at(-1)-at[0]),room=(h/s-edge*tall)/(Math.max(bh,23000)-edge),open=clamp(room,tall,OPEN),top=box[1]+(at[0]-box[1])*tall,line=y=>at.reduce((a,v)=>Math.abs(v-y)<Math.abs(a-y)?v:a),to=y=>top+(line(y)-at[0])*open+(y-line(y))*tall,M=Int32Array.from(L);
+  for(let i=2;i<M.length;i+=4)M[i]=Math.round(to(L[i]));const Y=ys.map(to);return{box:[box[0],box[1],box[2],top+(at.at(-1)-at[0])*open+(box[3]-at.at(-1))*tall],L:M,tall,ys:Y,ay:{ys:Y,pitch:pitch*open,list}}}
 
 // ---- springs: k is stiffness, c is friction; motion can be caught by a finger at any moment ----
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -57,7 +66,7 @@ async function fill(sl,zoom=1){const n=S.page+sl.d*step(),book=R[shown()][0],key
   sl.want=key;sl.e.classList.toggle('wait',!sl.key||sl.key.split(',')[0]!==String(n));const list=spread?[n,n+1]:[n];let P;try{P=await Promise.all(list.map(async i=>i<=604?(await load(i))(book):null))}catch{if(sl.d===0)toast(t('fail'));return}
   if(sl.want!==key)return;const top=strip(),pad=S.pick&&!short?54:0,av=H-top*2-(spread?0:pad),mg=spread&&S.pick&&!short?68:0,col=(W-mg*2)/list.length,ss=P.map(p=>p?fit(p.box,col,av):0),hh=Math.max(...P.map((p,i)=>p?(p.box[3]-p.box[1])*ss[i]:0)),full=Math.max(H,hh+top*2);sl.tight=short||hh>av+1;
   let dpr=Math.min(3,(devicePixelRatio||1)*Math.max(K,.6));dpr=Math.min(dpr,Math.sqrt(11e6/(W*full*zoom*zoom)));const q=dpr*zoom,c=sl.c;c.width=W*q;c.height=full*q;c.style.width=W*zoom+'px';c.style.height=full*zoom+'px';const g=c.getContext('2d');
-  sl.geo=[];P.forEach((p,i)=>{if(!p)return;const s=ss[i],pw=(p.box[2]-p.box[0])*s,ph=(p.box[3]-p.box[1])*s,x=mg+(spread&&!i?col:0)+(col-pw)/2,y=ph<av?top+(av-ph)*(n<3?.45:.3):top;sl.geo.push({n:list[i],book,p,s,x,y});paint(g,p,s*q,x*q,y*q)});
+  sl.geo=[];P.forEach((raw,i)=>{if(!raw)return;const s=ss[i],p=layOut(list[i],book,raw,s,av),pw=(p.box[2]-p.box[0])*s,ph=(p.box[3]-p.box[1])*s,x=mg+(spread&&!i?col:0)+(col-pw)/2,y=ph<av?top+(av-ph)*(n<3?.45:.3):top;sl.geo.push({n:list[i],book,p,s,x,y});paint(g,p,s*q,x*q,y*q)});
   if(spread){const m=c.width/2,w=26*q,l=g.createLinearGradient(m-w,0,m+w,0),a=S.theme==='dark'||S.theme==='black'?'#000000':'#141414';g.setTransform(1,0,0,1,0,0);l.addColorStop(0,a+'00');l.addColorStop(.5,a+'2a');l.addColorStop(1,a+'00');g.fillStyle=l;g.fillRect(m-w,0,w*2,c.height)}
   sl.key=key;sl.e.classList.remove('wait');sl.h=full;if(sl.d===0)rz=zoom;place();if(sl.d===0)glow()}
 let px=0,stopX=()=>{},stopZ=()=>{},later=0;
@@ -140,10 +149,10 @@ async function rowsFrom(b,o,e){const lines=await linesOf(b,o,e),rows=[],chain=[]
   for(const c of chain){const n=wide(c);if(row&&row.n+c[0].gap+n<=WIDE){row.n+=c[0].gap+n;row.w.push(...c)}else rows.push(row={n,w:[...c]})}
   return{rows,pitch:Math.max(...lines.map(l=>l.pitch))}}
 // Draws the rows and says how high they are; without `g` it only measures. Full lines reach both edges, as in a mushaf.
-function drawRows(g,{rows,pitch},w,pad,th,middle){const s=(w-pad*2)/WIDE,lh=pitch*s;
-  if(g)rows.forEach((r,i)=>{const last=i===rows.length-1,free=r.w.filter((q,j)=>j&&!q.tight).length,more=last||!free?0:Math.min(420,(WIDE-r.n)/free),up=pitch*1.05;let x=last&&middle&&rows.length===1?(WIDE+r.n)/2:WIDE;const L=[];
-    r.w.forEach((q,j)=>{if(j)x-=q.gap+(q.tight?0:more);const d=Math.round(x-q.x1);for(let k=0;k<q.L.length;k+=4)L.push(q.L[k],q.L[k+1]+d,q.L[k+2]-q.y,q.L[k+3]);x-=q.x1-q.x0});
-    paint(g,{box:[-300,-up,WIDE+300,pitch*.8],L},s,pad-300*s,pad+lh*(i+.68)-up*s,th)});return pad+rows.length*lh}
+function drawRows(g,{rows,pitch},w,pad,th,middle){const s=(w-pad*2)/WIDE,lh=pitch*s*TALL;
+  if(g)rows.forEach((r,i)=>{const last=i===rows.length-1,free=r.w.filter((q,j)=>j&&!q.tight).length,more=last||!free?0:Math.min(420,(WIDE-r.n)/free),up=pitch*1.05*TALL;let x=last&&middle&&rows.length===1?(WIDE+r.n)/2:WIDE;const L=[];
+    r.w.forEach((q,j)=>{if(j)x-=q.gap+(q.tight?0:more);const d=Math.round(x-q.x1);for(let k=0;k<q.L.length;k+=4)L.push(q.L[k],q.L[k+1]+d,(q.L[k+2]-q.y)*TALL,q.L[k+3]);x-=q.x1-q.x0});
+    paint(g,{box:[-300,-up,WIDE+300,pitch*.8*TALL],L,tall:TALL},s,pad-300*s,pad+lh*(i+.68)-up*s,th)});return pad+rows.length*lh}
 async function picture(){const b=book(),o=selAyah();await document.fonts.ready;const text=await rowsFrom(b,o,lastSel(b,o)),w=1080,pad=56,h=Math.ceil(drawRows(null,text,w,pad)+150),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle=PAPER[S.theme];g.fillRect(0,0,w,h);drawRows(g,text,w,pad,S.theme,true);
   const css=getComputedStyle(app);g.fillStyle=css.getPropertyValue('--line').trim();g.fillRect(pad,h-112,w-pad*2,2);g.fillStyle=css.getPropertyValue('--soft').trim();g.direction=S.ar?'rtl':'ltr';g.textBaseline='middle';g.font='36px Mushaf,Marker,"Markazi Text",serif';if(!S.ar)g.font='36px "Markazi Text",serif';
   const[q,f]=who(shown());g.textAlign=S.ar?'right':'left';g.fillText(nameOf(b,o),S.ar?w-pad:pad,h-58);g.textAlign=S.ar?'left':'right';g.fillText(`${q} ${f}`,S.ar?pad:w-pad,h-58);return c}

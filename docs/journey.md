@@ -1,0 +1,88 @@
+# The journey
+
+How Ruwat was made: what we tried, what went wrong, what we chose and why. Newest at the bottom. Written so that posts can be made from it. Numbers were measured on the version of that time; the commit beside each step shows the exact change.
+
+## 1. One small file instead of twenty big ones (`eff6469`)
+
+- **Problem:** the twenty mushafs are PDFs of about 95 MB together. That is too much for a slow or limited connection.
+- **What we saw:** a mushaf page uses the same letter drawings again and again. In all twenty there are only 995 different ones.
+- **What we did:** keep each drawing once, then only where it stands on each page: about 12.6 million letters.
+- **Result:** one file of about 9 MB. No letter was typed or redrawn, and all 12,080 pages were drawn again and compared with their PDFs. Nine differ slightly, by a decorative line or a few pixels.
+- **Also:** all pages live in one format, so changing the riwayah is instant and works without internet.
+
+## 2. The mushaf button
+
+- **Goal:** compare riwayat while reading, without losing your place.
+- **What we chose:** hold the button and slide through the names, or tap it to open the list. The page changes at once and never moves.
+- **Dropped:** a separate compare screen, and swiping the names. One button was enough.
+- **A bug worth telling (`86fa9a4`):** a quick second tap on the button could change the riwayah by itself.
+
+## 3. Name, logo and licence (`cab8616`, `f97a71a`)
+
+- **رواة** means "the narrators", the people through whom the readings reached us.
+- The code is GPL-3.0: free to use and change, but versions that are released must stay open. The mushaf pages keep their own rights.
+
+## 4. The misprinted ayah numbers (`e43aa0c`)
+
+- **How they showed up:** to know where each ayah ends, the app reads the number inside every marker. Some made no sense, such as 1390 for 139.
+- **What we did:** compared every marker with the known count of each riwayah and corrected 190 numbers. Each one is listed in `mushaf/ayah_numbers.json` and was reviewed by the project owner.
+- **Rule from then on:** nothing on a page changes unless it is listed, with a reason and an approval.
+
+## 5. Choosing an ayah (`ab037eb`, `959b678`)
+
+- Hold an ayah to highlight, bookmark or share it.
+- The first design was a bar at the bottom. It became a small pop-up beside the ayah, closer to the finger and the eye.
+- The ayah is found from the page itself, in each riwayah's own numbering, because the riwayat don't all end ayat in the same places.
+
+## 6. Living on a phone (`881d1e7`, `2ebd2cc`)
+
+- Updates install by themselves, and the page you were on survives even if the phone closes the app suddenly.
+- The back button used to close the whole app. Now it closes what is open, one step at a time.
+
+## 7. Search that respects the text (`69bc2dd`, `1e9adfe`)
+
+- Your riwayah comes first. Words found only in others are listed apart, with their names. The riwayah never changes by itself.
+- A space marks the edge of a word, so you decide whether to look for a whole word or a part of one.
+- ى and ي are different letters, and so are ة and ه, unless you say otherwise in the settings.
+- Results are drawn from the mushaf pages, never typed.
+- **Honest gap:** a digital text exists for seven riwayat. The rest are searched in the text of Hafs, and the app says so.
+
+## 8. Ayat that flow (`c3bc0b5`)
+
+- **Problem:** an ayah cut from a printed page keeps that page's line breaks and empty space, which looks broken in a search result or a shared picture.
+- **What we saw:** in the PDFs the pen draws each word in one go, then jumps. The jumps show where words begin and end, with no digital text needed.
+- **Result:** ayat start at the right and run on naturally, still in the mushaf's own letters. In Hafs, 6,230 of 6,236 ayat gave exactly as many words as the published text.
+
+## 9. The kasra that lost its word (`bfe80e9`, `ba93a31`)
+
+- **Found through flowing text:** in Shubah 42:53, a kasra stood alone after the marker of the ayah before.
+- **First step:** we removed it as a stray mark. That was only half right: its word, صراط, was then still missing a kasra.
+- **The likely reason:** in the mushaf of Hafs that word ends the line above, exactly where the kasra stood. In Shubah the word moved to the next line, and its kasra seems to have stayed behind.
+- **Final step:** the same kasra was put back on its word, where the other mushafs have it. One mark moved among 12.6 million.
+- **Lesson:** a mark that looks wrong may belong somewhere else. Look for its home before removing it.
+
+## 10. Easier on the eyes
+
+- **Question:** why did the same page feel easier to read in an older app?
+- **Measured on the same page, at the same size:** the older app made letters about 19% taller at nearly the same width, opened the lines by about 20%, and filled the screen. Ours kept the printed shape and left the bottom of a tall phone empty.
+- **Three options were drawn side by side:** more space only; letters 10% taller; letters 19% taller.
+- **Chosen:** 10%. It is hard to notice as a stretch, and still gives most of the comfort. Letters also become slightly heavier, and the lines spread to fill the screen.
+- **Every screen:** it happens only where there is room. Half screens, landscape and other short windows keep the printed shape and scroll. Very tall, narrow windows stop at 1.4 times the printed line spacing, so that lines don't drift apart.
+- **Checked:** all 604 pages for each of the 21 names in the list. No letter left its line or its place in the line.
+
+## Numbers for posts
+
+| | |
+|---|---|
+| Riwayat | 20 names of narrators, plus a second way of Warsh, in 20 mushafs |
+| PDFs | about 95 MB |
+| Mushaf file | about 9 MB |
+| Different letter drawings | 995 |
+| Letters placed on pages | about 12.6 million |
+| Misprinted ayah numbers corrected | 190 |
+| Marks put back on their word | 1 |
+
+## What is not proven yet
+
+- Automatic tests run in a desktop browser at phone sizes, not on real phones.
+- The full review against published mushafs is stage 7 of the [plan](plan.md).
