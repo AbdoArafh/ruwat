@@ -45,6 +45,8 @@ It also lists five stray dots that belong to no letter. The PDFs use that shape 
 
 Two more corrections are listed there: a kasra for a misprinted fatha in 33:17 of Hafs and of Ruways (page 420), and an ayah marker of al-Susi, surah 8 (page 182). Moving the marker moves the words after it to the places they have in al-Duri. `verify.py` shows these three pages as different.
 
+`places` and `swap` put three ayah numbers back before the word they were printed after (Qunbul page 75, Ruways 122, Khallad 575). `words` puts in the «من» missing from 2:200 in Ibn Wardan and Ibn Jammaz (page 31): it and the next word are copied from 2:8 of the same mushaf. `verify.py` shows these five pages as different too.
+
 ## Ayah ends
 
 `ayat.py` makes `shared/ayat.json`: how many ayat end on each page of each mushaf, and how each riwayah's ayah ends differ from Hafs. It stops if the printed numbers do not run 1, 2, 3... in every surah, or if the letters before the markers do not match Hafs. Run it again whenever the mushaf file changes.

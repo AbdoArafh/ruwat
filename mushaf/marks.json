@@ -129,5 +129,111 @@
       "why": "Al-Duri, the other narrator from Abu Amr, has the marker after the first, and so does the published ayah count. The words take the places they have on the same page of al-Duri; their shapes and colours stay those of al-Susi",
       "approved": "project owner, December 2026"
     }
+  ],
+  "places": [
+    {
+      "book": 4,
+      "page": 75,
+      "y": 26582,
+      "model": 3,
+      "ayah": 193,
+      "what": "Ayah number 193 in surah 3 goes back before ربنا",
+      "why": "The number stands after the first word of the next ayah. The other mushafs and the ayah count have it before that word. The line takes the places it has in al-Bazzi, where it has the same letters in the same size",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 12,
+      "page": 575,
+      "y": 26301,
+      "model": 7,
+      "ayah": 17,
+      "what": "Ayah number 17 in surah 74 goes back before إنه",
+      "why": "The number stands after the first word of the next ayah. The other mushafs and the ayah count have it before that word. The line takes the places it has in Hisham, where it has the same letters in the same size",
+      "approved": "project owner, December 2026"
+    }
+  ],
+  "swap": [
+    {
+      "book": 17,
+      "page": 122,
+      "y": 22424,
+      "ayah": 92,
+      "marker": 366,
+      "word": 1778,
+      "next": 3502,
+      "what": "Ayah number 92 in surah 5 goes back before يأيها",
+      "why": "The number stands after the first word of the next ayah. The other mushafs and the ayah count have it before that word. It is the end of the line, so the two only change places, with the same spaces",
+      "approved": "project owner, December 2026"
+    }
+  ],
+  "words": [
+    {
+      "book": 15,
+      "page": 31,
+      "y": 22115,
+      "out": [
+        4000,
+        6500
+      ],
+      "count": 6,
+      "from": {
+        "page": 3,
+        "words": [
+          [
+            5886,
+            300,
+            900,
+            3
+          ],
+          [
+            7923,
+            16300,
+            17700,
+            7
+          ]
+        ]
+      },
+      "to": [
+        6148,
+        3966
+      ],
+      "what": "مَن يَقُولُ in 2:200",
+      "why": "The word من is missing in 2:200, with a blank in its place, and the damma of يقول too. Both words are copied from 2:8 in the same mushaf, where they are whole, and set with equal spaces",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 16,
+      "page": 31,
+      "y": 22127,
+      "out": [
+        3800,
+        7000
+      ],
+      "count": 8,
+      "from": {
+        "page": 3,
+        "words": [
+          [
+            5872,
+            300,
+            900,
+            3
+          ],
+          [
+            7908,
+            16290,
+            17700,
+            7
+          ]
+        ]
+      },
+      "to": [
+        6144,
+        3957
+      ],
+      "what": "مَن يَقُولُ in 2:200",
+      "why": "The word من is missing in 2:200, with a stray noon after يقول. Both words are copied from 2:8 in the same mushaf, where they are whole, and set with equal spaces",
+      "approved": "project owner, December 2026"
+    }
   ]
 }

@@ -1,5 +1,5 @@
-"""Puts back marks that the PDFs print away from their word, removes stray dots, and corrects a misprinted vowel and a misplaced
-ayah marker. Only what is listed in marks.json, each approved by the project owner. Every shape comes from the mushafs themselves. Anything that is not exactly as listed stops the conversion.
+"""Puts back marks that the PDFs print away from their word, removes stray dots, and corrects misprinted vowels, misplaced
+ayah markers and a missing word. Only what is listed in marks.json, each approved by the project owner. Every shape comes from the mushafs themselves. Anything that is not exactly as listed stops the conversion.
 """
 import difflib, json, pathlib
 
@@ -51,6 +51,57 @@ def ayah_end(w, books):
     page[part[0]:part[-1] + 1] = [out[j] for j in sorted(out)]
 
 
+def on_line(glyphs, y):
+    return [i for i, g in enumerate(glyphs) if abs(g[2] - y) < 10]
+
+
+def places(w, books):
+    """Gives a line the places it has in another mushaf with the same letters. Only the order on the paper changes."""
+    page, model = (books[b][w["page"] - 1][2] for b in (w["book"], w["model"]))
+    ours = on_line(page, w["y"])
+    height = lines(model)[min(range(len(lines(page))), key=lambda i: abs(lines(page)[i] - w["y"]))]
+    theirs = [model[i] for i in on_line(model, height)]
+    line = [page[i] for i in ours]
+    found = [m for m in markers(line)]
+    assert w["ayah"] in [m[2] for m in found] and len(line) == len(theirs) and abs(line[0][3] - theirs[0][3]) <= 3, ("not as listed", w)
+    assert all(abs(f(g[1] for g in line) - f(g[1] for g in theirs)) <= 40 for f in (min, max)), ("other margins", w)
+    first = {i: m[0] for m in found for i in range(m[0], m[1] + 1)}  # a number keeps its own digits and their distances
+    assert all(a[0] == b[0] or i in first for i, (a, b) in enumerate(zip(line, theirs))), ("not as listed", w)
+    for k, i in enumerate(ours):
+        g, x = page[i], theirs[k][1]
+        if k in first:
+            x = theirs[first[k]][1] + g[1] - line[first[k]][1]
+        page[i] = (g[0], x, *g[2:])
+
+
+def swap(w, books):
+    """An ayah number at the end of a line changes places with the word before it."""
+    page = books[w["book"]][w["page"] - 1][2]
+    line = on_line(page, w["y"])
+    number = [i for i in line if w["marker"] <= page[i][1] < w["word"]]
+    word = [i for i in line if w["word"] <= page[i][1] < w["next"]]
+    found = [m for m in markers([page[i] for i in number])]
+    assert len(found) == 1 and found[0][2] == w["ayah"] and found[0][:2] == (0, len(number) - 1), ("not as listed", w)
+    assert min(page[i][1] for i in number) == w["marker"] and min(page[i][1] for i in word) == w["word"], ("not as listed", w)
+    for part, move in (number, w["next"] - w["word"]), (word, w["marker"] - w["word"]):
+        for i in part:
+            page[i] = (page[i][0], page[i][1] + move, *page[i][2:])
+
+
+def words(w, books):
+    """Puts whole words, copied from another page of the same mushaf, in the place of damaged ones."""
+    page, source = (books[w["book"]][p - 1][2] for p in (w["page"], w["from"]["page"]))
+    out = [i for i in on_line(page, w["y"]) if w["out"][0] <= page[i][1] < w["out"][1]]
+    assert len(out) == w["count"] and out == list(range(out[0], out[-1] + 1)), ("not as listed", w, len(out))
+    style, new = page[out[0]][3:], []
+    for (y, left, right, count), to in zip(w["from"]["words"], w["to"]):
+        word = [source[i] for i in on_line(source, y) if left <= source[i][1] < right]
+        assert len(word) == count and all(g[4:] == style[1:] for g in word), ("not as listed", w, len(word))
+        start = min(g[1] for g in word)
+        new += [(g[0], to + round((g[1] - start) * style[0] / g[3]), page[out[0]][2], *style) for g in word]
+    page[out[0]:out[-1] + 1] = new
+
+
 def fix(books):
     for w in LIST["move"]:
         glyphs = books[w["book"]][w["page"] - 1][2]
@@ -75,5 +126,12 @@ def fix(books):
             glyphs[i] = (bytes.fromhex(w["with"]), *glyphs[i][1:])
     for w in LIST["ayah_end"]:
         ayah_end(w, books)
+    for w in LIST["places"]:
+        places(w, books)
+    for w in LIST["swap"]:
+        swap(w, books)
+    for w in LIST["words"]:
+        words(w, books)
+    print(len(LIST["places"]) + len(LIST["swap"]), "ayah numbers moved back one word,", len(LIST["words"]), "missing words put in")
     print(len(LIST["replace"]), "vowels corrected,", len(LIST["ayah_end"]), "ayah end moved")
     print(len(LIST["move"]), "marks put back,", len(LIST["remove"]), "stray dots removed")

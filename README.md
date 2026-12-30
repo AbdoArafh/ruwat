@@ -22,7 +22,7 @@ The pages are those published by [Islamweb](https://www.islamweb.net), Ministry 
 
 20 PDFs of about 95 MB become one file of 9.2 MB. The letters are never typed or redrawn: their outlines are copied from the PDFs. Every one of the 12,080 pages was drawn again and compared with its PDF. Nine still differ slightly: one lacks a decorative line at the bottom edge, and the rest differ by a few pixels.
 
-The PDFs have some misprinted ayah numbers, such as 1390 for 139. The converter corrects 190 of them, all listed in [`mushaf/ayah_numbers.json`](mushaf/ayah_numbers.json). It also puts one mark back on its word and removes five stray dots, listed in [`mushaf/marks.json`](mushaf/marks.json). Nothing else in the file is changed.
+The PDFs have some misprinted ayah numbers, such as 1390 for 139. The converter corrects 190 of them, all listed in [`mushaf/ayah_numbers.json`](mushaf/ayah_numbers.json). It also corrects a few other misprints, such as a missing word, a stray dot or an ayah number one word late, each listed in [`mushaf/marks.json`](mushaf/marks.json). Nothing else in the file is changed.
 
 On screens with room to spare, the app draws the letters up to 10% taller and slightly heavier, and opens the lines, for easier reading. Every letter stays in its line and place. The optional decorations and surah headings are ours, drawn around the text. They are not part of the published pages.
 

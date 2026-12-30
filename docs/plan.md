@@ -44,7 +44,6 @@ Each stage is built and tested in the web app first. The Android app then follow
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
    - Built, except the books. Al-Mawsuah al-Quraniyyah opens at the ayah on [tafsir.app](https://tafsir.app) through a link; its text is not in this repository until its publisher or heirs allow it. Al-Mudih is still to be checked.
-   - For review, likely misprints: «من» missing in 2:200 (Ibn Wardan, Ibn Jammaz), and an ayah number one word late in Qunbul 3:194, Ruways 5:90 and Khallad 74:18.
    - For review: in 41 of 56 places, the notes on «شاء» do not mention the imala that the mushafs draw. Three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
