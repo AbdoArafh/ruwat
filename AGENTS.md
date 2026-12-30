@@ -8,3 +8,4 @@ Read `README.md`, `docs/plan.md` and the README of the app you work on.
 - **Shared things go in `shared/`:** names and interface text are used by both apps. Don't copy them into one app.
 - Every text needs Arabic and English. Text is never squeezed to fit a small window; it scrolls.
 - Say plainly what was tested and what was not.
+- **Alpha stage:** don't add code to support older versions or files already saved on phones. Downloading again is fine.

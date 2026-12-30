@@ -11,24 +11,10 @@ async function fingerprint(body) {
   return [...d.slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// The first version kept the pages as text, a third bigger. Turns such a file into the new form, to save downloading it again.
-async function older(cache, p) {
-  const r = isData(p) && await cache.match(root + p.replace('.bin', '.json'), {ignoreSearch: true});
-  if (!r) return null;
-  const blocks = (await r.json()).map(s => Uint8Array.from(atob(s), c => c.charCodeAt(0)));
-  const head = new Uint8Array(4 + blocks.length * 4), v = new DataView(head.buffer);
-  v.setUint32(0, blocks.length, true);
-  blocks.forEach((b, i) => v.setUint32(4 + i * 4, b.length, true));
-  const body = await new Blob([head, ...blocks]).arrayBuffer();
-  return await fingerprint(body) === FILES[p][0] ? body : null;
-}
-
 // From the phone if we have it. Otherwise from the internet, and saved only if the fingerprint is right.
 async function get(p, strict) {
   const cache = await caches.open(CACHE), hit = await cache.match(key(p));
   if (hit) return hit;
-  const old = await older(cache, p).catch(() => null);
-  if (old) { await cache.put(key(p), reply(p, old)); return reply(p, old); }
   const r = await fetch(root + (p === 'index.html' ? '' : p), {cache: 'no-cache'});
   if (!r.ok) { if (strict) throw Error(p); return r; }
   const body = await r.arrayBuffer();
