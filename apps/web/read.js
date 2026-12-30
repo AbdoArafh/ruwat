@@ -26,12 +26,15 @@ async function dropT(id){S.texts=S.texts.filter(i=>i!==id);if(S.text===id)S.text
 const rowT=b=>{const on=S.texts.includes(b.id),full=on&&fullT(b),n=Math.floor(doneT(b)*100),name=b[S.ar?'ar':'en'],say=full?t('onDevice'):on?`${txStop?t(txStop):t('offRun1')} ${loc(n)}%`:'';
   return`<div class="set tb" data-b="${b.id}"><p>${name}<small>${b[S.ar?'byAr':'byEn']}</small><small class="st">${say||mb(sizeT(b))}</small></p>${on?`<button class="ic" data-del="${b.id}" aria-label="${t('delete')} ${name}">${svg(full?'trash':'x')}</button>`:`<button class="ic" data-get="${b.id}" aria-label="${t('offGet')} ${name}">${svg('get')}</button>`}<i style="transform:scaleX(${on&&!full?doneT(b):0})"></i></div>`};
 const listT=()=>grouped().map(([l,x])=>`<h3 class="grp">${t('in_'+l)}</h3>${x.map(rowT).join('')}`).join('')+`<p class="say">${t('hafsNote')}</p>`;
-const allT=()=>{const rest=TX.filter(b=>!S.texts.includes(b.id));return`<div class="set" id="txAll"><p>${t('allTexts')}<small>${rest.length?mb(rest.reduce((n,b)=>n+sizeT(b),0)):t('allChosen')}</small></p>${rest.length?`<button class="act" data-all>${t('allGet')}</button>`:''}</div>`};
+const allT=()=>{const rest=TX.filter(b=>!S.texts.includes(b.id));return`<div class="set tb1" id="txAll"><p>${t('allTexts')}<small>${rest.length?mb(rest.reduce((n,b)=>n+sizeT(b),0)):t('allChosen')}</small></p>${rest.length?`<button class="ic" data-all aria-label="${t('allGet')}">${svg('get')}</button>`:''}</div>`};
 function textSheet(){$('sTexts').innerHTML=head('texts')+'<div class="body"></div>';textsReady().then(()=>{$('sTexts').lastChild.innerHTML=allT()+listT();pump()}).catch(()=>{$('sTexts').lastChild.innerHTML=`<p class="say">${t('fail1')}</p>`})}
 // refreshes what is on the screen, row by row, so that nothing jumps under the finger
 function showT(){document.querySelectorAll('.tb').forEach(e=>{const h=rowT(bookT(e.dataset.b));if(e.was!==h)e.outerHTML=h});document.querySelectorAll('.tb').forEach(e=>e.was=rowT(bookT(e.dataset.b)));if($('txAll'))$('txAll').outerHTML=allT();const r=$('txRow');if(r)r.outerHTML=textRow()}
 const textRow=()=>`<button class="set go" id="txRow"><p>${t('texts')}<small>${S.texts.length&&TX.length?chosenT().map(b=>b[S.ar?'ar':'en']).join(S.ar?'، ':', '):t('textsS')}</small></p>${svg('down')}</button>`;
-app.addEventListener('click',e=>{const g=e.target.closest('[data-get]'),d=e.target.closest('[data-del]');if(g){const b=g.dataset.get;if(g.closest('#sRead'))S.text=b;takeT([b]);if(READ.on)readAll(1)}else if(d)dropT(d.dataset.del);else if(e.target.closest('[data-all]'))takeT(chosenLast())});
+app.addEventListener('click',e=>{const g=e.target.closest('[data-get]'),d=e.target.closest('[data-del]');if(g){const b=g.dataset.get;if(g.closest('#sRead'))S.text=b;takeT([b]);if(READ.on)readAll(1)}else if(d)dropT(d.dataset.del);else if(e.target.closest('[data-all]'))askAll()});
+// one tap would start about 20 MB, so this one asks first
+const ask=$('ask');function askAll(){const l=grouped().flatMap(([,l])=>l).filter(b=>!S.texts.includes(b.id));ask.dir=S.ar?'rtl':'ltr';ask.innerHTML=`<h2 id="askH">${t('askAll')}</h2><p>${t('askAllS').replace('#',loc(l.length)).replace('#',mb(l.reduce((n,b)=>n+sizeT(b),0)))}</p><div><button value="no">${t('cancel')}</button><button class="act" value="yes" autofocus>${t('offGet')}</button></div>`;ask.showModal()}
+ask.onclick=e=>{const b=e.target.closest('button');if(b||e.target===ask){ask.close();if(b?.value==='yes')takeT(chosenLast())}};
 const chosenLast=()=>grouped().flatMap(([,l])=>l).map(b=>b.id);
 
 // ---- the reading sheet ----

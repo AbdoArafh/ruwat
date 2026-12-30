@@ -111,7 +111,9 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Every riwayah:** these texts follow the Hafs count. In Warsh, ayah 2 of Al-Baqarah is ayah 3 in Hafs; the app opens the right text and shows both numbers. In 11 of the mushafs, checked in full, no ayah was skipped except the basmala, where it is not counted as an ayah.
 - **Found in the source:** four long passages of Al-Baghawi (4:43, 17:4, 18:10, 33:9) are exactly 32,767 characters long, the most an Excel cell can hold. Their ends were lost before they reached us. The app says so there instead of pretending the text is whole.
 - **Footnotes** of the editors were inside the sentences, 68,785 in At-Tabari alone. They became small numbers that open on a tap.
-- **Fewer words:** each row first had a button saying "Download". Ten of them in a column were heavy, so each became an icon. Only "Download all" kept its words.
+- **Fewer words:** each row first had a button saying "Download". Ten of them in a column were heavy, so each became an icon. "Download all" is an icon too, and asks first, with the number of texts and their size, so that a slip of the finger does not start 22 MB.
+- **Less on the sheet:** keep and share were tried at the top of the sheet and made it crowded. They stay only in the small pop-up beside the ayah.
+- **Buttons:** solid blue blocks with sharp corners did not belong with the thin lines and paper colours around them. Every button now has a thin line, soft corners and a light tint, in all four colours.
 - **Checked:** a download that fails, a wrong file, closing in the middle, deleting one text, and reading without internet. The longest text, about 170,000 characters, appears in about 0.1 seconds on a processor slowed four times.
 
 ![Before: hold an ayah to keep or share it. After: the tafsir beside the page, and the list of texts](pictures/tafsir.png)

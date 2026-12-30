@@ -111,7 +111,10 @@
     "cut": "The rest of this passage is missing in our source.",
     "from": "Digital text: Tafsir Center for Quranic Studies",
     "nextAyah": "Next ayah",
-    "prevAyah": "Previous ayah"
+    "prevAyah": "Previous ayah",
+    "askAll": "Download all the texts?",
+    "askAllS": "# texts, #. You can keep reading meanwhile.",
+    "cancel": "Cancel"
   },
   "ar": {
     "index": "السور",
@@ -226,6 +229,9 @@
     "cut": "بقية هذا الموضع ناقصة في مصدرنا.",
     "from": "النص الرقمي: مركز تفسير للدراسات القرآنية",
     "nextAyah": "الآية التالية",
-    "prevAyah": "الآية السابقة"
+    "prevAyah": "الآية السابقة",
+    "askAll": "تنزيل كل النصوص؟",
+    "askAllS": "عدد النصوص #، وحجمها #. يمكنك متابعة القراءة أثناء التنزيل.",
+    "cancel": "إلغاء"
   }
 }
