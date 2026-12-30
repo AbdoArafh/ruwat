@@ -136,13 +136,15 @@ async function linesOf(b,o,e){const A=ayatOf(b),lines=[];for(let n=pageOf(b,o)-(
     for(const a of list)if(a.o>=o&&a.o<=e)for(const[l,x1,x2]of a.parts){const L=letters(g,l,x1,x2),was=lines.at(-1);if(!L.length)continue;if(was?.n===n&&was.i===l){was.L.push(...L);was.x1=Math.min(was.x1,x1)}else lines.push({n,i:l,L,y:ys[l],pitch,x1,x2,w:g.p.box[2]-g.p.box[0],l:g.p.box[0]})}}return lines}
 // Words on a printed line, right to left: [{x0,x1,L,gap}]. The mushaf draws a word in one go: its letters meet,
 // and between words the pen jumps. `gap` is the space before a word, and `tight` means a line may not break there.
+// An ayah number is a piece of its own, also where a word touches it.
+const CLOSE=20; // the shape that ends an ayah number
 const bounds=h=>h.b??=(()=>{const v=h.d.match(/-?\d+/g)||[0,0],b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<v.length;i+=2){b[0]=Math.min(b[0],v[i]);b[2]=Math.max(b[2],v[i]);b[1]=Math.min(b[1],v[i+1]);b[3]=Math.max(b[3],v[i+1])}return b})();
-function wordsOf({L}){const runs=[],loose=[];let run=null,end=null;
-  for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],x=L[i+1],size=styles[L[i+3]][0],adv=h.adv*size/2000,k=size/2/h.u,b=bounds(h),l=x+b[0]*k,r=x+b[2]*k;if(end===null||Math.abs(x-end)>40)runs.push(run={x0:1e9,x1:-1e9,L:[]});run.L.push(L[i],x,L[i+2],L[i+3]);
+function wordsOf({L}){const runs=[],loose=[];let run=null,end=null,mark=false;
+  for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],x=L[i+1],size=styles[L[i+3]][0],adv=h.adv*size/2000,k=size/2/h.u,b=bounds(h),l=x+b[0]*k,r=x+b[2]*k;const opens=L[i]===AYAT?.marker;if(end===null||Math.abs(x-end)>40||opens||run.mark&&!mark)runs.push(run={x0:1e9,x1:-1e9,L:[],mark:opens});if(opens)mark=true;else if(L[i]===CLOSE)mark=false;run.L.push(L[i],x,L[i+2],L[i+3]);
     if(b[1]*k>420&&r-l<420)run.up=(run.up??true);else if(adv)run.up=false;
     if(adv>0){run.x0=Math.min(run.x0,x);run.x1=Math.max(run.x1,x+adv)}else if(adv<0){run.x0=Math.min(run.x0,l);run.x1=Math.max(run.x1,r)}
     run.l=Math.min(run.l??1e9,l);run.r=Math.max(run.r??-1e9,r);end=adv<0?null:x+adv}
-  const words=[];for(const r of runs.sort((a,b)=>b.x1-a.x1)){const w=words.at(-1);if(r.x1-r.x0<30||r.up||r.L.every((v,i)=>i%4||PAUSE.has(v)))loose.push(r);else if(w&&w.x0-r.x1<100){w.x0=Math.min(w.x0,r.x0);w.L.push(...r.L)}else words.push(r)}
+  const words=[];for(const r of runs.sort((a,b)=>b.x1-a.x1)){const w=words.at(-1);if(r.x1-r.x0<30||r.up||r.L.every((v,i)=>i%4||PAUSE.has(v)))loose.push(r);else if(w&&!w.mark&&!r.mark&&w.x0-r.x1<100){w.x0=Math.min(w.x0,r.x0);w.L.push(...r.L)}else words.push(r)}
   // Signs drawn on their own. A pause sign belongs to the word it follows, another mark to the word it is on or nearest to,
   // and a wide one, such as the star of a quarter, stands as a word.
   // Marks trail behind their letter, so the word on the right is preferred when both are near.

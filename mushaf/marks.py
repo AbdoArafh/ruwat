@@ -68,9 +68,12 @@ def fix(books):
     for w in LIST["replace"]:
         glyphs = books[w["book"]][w["page"] - 1][2]
         at = [i for i, g in enumerate(glyphs) if g[0] == bytes.fromhex(w["shape"]) and list(g[1:3]) == w["at"]]
-        assert len(at) == 1 and glyphs[at[0] + 1][0] == bytes.fromhex(w["letter"]), ("not as listed", w, at)
-        glyphs[at[0]] = (bytes.fromhex(w["with"]), *glyphs[at[0]][1:])
+        # some mushafs print a mark twice at the same place, to look bolder
+        assert at and at == list(range(at[0], at[-1] + 1)) and len({glyphs[i] for i in at}) == 1, ("not as listed", w, at)
+        assert glyphs[at[-1] + 1][0] == bytes.fromhex(w["letter"]), ("not as listed", w, at)
+        for i in at:
+            glyphs[i] = (bytes.fromhex(w["with"]), *glyphs[i][1:])
     for w in LIST["ayah_end"]:
         ayah_end(w, books)
-    print(len(LIST["replace"]), "vowel corrected,", len(LIST["ayah_end"]), "ayah end moved")
+    print(len(LIST["replace"]), "vowels corrected,", len(LIST["ayah_end"]), "ayah end moved")
     print(len(LIST["move"]), "marks put back,", len(LIST["remove"]), "stray dots removed")

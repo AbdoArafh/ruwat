@@ -122,11 +122,11 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 ## 14. Choosing a word
 
 - **Request:** holding a word chooses the word, and a simple button changes to the ayah. The word shows how every riwayah has it, and its meaning and grammar, all in the same sheet, with a swipe to the next word.
-- **A map of words:** the mushafs are drawings, so nothing said which word in Warsh is which word in Hafs. Words are now matched by the shapes of their letters, in order, between two ayah ends that all share. 141 of 1.55 million were left without a match, and the app says nothing about those instead of guessing.
+- **A map of words:** the mushafs are drawings, so nothing said which word in Warsh is which word in Hafs. Words are now matched by the shapes of their letters, in order, between two ayah ends that all share. 141 of 1.55 million were left without a match (now 116, see 16), and the app says nothing about those instead of guessing.
 - **Tested against published texts:** seven riwayat have one. In each, at most 17 of about 77,400 words did not line up, mostly where the mushaf draws two words together. The other thirteen have no such text to test against. Finding the word under a finger was tried for every word on every page of all 20 mushafs, with no wrong word.
 - **What went wrong first:** pause signs filled the gap between two words, and 427 ayat had words stuck together. Three pause signs were also missing from the list. Five odd ayat are left and are handled by hand.
 - **Alike or not?** The word «يوم» in Al-Fatihah first came out as four different drawings that looked the same: a wider letter, or a vowel sign a hair higher. The app now knows which shapes are the same letter, learned from words that Hafs itself writes the same, plus 29 pairs checked by eye. 52,293 of 77,432 words are now drawn alike everywhere, up from 46,868. Some words still show two tiles that differ only in style.
-- **The safety check that found something:** the program stops if two different words ever look alike to it. It stopped on «دون» in 33:17. The Hafs page has a fatha there; the published Hafs text and the other mushafs have a kasra. In As-Susi, an ayah marker of surah 8 stood after the second «كان مفعولا», in Ad-Duri after the first. See 15.
+- **The safety check that found something:** the program stops if two different words ever look alike to it. It stopped on «دون» in 33:17. The Hafs page has a fatha there; the published Hafs text has a kasra. In As-Susi, an ayah marker of surah 8 stood after the second «كان مفعولا», in Ad-Duri after the first. See 15.
 - **Al-Baghawi is whole again:** the ends of the four cut passages were found in another copy. The letters before the cut are the same in both, apart from «ﷺ» written out and small typing errors.
 - **A note in the wrong place:** the database had a second note on a word of 50:35 and none for «شاء» in 43:20. The extra note was the same as 14 other notes on «شاء», so it was moved. Notes on «يشاء» also looked doubtful. See 15.
 - **A book that is not inside:** the qiraat section of Al-Mawsuah al-Quraniyyah is on several websites, but none of the pages checked says who allowed it. So the app opens the ayah in it on tafsir.app instead of copying it.
@@ -135,16 +135,23 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Before: holding chooses the ayah. After: holding chooses the word, with its reading in every riwayah](pictures/word.png)
 
-## 15. Two misprints and forty notes
+## 15. Three misprints and forty notes
 
-- **The owner reviewed the finds of step 14:** the fatha of «دون» in Hafs 33:17 is a misprint, and As-Susi follows Ad-Duri in 8:42.
-- **Correcting without typing:** the kasra is the same shape that mushaf uses under the same letter elsewhere, at the same place. In As-Susi, moving a marker moves the words after it, over eight lines. They took the places they have on the same page of Ad-Duri, and kept their own shapes and colours, so the joined «منامك قليلا» of As-Susi stays. The page has the same 987 shapes as before.
-- **Checked:** of 12,080 pages, exactly these two changed.
+- **The owner reviewed the finds of step 14:** the fatha of «دون» in 33:17 is a misprint, and As-Susi follows Ad-Duri in 8:42.
+- **Correcting without typing:** the kasra is the same shape the mushaf uses under the same letter elsewhere, at the same place. In As-Susi, moving a marker moves the words after it, over eight lines. They took the places they have on the same page of Ad-Duri, and kept their own shapes and colours, so the joined «منامك قليلا» of As-Susi stays. The page has the same 987 shapes as before.
+- **Checked:** of 12,080 pages, exactly these three changed. The third came from a last look before reporting: Ruways had the same fatha as Hafs, and the other 18 mushafs a kasra.
 - **Forty wrong notes:** the word database said that Hamzah, Ibn Dhakwan and Khalaf have imala in the present tense, «يشاء», «نشاء» and the like. No reader has. The mushafs show it: imala is drawn in the past, «شاء», and never in those forty places. The wrong claim was taken out of the notes and nothing was put in. The first report said about 15; a full count gave 40.
 - **Still open:** for 41 of 56 places of «شاء», the database does not mention the imala that the mushafs draw.
 - **Download by language:** Arabic and English each have their own "download all", with its size and a question first.
 
 ![Before and after: the kasra of 33:17, and the ayah marker in As-Susi](pictures/two-misprints.png)
+
+## 16. "You didn't find 141 words? Show me"
+
+- **The owner's question** led to a list of every word without a match, drawn as printed, and to three discoveries.
+- **A bug:** where a word touches an ayah number, the app took both for the number, and the word could not be chosen. The number is now always a piece of its own. 25 words came back, and 116 are left.
+- **What the 116 are:** 44 are the four words of the basmala in 11 mushafs that do not number it as an ayah. 18 are real differences between readings: «أو أن» read «وأن», «هو» not read in 57:24, and «لا أقسم» read as one word. 48 are printed touching the next word, often because the reading joins them. One is a word printed in two pieces.
+- **The other five look like misprints:** in 2:200, «من» is missing in the PDFs of Ibn Wardan and Ibn Jammaz. An ayah number stands one word late in Qunbul 3:194, Ruways 5:90 and Khallad 74:18. They wait for the owner's review.
 
 ## Numbers for posts
 
@@ -158,10 +165,10 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted ayah numbers corrected | 190 |
 | Marks put back on their word | 1 |
 | Stray dots removed | 5 |
-| Misprinted vowels corrected | 1 |
+| Misprinted vowels corrected | 2 |
 | Ayah markers moved | 1 |
 | Tafsirs and translations | 10, about 22 MB, each optional |
-| Words matched across the mushafs | about 1.55 million; 141 left out |
+| Words matched across the mushafs | about 1.55 million; 116 left out |
 | Words drawn alike in all 20 mushafs | 52,293 of 77,432 |
 
 ## What is not proven yet

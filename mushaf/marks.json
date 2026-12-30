@@ -92,7 +92,21 @@
       "with": "196f8023e5a9fb7e2325072546dba840",
       "letter": "247694c3e975a1af1dcc93c825be3cd2",
       "what": "The fatha of دون in 33:17 becomes a kasra",
-      "why": "A misprint. All the other mushafs and the King Fahd Complex text of Hafs have a kasra. The kasra is the shape this mushaf uses under the same letter, at the same place",
+      "why": "A misprint, found in Hafs and Ruways only. The other 18 mushafs and the King Fahd Complex text of Hafs have a kasra. The kasra is the shape this mushaf uses under the same letter, at the same place",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 17,
+      "page": 420,
+      "at": [
+        1477,
+        5379
+      ],
+      "shape": "9ea1c56da40b5fc8820220d90693ef33",
+      "with": "196f8023e5a9fb7e2325072546dba840",
+      "letter": "247694c3e975a1af1dcc93c825be3cd2",
+      "what": "The fatha of دون in 33:17 becomes a kasra",
+      "why": "A misprint, found in Hafs and Ruways only. The other 18 mushafs and the King Fahd Complex text of Hafs have a kasra. The kasra is the shape this mushaf uses under the same letter, at the same place",
       "approved": "project owner, December 2026"
     }
   ],
