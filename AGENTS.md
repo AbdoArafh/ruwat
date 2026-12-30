@@ -2,7 +2,7 @@
 
 Read `README.md`, `docs/plan.md` and the README of the app you work on.
 
-After each step, add to `docs/journey.md`: the problem, what was tried, what went wrong, what was chosen and why, with measured numbers. Posts are made from it. Public facts only.
+After each step, add to `docs/journey.md`: the problem, what was tried, what went wrong, what was chosen and why, with measured numbers. Add a before-and-after picture to `docs/pictures` when the change can be seen, under 150 KB. Posts are made from it. Public facts only.
 
 - **Quran text:** never type, generate, correct or reformat it. Pages come only from `mushaf/convert.py`, and every page must pass `mushaf/verify.py`. Never fill a gap from memory, including qiraat differences. The only changes to the pages are the ones listed in `mushaf/ayah_numbers.json` and `mushaf/marks.json`, each approved by the owner.
 - **This repository is public.** `shared/` holds the converted mushaf and the names font, so that the site builds from this repository alone. Never commit the PDFs, signing keys, tokens, or anyone's private information. Check `git status` before each commit.

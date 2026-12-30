@@ -1,6 +1,6 @@
 # The journey
 
-How Ruwat was made: what we tried, what went wrong, what we chose and why. Newest at the bottom. Written so that posts can be made from it. Numbers were measured on the version of that time; the commit beside each step shows the exact change.
+How Ruwat was made: what we tried, what went wrong, what we chose and why. Newest at the bottom. Written so that posts can be made from it. The pictures are of the app as it really was at each step, rebuilt from this repository's history. Numbers were measured on the version of that time; the commit beside each step shows the exact change.
 
 ## 1. One small file instead of twenty big ones (`eff6469`)
 
@@ -28,11 +28,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **What we did:** compared every marker with the known count of each riwayah and corrected 190 numbers. Each one is listed in `mushaf/ayah_numbers.json` and was reviewed by the project owner.
 - **Rule from then on:** nothing on a page changes unless it is listed, with a reason and an approval.
 
+![The same marker in Ruways, page 373: 1390 in the PDF, 139 after the correction](pictures/ayah-numbers.png)
+
 ## 5. Choosing an ayah (`ab037eb`, `959b678`)
 
 - Hold an ayah to highlight, bookmark or share it.
 - The first design was a bar at the bottom. It became a small pop-up beside the ayah, closer to the finger and the eye.
 - The ayah is found from the page itself, in each riwayah's own numbering, because the riwayat don't all end ayat in the same places.
+
+![A chosen ayah: first with a bar at the bottom of the screen, then with a small pop-up beside it](pictures/pop-up.png)
 
 ## 6. Living on a phone (`881d1e7`, `2ebd2cc`)
 
@@ -53,6 +57,8 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **What we saw:** in the PDFs the pen draws each word in one go, then jumps. The jumps show where words begin and end, with no digital text needed.
 - **Result:** ayat start at the right and run on naturally, still in the mushaf's own letters. In Hafs, 6,230 of 6,236 ayat gave exactly as many words as the published text.
 
+![Al-Fatihah 7 in search: cut from the page with its empty space, then as running text](pictures/flowing-text.png)
+
 ## 9. The kasra that lost its word (`bfe80e9`, `ba93a31`)
 
 - **Found through flowing text:** in Shubah 42:53, a kasra stood alone after the marker of the ayah before.
@@ -60,6 +66,8 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **The likely reason:** in the mushaf of Hafs that word ends the line above, exactly where the kasra stood. In Shubah the word moved to the next line, and its kasra seems to have stayed behind.
 - **Final step:** the same kasra was put back on its word, where the other mushafs have it. One mark moved among 12.6 million.
 - **Lesson:** a mark that looks wrong may belong somewhere else. Look for its home before removing it.
+
+![Shubah, page 489: the kasra after the marker of ayah 52, then under the word it belongs to](pictures/kasra.png)
 
 ## 10. Easier on the eyes
 
@@ -69,6 +77,8 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Chosen:** 10%. It is hard to notice as a stretch, and still gives most of the comfort. Letters also become slightly heavier, and the lines spread to fill the screen.
 - **Every screen:** it happens only where there is room. Half screens, landscape and other short windows keep the printed shape and scroll. Very tall, narrow windows stop at 1.4 times the printed line spacing, so that lines don't drift apart.
 - **Checked:** all 604 pages for each of the 21 names in the list. No letter left its line or its place in the line.
+
+![Shubah, page 490 on a tall phone: before, and after filling the screen](pictures/full-screen.png)
 
 ## Numbers for posts
 
