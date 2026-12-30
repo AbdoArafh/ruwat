@@ -50,6 +50,8 @@ for name in ["strings", "riwayat"]:
     mark = f"/*shared:{name}*/"
     assert app.count(mark) == 1
     app = app.replace(mark, json.dumps(json.loads((shared / f"{name}.json").read_text()), ensure_ascii=False, separators=(",", ":")))
+assert app.count("/*shared:logo*/") == 1
+app = app.replace("/*shared:logo*/", json.dumps((shared / "logo-one-colour.svg").read_text().strip()))
 (out / "app.js").write_text(app)
 for f in ["index.html", "manifest.webmanifest", "licences.txt", "ui.woff2", "icon-192.png", "icon-512.png", "icon-full-512.png"]:
     shutil.copy(web / f, out / f)
