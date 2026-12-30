@@ -1,0 +1,42 @@
+# Mushaf file format, version 1
+
+One file holds every mushaf. All numbers are little-endian. `varint` is 7 bits per byte, lowest first, with the high bit meaning "more". `signed` is a zigzag varint.
+
+    "TQM1", u16 book count, u16 page count, u8 book number for each book
+    u32 offsets[page count + 2]     start of each block, then the end of the file
+    block 0                         shapes and styles
+    block 1..604                    one per page number, holding that page of every book
+
+Each block is zlib data and can be read alone.
+
+**Block 0:** varint shape count, then for each shape: varint units per em, signed usual advance (1/1000 em), varint operation count, one letter per operation (`M L Q C Z`), then signed coordinate differences. Coordinates are doubled, y points up. Then varint style count, and for each style: varint size (1/100 pt), varint outline width (1/100 pt, 0 means filled), three bytes red, green, blue.
+
+**Page block:** five kinds of data, each stored for every book in turn. First come 5 × book count varint lengths, then the data:
+
+1. varint page width, height, crop box (left, top, right, bottom), letter count. Unit: 1/50 pt
+2. u16 shape number for each letter
+3. signed x difference from the predicted position
+4. signed y difference from the previous letter
+5. runs: varint letter count, varint style number
+
+The predicted x is `previous x + floor((advance × size × 50 + 50000) / 100000)`, using the previous letter's advance and size, starting from 0. Letters are in drawing order. Draw nothing outside the crop box.
+
+## Book numbers
+
+These follow the source files, checked against the label inside each PDF. Qalun has no label and was identified by being the only one left.
+
+| | | | |
+|---|---|---|---|
+| 1 Qalun | 2 Warsh | 3 al-Bazzi | 4 Qunbul |
+| 5 al-Duri (Abu Amr) | 6 al-Susi | 7 Hisham | 8 Ibn Dhakwan |
+| 9 Shubah | 10 Hafs | 11 Khalaf (Hamzah) | 12 Khallad |
+| 13 Abu al-Harith | 14 al-Duri (al-Kisai) | 15 Ibn Wardan | 16 Ibn Jammaz |
+| 17 Ruways | 18 Rawh | 19 Idris, also used for Ishaq | 21 al-Asbahani |
+
+## Use
+
+`PDF_FOLDER` holds the Islamweb PDFs, named `book1.pdf` to `book21.pdf` by the numbers above. There is no `book20`, because Ishaq and Idris share one.
+
+    pip install pymupdf fonttools numpy opencv-python-headless
+    python3 convert.py PDF_FOLDER mushaf.bin    # about 2 minutes
+    python3 verify.py PDF_FOLDER mushaf.bin     # every page, about 10 minutes

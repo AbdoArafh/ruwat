@@ -1,0 +1,23 @@
+# رواة · Ruwat
+
+مصحف مجاني بالقراءات العشر، يعمل دون إنترنت، بلا إعلانات ولا حسابات.
+
+A free, offline mushaf for the ten qiraat, with no ads and no accounts. *Ruwat* means "the narrators". Hold the mushaf button and slide through their names: the page changes at once, and you stay on the same page.
+
+| Folder | What it holds |
+|---|---|
+| [`apps/web`](apps/web/README.md) | The web app. Installs to the home screen and works offline |
+| [`apps/android`](apps/android/README.md) | The Android app. Not started yet |
+| [`shared`](shared) | Used by both apps: names of the riwayat, and all interface text in Arabic and English |
+| [`mushaf`](mushaf/FORMAT.md) | Turns the PDF mushafs into one small file, and checks every page against the originals |
+| [`docs`](docs/plan.md) | Plan and design decisions |
+
+**Status:** early. The web app works in a desktop test browser, and still needs testing on real phones.
+
+## The mushaf pages
+
+The pages are those published by [Islamweb](https://www.islamweb.net), Ministry of Awqaf and Islamic Affairs, Qatar. They are not part of this repository and are not ours to license. The same goes for the King Fahd Complex font used for surah and riwayah names.
+
+20 PDFs of about 95 MB become one file of 9.2 MB. The letters are never typed or redrawn: their outlines are copied from the PDFs. Every one of the 12,080 pages was drawn again and compared with its PDF. Nine still differ slightly: one lacks a decorative line at the bottom edge, and the rest differ by a few pixels.
+
+Found a mistake in a page? Please open an issue with the riwayah and the page number.

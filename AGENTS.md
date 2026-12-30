@@ -1,0 +1,10 @@
+# Instructions for agents
+
+Read `README.md`, `docs/plan.md` and the README of the app you work on.
+
+- **Quran text:** never type, generate, correct or reformat it. Pages come only from `mushaf/convert.py`, and every page must pass `mushaf/verify.py`. Never fill a gap from memory, including qiraat differences.
+- **This repository is public.** Never commit the PDFs, converted mushaf files, the King Fahd Complex font, signing keys, tokens, or anyone's private information. Check `git status` before each commit.
+- **New data, fonts, icons or audio:** check the licence first and keep its text. If there is none, ask.
+- **Shared things go in `shared/`:** names and interface text are used by both apps. Don't copy them into one app.
+- Every text needs Arabic and English. Text is never squeezed to fit a small window; it scrolls.
+- Say plainly what was tested and what was not.

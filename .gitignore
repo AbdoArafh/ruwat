@@ -1,0 +1,28 @@
+# Mushaf files and fonts that are not ours to share
+*.pdf
+*.bin
+*.ttf
+*.otf
+names.woff2
+
+# Secrets
+*.jks
+*.keystore
+*.pem
+*.p12
+.env*
+keystore.properties
+local.properties
+google-services.json
+
+# Build output
+*.apk
+*.aab
+build/
+dist/
+out/
+.gradle/
+.idea/
+node_modules/
+__pycache__/
+.venv/
