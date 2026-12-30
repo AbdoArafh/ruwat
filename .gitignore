@@ -5,6 +5,7 @@
 *.otf
 !shared/mushaf.bin
 !shared/names.ttf
+!shared/texts/**/*.bin
 
 # Secrets
 *.jks

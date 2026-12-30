@@ -10,7 +10,7 @@ A free, offline mushaf for the ten qiraat, with no ads and no accounts. *Ruwat* 
 |---|---|
 | [`apps/web`](apps/web/README.md) | The web app. Installs to the home screen and works offline |
 | [`apps/android`](apps/android/README.md) | The Android app. Not started yet |
-| [`shared`](shared) | Used by both apps: where every ayah ends, the mushaf file, the surah list, the names font, names of the riwayat, all interface text in Arabic and English, and the logo |
+| [`shared`](shared) | Used by both apps: where every ayah ends, the mushaf file, the surah list, the names font, names of the riwayat, the tafsirs and translations, all interface text in Arabic and English, and the logo |
 | [`mushaf`](mushaf/FORMAT.md) | Turns the PDF mushafs into one small file, and checks every page against the originals |
 | [`docs`](docs/plan.md) | The plan, and [the journey](docs/journey.md): what we tried, what went wrong and why we chose what we chose |
 
@@ -27,6 +27,10 @@ The PDFs have some misprinted ayah numbers, such as 1390 for 139. The converter 
 On screens with room to spare, the app draws the letters up to 10% taller and slightly heavier, and opens the lines, for easier reading. Every letter stays in its line and place. The optional decorations and surah headings are ours, drawn around the text. They are not part of the published pages.
 
 Found a mistake in a page? Please open an issue with the riwayah and the page number.
+
+## Tafsir and translations
+
+Six tafsirs in Arabic and one in English come from the [Tafsir Center for Quranic Studies](https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three English translations come from [QuranEnc.com](https://quranenc.com), with their version numbers. [`mushaf/texts.py`](mushaf/texts.py) cuts them into small files and changes no word: it only takes out web page codes and empty lines, and marks the footnotes. Found a mistake in a translation? Please report it to QuranEnc.com too.
 
 ## Licence
 

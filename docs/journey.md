@@ -102,6 +102,19 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Tafsir sources:** most open collections offer dozens of tafsirs without saying who allowed it. The Tafsir Center for Quranic Studies publishes its own database under CC BY 4.0, with six tafsirs, one of them also in English.
 - **A surprise in the same database:** the meaning, root and grammar of every one of 77,432 words, and a note on how the readers differ in 29,674 of them. So choosing a word moved from stage 8 to 4.5.
 
+## 13. Reading tafsir beside the page
+
+- **Request:** several tafsirs and translations, downloaded quickly, all or one by one; swiping moves to the next ayah, and everything changes smoothly.
+- **A sheet, not a window in the middle:** it rises from the bottom, so the ayah stays in sight above it. Pull it up for more room, or down to close. On wide screens it stands beside the page that holds the ayah, and changes sides when the ayah does.
+- **Swiping** goes the same way as turning pages. The page follows, and turns when the next ayah is on another page.
+- **Ten texts, 22 MB, nothing downloaded in advance:** Al-Muyassar, Al-Mukhtasar, As-Saadi, Al-Baghawi, Ibn Kathir and At-Tabari in Arabic; Saheeh International, Rowwad, Hilali and Khan, and Al-Mukhtasar in English. Each text is cut into pieces of about 90 KB. The piece with the open ayah comes first, so even At-Tabari, 8.7 MB, opens after a download of about 0.1 MB. The rest follows, nearest first, and then works without internet.
+- **Every riwayah:** these texts follow the Hafs count. In Warsh, ayah 2 of Al-Baqarah is ayah 3 in Hafs; the app opens the right text and shows both numbers. In 11 of the mushafs, checked in full, no ayah was skipped except the basmala, where it is not counted as an ayah.
+- **Found in the source:** four long passages of Al-Baghawi (4:43, 17:4, 18:10, 33:9) are exactly 32,767 characters long, the most an Excel cell can hold. Their ends were lost before they reached us. The app says so there instead of pretending the text is whole.
+- **Footnotes** of the editors were inside the sentences, 68,785 in At-Tabari alone. They became small numbers that open on a tap.
+- **Checked:** a download that fails, a wrong file, closing in the middle, deleting one text, and reading without internet. The longest text, about 170,000 characters, appears in about 0.1 seconds on a processor slowed four times.
+
+![Before: hold an ayah to keep or share it. After: the tafsir beside the page, and the list of texts](pictures/tafsir.png)
+
 ## Numbers for posts
 
 | | |
@@ -114,6 +127,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted ayah numbers corrected | 190 |
 | Marks put back on their word | 1 |
 | Stray dots removed | 5 |
+| Tafsirs and translations | 10, about 22 MB, each optional |
 
 ## What is not proven yet
 

@@ -34,10 +34,13 @@ Each stage is built and tested in the web app first. The Android app then follow
    - A screen in settings lists every tafsir and translation with its size: download all, or one by one, and delete.
    - Tafsirs follow the ayah numbers of Hafs. Where a riwayah divides ayat differently, the right part is found by position, and the app says which numbers it covers.
    - The text is shown exactly as published, with its source.
+   - Built: a sheet from the bottom, or beside the page on wide screens. Swiping moves between ayat.
 
    **4.5. Choose a word:** holding a word chooses that word. A button in the pop-up switches to the whole ayah, and holding an ayah number chooses the ayah at once.
    - **In other riwayat:** the same word cut from each mushaf, never typed, with riwayat that draw it alike put together. A tap opens that riwayah at the word.
    - **How it is read:** the note on qiraat for that word, for differences the drawing alone can't explain. Always in Arabic, also when the app is in English.
+   - The word opens in the same sheet as the ayah: swiping moves between words, and changing between meaning, grammar and form, or between word and ayah, is smooth.
+   - **Books on the qiraat** the owner asked for: the qiraat section of Al-Mawsuah al-Quraniyyah, as in Al-Bahith al-Qurani, and Al-Mudih fi Wujuh al-Qiraat by Ibn Abi Maryam. To check first: a source we may republish, and whether the text can be matched to ayat.
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.

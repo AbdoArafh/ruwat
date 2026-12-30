@@ -39,6 +39,11 @@ rows = json.loads((shared / "surahs.json").read_text())
 assert len(rows) == 115 and len(rows[114]) == 30
 shutil.copy(shared / "surahs.json", out / "index.json")
 
+# Tafsir and translations, made by mushaf/texts.py. They stay out of the offline list below:
+# read.js downloads only what the reader chooses, and checks it against the fingerprints in texts.json.
+shutil.copy(shared / "texts.json", out / "texts.json")
+texts = json.loads((shared / "texts.json").read_text())
+
 # The names font goes out exactly as it came: its licence does not allow changing it.
 for f in ["names.ttf", "titles.woff2"]:
     shutil.copy(shared / f, out / f)
@@ -46,7 +51,7 @@ for f in ["names.ttf", "titles.woff2"]:
 # The app, with the shared names and texts put in.
 app = (web / "app.js").read_text()
 assert app.count("/*search.js*/") == 1
-app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("MUSHAF/", data + "/")
+app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("MUSHAF/", data + "/")
 for name in ["strings", "riwayat"]:
     mark = f"/*shared:{name}*/"
     assert app.count(mark) == 1
@@ -66,4 +71,6 @@ worker = (web / "sw.js").read_text()
 assert worker.count("{}/*FILES*/") == 1
 (out / "sw.js").write_text(worker.replace("{}/*FILES*/", json.dumps(files, separators=(",", ":"))))
 shutil.copy(web / "_headers", out / "_headers")
+for b in texts:
+    shutil.copytree(shared / "texts" / b["id"], out / "texts" / f"{b['id']}-{b['key']}")
 print(f"{len(files)} files, {sum(s for _, s in files.values()) / 1e6:.1f} MB in {out}")

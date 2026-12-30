@@ -30,7 +30,7 @@ svg{fill:currentColor;pointer-events:none;display:block}
 /* the chosen ayah, coloured behind the letters */
 .glow{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform-origin:0 0;fill:color-mix(in srgb,var(--lapis) 15%,#0000);opacity:0;transition:opacity .16s}.glow.on{opacity:1}.dark .glow,.black .glow{fill:color-mix(in srgb,var(--lapis) 24%,#0000)}
 /* its pop-up */
-#ay{position:absolute;z-index:3;display:flex;padding:0 4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #0000001f;opacity:0;transform:scale(.7);visibility:hidden;transition:opacity .1s,transform .1s,visibility .1s}#ay.on{opacity:1;transform:none;visibility:visible;transition:opacity .12s,transform .35s var(--spring),visibility 0s}.open #ay{opacity:0;visibility:hidden}#ay button:active{color:var(--lapis)}
+#ay{position:absolute;z-index:3;display:flex;padding:0 4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #0000001f;opacity:0;transform:scale(.7);visibility:hidden;transition:opacity .1s,transform .1s,visibility .1s}#ay.on{opacity:1;transform:none;visibility:visible;transition:opacity .12s,transform .35s var(--spring),visibility 0s}.open #ay,.reading #ay{opacity:0;visibility:hidden}#ay button:active{color:var(--lapis)}
 #sPic p{margin:4px 0 14px;font-size:20px;color:var(--soft)}#sPic img{display:block;width:100%;border:1px solid var(--line);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 .strip{position:absolute;left:20px;right:20px;height:30px;display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:17px;pointer-events:none;transition:opacity .15s}
 #foot{bottom:2px;justify-content:center;gap:60px}#head{top:2px}
@@ -59,6 +59,7 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 #pick svg{width:24px;fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.short #pick{bottom:12px}.ctl #pick,.up #pick{bottom:92px}
 .deco:not(.pair):not(.short):not(.ctl):not(.up) #pick{bottom:3px;right:10px;width:46px;height:46px}.deco:not(.pair):not(.open) #pick{background:var(--pb);color:var(--pi);border:1.5px solid var(--pr);box-shadow:0 0 0 2px var(--paper)}.deco.left:not(.pair) #pick{right:auto;left:10px}
 .open #pick{transform:scale(1.150);background:var(--lapis);color:var(--on);border-color:#0000}.nopick #pick{display:none}
+.reading #pick{opacity:0;pointer-events:none}.reading #tip,.reading #step{display:none}
 /* no spare height: the button comes and goes with the bars, but its corner still answers a hold */
 .tight:not(.ctl):not(.open):not(.sel) #pick:not(:focus-visible){opacity:0}
 .left #pick{right:auto;left:16px}.left #veil{transform:scaleX(-1)}.left #list div{right:auto;left:84px;transform-origin:0 50%;flex-direction:row-reverse}
@@ -96,6 +97,14 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 .about .logo{width:132px;margin:10px 0 12px;line-height:0;color:var(--lapis)}.about .logo path:nth-of-type(2){opacity:.5}.about .logo path:nth-of-type(3){opacity:.75}
 .about .credit{color:var(--soft);font-size:17px}
 #toast{position:absolute;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--paper);text-align:center;padding:14px 20px;font-size:20px;transform:translateY(110%);visibility:hidden;transition:transform .35s var(--spring),visibility .35s;box-shadow:0 30px 0 var(--ink);pointer-events:none}#toast.on{transform:none;visibility:visible}
+/* tafsir and translation: the sheet is moved by read.js */
+#app #sRead{inset:0 auto auto 0;transition:visibility .5s;border:1px solid var(--line);border-width:1px 0 0;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0000001a;overflow:hidden;will-change:transform}#app #sRead.on{transition:none}#app #sRead.side{border-width:0 1px;border-radius:0;box-shadow:0 0 24px #0000001a}
+.grab{flex:none;touch-action:none;cursor:grab;position:relative}.side .grab{cursor:auto}.grab::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}.side .grab::before{display:none}.grab header{height:58px;padding-top:8px}.grab h2{font-size:25px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grab h2 small{font-size:18px;font-weight:400;color:var(--soft)}.grab .step{display:flex}.grab .step svg{width:19px}@media(hover:none){.grab .step{display:none}}
+.rtabs{flex:none;display:flex;align-items:center;gap:24px;padding:0 20px;position:relative;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;border-bottom:1px solid var(--line)}.rtabs::-webkit-scrollbar{display:none}.rtabs [data-tx]{flex:none;height:44px;font-size:21px;color:var(--soft);white-space:nowrap;transition:color .25s}.rtabs [aria-selected=true]{color:var(--ink)}.rtabs .ic{width:40px;height:44px;margin-inline-start:-8px;color:var(--soft)}.rtabs .ic svg{width:18px}.rtabs>i{position:absolute;left:0;bottom:0;height:2px;background:var(--lapis);transition:transform .45s var(--glide),width .45s var(--glide)}
+.rd{flex:1;position:relative;overflow:hidden;touch-action:pan-y;box-sizing:border-box}.pane{position:absolute;left:0;top:0;width:100%;height:100%;padding:12px 20px 34px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.tx{max-width:680px;margin:0 auto;font-size:22px;line-height:1.55;user-select:text;-webkit-user-select:text}.tx[lang=ar]{font-size:23px;line-height:1.75}.tx p{margin:0 0 .55em;overflow-wrap:break-word;content-visibility:auto;contain-intrinsic-size:auto 160px}.tx q{quotes:none;color:var(--lapis)}.tx b{font-weight:600}.tx .lab,.tx .by{font-size:18px;line-height:1.35;color:var(--soft)}.tx .by{margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}.tx a{color:var(--lapis)}
+.fn{min-width:22px;height:22px;margin:0 3px;padding:0 5px;border-radius:7px;background:color-mix(in srgb,var(--lapis) 12%,#0000);color:var(--lapis);font-size:16px;line-height:22px;vertical-align:.18em;user-select:none;-webkit-user-select:none;position:relative}.fn::after{content:"";position:absolute;inset:-9px -5px}.fn[aria-expanded=true]{background:var(--lapis);color:var(--on)}.note{display:block;margin:6px 0 8px;padding-inline-start:12px;border-inline-start:2px solid var(--lapis);font-size:19px;line-height:1.5;color:var(--soft)}
+.grp{margin:22px 0 4px;font-size:19px;font-weight:400;color:var(--soft)}.tb{position:relative;padding:11px 0}.tb small.st{margin-top:2px}.tb>i{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lapis);transform-origin:100% 50%}.en .tb>i{transform-origin:0 50%}.tb .ic{color:var(--soft)}.set.go{width:100%;text-align:start}.set.go svg{flex:none;width:18px;color:var(--soft);transform:rotate(90deg)}.en .set.go svg{transform:rotate(-90deg)}.say.in{animation:in .3s}@keyframes in{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="app">
@@ -103,10 +112,10 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 <div class="strip" id="head"><span></span><span></span></div><div class="strip" id="foot"></div>
 <div class="bar" id="top"><button class="ic" id="bIndex"></button><button class="ic" id="bFind"></button><button id="title"></button><button class="ic" id="bMark"></button><button class="ic" id="bSet"></button><i id="got" hidden></i></div>
 <div class="bar" id="bot"><div id="where"></div><input id="seek" type="range" min="1" max="604" aria-label="Page"></div>
-<div id="ay" role="toolbar"><button class="ic" id="ayKeep"></button><button class="ic" id="ayShare"></button></div>
+<div id="ay" role="toolbar"><button class="ic" id="ayRead"></button><button class="ic" id="ayKeep"></button><button class="ic" id="ayShare"></button></div>
 <div id="step"><button class="ic" id="stP"></button><span id="stN"></span><button class="ic" id="stN2"></button><button class="ic" id="stL"></button><button class="ic" id="stX"></button></div>
 <p id="tip"></p><div id="veil"></div><div id="list" aria-hidden="true"></div><button id="pick"></button>
-<section class="sheet" id="sIndex"></section><section class="sheet" id="sFind"></section><section class="sheet" id="sSet"></section><section class="sheet" id="sPic"></section>
+<section class="sheet" id="sIndex"></section><section class="sheet" id="sFind"></section><section class="sheet" id="sSet"></section><section class="sheet" id="sPic"></section><section class="sheet" id="sRead"></section><section class="sheet" id="sTexts"></section>
 <div id="toast" role="status"></div>
 </div>
 <script src="app.js"></script></body></html>

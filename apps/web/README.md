@@ -22,6 +22,7 @@ The whole reader as a web app that installs to the home screen and works offline
 
 - **Hold an ayah** to choose it. A small pop-up beside it has bookmark and share. It stands above the ayah, or below when there is no room, and does not repeat the surah and number, which the page already shows. A tap anywhere closes it, and a hold on another ayah moves it.
 - **Switching riwayah keeps the ayah.** The place is stored as a position in Hafs numbering (`v`), so the right ayah is found even when its number, start or end differs.
+- **Tafsir and translations:** `read.js`, which `build.py` puts inside `app.js`. `shared/texts.json` lists the texts and the fingerprint of every piece. The service worker does not handle them: `read.js` downloads only what the reader chose, the open ayah first, checks each piece, and keeps it in its own cache, `texts`.
 - **Search:** `search.js`, which `build.py` puts inside `app.js`. It looks through `shared/search.json`, made by `mushaf/search_index.py`, and draws every result from the mushaf pages.
 - **Flowing ayah text:** `wordsOf` in `app.js` finds the words of a printed line by the jumps of the pen, and `rowsFrom` sets them one after another from the right. Search results and shared pictures use it.
 - **Where ayat are:** the app finds the markers on the page itself. `shared/ayat.json`, made by `mushaf/ayat.py`, only says how many ayat end on each page and where a riwayah's ayah ends differ from Hafs.

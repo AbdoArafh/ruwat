@@ -1,3 +1,13 @@
+Tafsirs, and Al-Mukhtasar in English: Tafsir Center for Quranic Studies, https://tafsir.net
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: cut into small files; web page codes and empty lines taken out; footnotes marked. No word was changed.
+
+English translations: QuranEnc.com, unchanged, with their version numbers shown in the app.
+Noor International Center (Saheeh International); Rowwad Translation Center;
+Muhammad Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan.
+
+----------------------------------------
+
 Phosphor Icons, https://phosphoricons.com
 
 MIT License
