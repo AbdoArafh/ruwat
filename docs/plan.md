@@ -8,13 +8,22 @@
 4. **No ads, tracking or accounts.**
 5. **Honest about gaps.** What is missing or unreviewed is said openly.
 
-## Order
+## Stages
 
-1. **Web app:** reading, zoom, fast switching between riwayat, surah and juz lists, bookmarks, offline use. Built; needs testing on phones.
-2. **Android app:** the same, with everything inside.
-3. **Find:** search, and tapping words and ayat. The page format knows where every shape sits. Still needed: a map from shapes to words for each riwayah, and a checked text to search.
-4. **Listen:** play and download recitations.
-5. **More:** tafsir in the chosen language, khatmah plans, notes, memorisation tools.
+Each stage is built and tested in the web app first. The Android app then follows with the finished design.
+
+1. **Read:** all riwayat, zoom, instant switching, surah and juz lists, bookmarks, offline use. Built.
+2. **Tap an ayah:** highlight, bookmark, copy or share it. Ayat are found from the markers drawn on the pages and checked against each riwayah's known numbering. A page that doesn't match is flagged, never guessed. Copying text only where we have checked text; elsewhere the ayah is shared as a picture.
+3. **Search:** without diacritics. Where a riwayah has no checked text, search uses Hafs to find the place, and says so.
+4. **Tafsir and meanings:** in the chosen language, from sources we may include.
+5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
+6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
+7. **Tap a word:** how each riwayah reads it. Needs a map from shapes to words, and a review of the differences.
+8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps.
+   - Needs a checked text for every riwayah; today 13 have none. Text is never made by editing Hafs.
+   - Needs a font that covers the marks of every riwayah and that we may include.
+   - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
+   - Every page needs review by someone qualified before release. The printed mushafs stay available beside it.
 
 Prayer times, adhan, qibla and hadith are out of scope.
 
