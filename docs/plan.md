@@ -14,7 +14,16 @@ Each stage is built and tested in the web app first. The Android app then follow
 
 1. **Read:** all riwayat, zoom, instant switching, surah and juz lists, bookmarks, offline use. Built.
 2. **Choose an ayah:** hold it to highlight, bookmark or share it as a picture. Built. Copying text comes later. Ayat are found from the markers drawn on the pages and checked against each riwayah's known numbering. A page that doesn't match is flagged, never guessed. Copying text only where we have checked text; elsewhere the ayah is shared as a picture.
-3. **Search:** without diacritics. Where a riwayah has no checked text, search uses Hafs to find the place, and says so.
+3. **Search:** one box for words, surah names (Arabic or English), pages and ayah numbers.
+   - Looks in the reader's riwayah first, then lists what is found only in others, each labelled. The riwayah never changes by itself. Text exists for seven riwayat; the rest use Hafs, and say so.
+   - A space before means the word starts here, a space after means it ends here, no spaces means anywhere. When a space narrows the results, a line says so and offers all of them.
+   - Tashkeel never matters. Hamza is optional, and exact matches come first. If nothing is found, a looser try ignores alefs, hamzas and doubled letters.
+   - ى and ي, and ة and ه, are different letters. A setting makes them the same; off at first.
+   - Words may run on into the next ayah, but not into the next surah.
+   - Results are drawn from the mushaf pages, never typed.
+   - No search by meaning.
+
+   **3.5. Advanced search,** after search works and is checked: filters that can be combined, such as the first or last letters of an ayah, surah or juz, riwayah, several words, and words to leave out.
 4. **Tafsir and meanings:** in the chosen language, from sources we may include.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
