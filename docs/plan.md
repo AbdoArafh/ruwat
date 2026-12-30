@@ -29,13 +29,15 @@ Each stage is built and tested in the web app first. The Android app then follow
    **3.5. Flowing ayah text:** in search results and shared pictures, an ayah starts at the right and runs on, instead of keeping the empty space of the printed line. The words are still the mushaf's own drawings, moved and never typed. Built. The mushafs draw each word in one go, so the app can tell words apart: in Hafs, 6,230 of 6,236 ayat have exactly as many words as the published text. Stages 4.5 and 8 can build on this.
 4. **Tafsir and translation:** for the chosen ayah, in the chosen language.
    - Main source: the [database of the Tafsir Center for Quranic Studies](https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data), published under CC BY 4.0. It has Al-Muyassar, Al-Mukhtasar (Arabic and English), As-Saadi, Al-Baghawi, Ibn Kathir and At-Tabari.
-   - Short tafsirs are about 0.5 MB each. Long ones (2 to 9 MB) are downloaded only when chosen.
+   - English translations from [QuranEnc](https://quranenc.com): Noor International Center (Saheeh International), Rowwad, and Hilali and Khan. Its terms allow republishing with no change to the text, with the source and version number shown, and kept up to date.
+   - **Downloads:** nothing is downloaded until the reader chooses it. The surah being read comes first, so the text appears quickly, and the rest follows. After that it works offline.
+   - A screen in settings lists every tafsir and translation with its size: download all, or one by one, and delete.
    - Tafsirs follow the ayah numbers of Hafs. Where a riwayah divides ayat differently, the right part is found by position, and the app says which numbers it covers.
    - The text is shown exactly as published, with its source.
 
    **4.5. Choose a word:** holding a word chooses that word. A button in the pop-up switches to the whole ayah, and holding an ayah number chooses the ayah at once.
    - **In other riwayat:** the same word cut from each mushaf, never typed, with riwayat that draw it alike put together. A tap opens that riwayah at the word.
-   - **How it is read:** the note on qiraat for that word, for differences the drawing alone can't explain.
+   - **How it is read:** the note on qiraat for that word, for differences the drawing alone can't explain. Always in Arabic, also when the app is in English.
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
