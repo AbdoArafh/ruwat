@@ -10,7 +10,7 @@ A free, offline mushaf for the ten qiraat, with no ads and no accounts. *Ruwat* 
 |---|---|
 | [`apps/web`](apps/web/README.md) | The web app. Installs to the home screen and works offline |
 | [`apps/android`](apps/android/README.md) | The Android app. Not started yet |
-| [`shared`](shared) | Used by both apps: names of the riwayat, all interface text in Arabic and English, and the logo |
+| [`shared`](shared) | Used by both apps: where every ayah ends, names of the riwayat, all interface text in Arabic and English, and the logo |
 | [`mushaf`](mushaf/FORMAT.md) | Turns the PDF mushafs into one small file, and checks every page against the originals |
 | [`docs`](docs/plan.md) | Plan and design decisions |
 

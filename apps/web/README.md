@@ -17,6 +17,14 @@ The whole reader as a web app that installs to the home screen and works offline
 - **Language.** English on English phones, Arabic on all others, until one is picked in settings; the choice is saved. All interface text follows it, including riwayah names. The English surah list also shows the Arabic names.
 - **No comparison screen.**
 
+## Ayat
+
+- **Hold an ayah** to choose it. A bar shows its name, with bookmark and share. A tap anywhere closes it, and a hold on another ayah moves it. The bar opens at the top when the finger is low on the page, so it does not cover the ayah.
+- **Switching riwayah keeps the ayah.** The place is stored as a position in Hafs numbering (`v`), so the right ayah is found even when its number, start or end differs.
+- **Where ayat are:** the app finds the markers on the page itself. `shared/ayat.json`, made by `mushaf/ayat.py`, only says how many ayat end on each page and where a riwayah's ayah ends differ from Hafs.
+- **Sharing** draws the ayah from the mushaf's own letters, line by line as printed. Text is never typed.
+- **Checked:** on all 12,080 pages, each of the 12,647,062 letters and marks belongs to one ayah or to a basmala line, and no mark is separated from its letter. The exceptions are three stray dots printed below the text.
+
 ## Build
 
     pip install fonttools brotli

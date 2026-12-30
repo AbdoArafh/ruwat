@@ -10,7 +10,7 @@
     "go": "Go to page",
     "ayat": "ayat",
     "page": "Page",
-    "none": "Nothing here yet. Open any page and tap the ribbon to keep it.",
+    "none": "Nothing here yet. Hold an ayah to keep it, or tap the ribbon to keep a page.",
     "white": "Paper",
     "sepia": "Sepia",
     "dark": "Dark",
@@ -44,7 +44,15 @@
     "offDone": "All mushafs are on this device",
     "add": "Add to home screen",
     "addGo": "Add",
-    "addIos": "Tap Share, then Add to Home Screen"
+    "addIos": "Tap Share, then Add to Home Screen",
+    "ayah": "Ayah",
+    "share": "Share as a picture",
+    "keepAyah": "Keep this ayah",
+    "aySaved": "Ayah kept",
+    "ayGone": "Ayah removed",
+    "picture": "Picture of the ayah",
+    "pictureS": "Hold the picture to save or send it",
+    "riwayat": "Riwayah of"
   },
   "ar": {
     "index": "السور",
@@ -58,7 +66,7 @@
     "ayat": "آية",
     "page": "صفحة",
     "part": "الجزء",
-    "none": "لا شيء هنا بعد. افتح أي صفحة واضغط على الشريط لحفظها.",
+    "none": "لا شيء هنا بعد. اضغط مطولًا على آية لحفظها، أو اضغط على الشريط لحفظ صفحة.",
     "white": "أبيض",
     "sepia": "ورقي",
     "dark": "داكن",
@@ -92,6 +100,14 @@
     "offDone": "كل المصاحف على هذا الجهاز",
     "add": "إضافة إلى الشاشة الرئيسية",
     "addGo": "إضافة",
-    "addIos": "اضغط على مشاركة، ثم إضافة إلى الشاشة الرئيسية"
+    "addIos": "اضغط على مشاركة، ثم إضافة إلى الشاشة الرئيسية",
+    "ayah": "الآية",
+    "share": "مشاركة صورة الآية",
+    "keepAyah": "حفظ الآية",
+    "aySaved": "حُفظت الآية",
+    "ayGone": "أُزيلت الآية",
+    "picture": "صورة الآية",
+    "pictureS": "اضغط مطولًا على الصورة لحفظها أو إرسالها",
+    "riwayat": "رواية"
   }
 }

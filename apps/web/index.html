@@ -25,10 +25,15 @@ svg{fill:currentColor;pointer-events:none;display:block}
 .slot{position:absolute;inset:0;overflow:hidden}.slot canvas{position:absolute;left:0;top:0;transform-origin:0 0}
 .slot::before,.slot::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:1px;background:var(--line)}.slot::before{left:-1px}.slot::after{right:-1px}
 .wait canvas{opacity:0}
+/* the chosen ayah, coloured behind the letters */
+.glow{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform-origin:0 0;fill:color-mix(in srgb,var(--lapis) 15%,#0000);opacity:0;transition:opacity .16s}.glow.on{opacity:1}.dark .glow,.black .glow{fill:color-mix(in srgb,var(--lapis) 24%,#0000)}
+#ay{bottom:0;height:62px;padding:0 6px;border-top:1px solid var(--line);box-shadow:0 40px 0 var(--paper);transform:translateY(105%);visibility:hidden}#ay.up{bottom:auto;top:0;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 -40px 0 var(--paper);transform:translateY(-105%)}.sel #ay{transform:none;visibility:visible}
+#ayName{flex:1;margin:0;font:27px/1.3 Mushaf,Marker,"Markazi Text",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.en #ayName{font:24px/1.3 "Markazi Text",serif}
+#sPic p{margin:4px 0 14px;font-size:20px;color:var(--soft)}#sPic img{display:block;width:100%;border:1px solid var(--line);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 .strip{position:absolute;left:20px;right:20px;height:30px;display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:17px;pointer-events:none;transition:opacity .15s}
 #foot{bottom:2px;justify-content:center;gap:60px}#head{top:2px}
 #foot .no{font-size:23px;color:var(--ink)}
-.short .strip{display:none}.zoomed .strip,.ctl .strip{opacity:0}
+.short .strip{display:none}.zoomed .strip,.ctl .strip,.sel .strip{opacity:0}
 
 .bar{position:absolute;left:0;right:0;z-index:3;background:var(--paper);display:flex;align-items:center;transition:transform .55s var(--glide),visibility .55s}
 #top{top:0;height:60px;padding:0 6px;border-bottom:1px solid var(--line);box-shadow:0 -40px 0 var(--paper)}
@@ -49,13 +54,13 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 #list div{position:absolute;right:84px;top:-27px;height:54px;display:flex;align-items:center;gap:10px;white-space:nowrap;transform-origin:100% 50%}
 #list b{font-size:38px;font-weight:400;line-height:1.500}#list i{font-style:normal;font-size:20px;color:var(--soft)}
 #pick{position:absolute;right:16px;bottom:36px;z-index:6;width:48px;height:48px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;touch-action:none;transition:opacity .15s,transform .4s var(--spring),background .12s,color .12s,bottom .4s var(--spring)}
-#pick svg{width:24px;fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.short #pick{bottom:12px}.ctl #pick,.up #pick{bottom:92px}
+#pick svg{width:24px;fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.short #pick{bottom:12px}.ctl #pick,.up #pick{bottom:92px}.low #pick{bottom:76px}
 .open #pick{transform:scale(1.150);background:var(--lapis);color:var(--on);border-color:#0000}.nopick #pick{display:none}
 /* no spare height: the button comes and goes with the bars, but its corner still answers a hold */
-.tight:not(.ctl):not(.open) #pick:not(:focus-visible){opacity:0}
+.tight:not(.ctl):not(.open):not(.sel) #pick:not(:focus-visible){opacity:0}
 .left #pick{right:auto;left:16px}.left #veil{transform:scaleX(-1)}.left #list div{right:auto;left:84px;transform-origin:0 50%;flex-direction:row-reverse}
 #tip{position:absolute;right:76px;bottom:39px;z-index:3;width:180px;margin:0;text-align:end;font-size:18px;line-height:1.150;color:var(--soft);pointer-events:none;background:var(--paper);box-shadow:0 0 10px 8px var(--paper)}.left #tip{right:auto;left:76px;text-align:start}
-.open #tip,.ctl #tip,.nopick #tip,.short #tip,.zoomed #tip,.wide #tip,.tight #tip{display:none}
+.open #tip,.ctl #tip,.sel #tip,.nopick #tip,.short #tip,.zoomed #tip,.wide #tip,.tight #tip{display:none}
 
 .sheet{position:absolute;inset:0;z-index:8;background:var(--paper);display:flex;flex-direction:column;transform:translateY(102%);visibility:hidden;transition:transform .55s var(--glide),visibility .55s;box-shadow:0 60px 0 var(--paper)}
 .wide .sheet{inset:0 0 0 auto;width:440px;transform:translateX(102%);border-left:1px solid var(--line);box-shadow:60px 0 0 var(--paper)}
@@ -88,8 +93,9 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 <div class="strip" id="head"><span></span><span></span></div><div class="strip" id="foot"></div>
 <div class="bar" id="top"><button class="ic" id="bIndex"></button><button id="title"></button><button class="ic" id="bMark"></button><button class="ic" id="bSet"></button><i id="got" hidden></i></div>
 <div class="bar" id="bot"><div id="where"></div><input id="seek" type="range" min="1" max="604" aria-label="Page"></div>
+<div class="bar" id="ay"><button class="ic" id="ayX"></button><p id="ayName" aria-live="polite"></p><button class="ic" id="ayKeep"></button><button class="ic" id="ayShare"></button></div>
 <p id="tip"></p><div id="veil"></div><div id="list" aria-hidden="true"></div><button id="pick"></button>
-<section class="sheet" id="sIndex"></section><section class="sheet" id="sSet"></section>
+<section class="sheet" id="sIndex"></section><section class="sheet" id="sSet"></section><section class="sheet" id="sPic"></section>
 <div id="toast" role="status"></div>
 </div>
 <script src="app.js"></script></body></html>

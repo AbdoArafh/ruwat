@@ -13,7 +13,7 @@
 Each stage is built and tested in the web app first. The Android app then follows with the finished design.
 
 1. **Read:** all riwayat, zoom, instant switching, surah and juz lists, bookmarks, offline use. Built.
-2. **Tap an ayah:** highlight, bookmark, copy or share it. Ayat are found from the markers drawn on the pages and checked against each riwayah's known numbering. A page that doesn't match is flagged, never guessed. Copying text only where we have checked text; elsewhere the ayah is shared as a picture.
+2. **Choose an ayah:** hold it to highlight, bookmark or share it as a picture. Built. Copying text comes later. Ayat are found from the markers drawn on the pages and checked against each riwayah's known numbering. A page that doesn't match is flagged, never guessed. Copying text only where we have checked text; elsewhere the ayah is shared as a picture.
 3. **Search:** without diacritics. Where a riwayah has no checked text, search uses Hafs to find the place, and says so.
 4. **Tafsir and meanings:** in the chosen language, from sources we may include.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.

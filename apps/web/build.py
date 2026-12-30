@@ -28,6 +28,11 @@ data = "mushaf-" + hashlib.sha256(raw).hexdigest()[:10]
 for c in range(0, pages, 8):
     (out / data / "p" / f"{c // 8}.json").write_text(json.dumps([block(p + 1) for p in range(c, min(pages, c + 8))]))
 
+# Where every ayah ends, made by mushaf/ayat.py for exactly this mushaf file.
+ayat = json.loads((shared / "ayat.json").read_text())
+assert data == "mushaf-" + ayat["mushaf"], "shared/ayat.json belongs to another mushaf file; run mushaf/ayat.py"
+shutil.copy(shared / "ayat.json", out / "ayat.json")
+
 # Surah list: Arabic name, English name, ayat, page. The last row holds the first page of each juz.
 hafs = json.loads((inputs / "hafs.json").read_text())
 page_of = lambda position: bisect.bisect_right(hafs["page_starts"], position)
