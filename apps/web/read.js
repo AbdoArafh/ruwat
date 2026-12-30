@@ -41,9 +41,9 @@ const chosenLast=()=>grouped().flatMap(([,l])=>l).map(b=>b.id);
 // From the bottom, so the page and its ayah stay in sight. On a wide screen it stands beside the ayah instead.
 // READ.low is how much of the page it covers from below; the page may be scrolled that much further.
 const READ={on:false,o:0,low:0,x:0,y:0,full:false,side:false},rd=$('sRead');let stopR=()=>{},stopLow=()=>{},stopP=()=>{},paneX=0;
-rd.innerHTML=`<div class="grab"><header><h2 id="rdName" aria-live="polite"></h2><span class="step" dir="ltr"><button class="ic" id="rdNext"></button><button class="ic" id="rdPrev"></button></span><button class="ic" data-x></button></header></div><div class="rtabs" id="rdTabs"></div><div class="rd" id="rdView">${'<div class="pane"></div>'.repeat(3)}</div>`;
+rd.innerHTML=`<div class="grab"><header><h2 id="rdName" aria-live="polite"></h2><button class="ic" id="rdKeep"></button><button class="ic" id="rdShare"></button><button class="ic" data-x></button></header></div><div class="rtabs" id="rdTabs"></div><div class="rd" id="rdView">${'<div class="pane"></div>'.repeat(3)}</div>`;
 let panes=[...rd.querySelectorAll('.pane')];const view=$('rdView'); // the ayah before, this one, the one after
-$('rdNext').innerHTML=svg('arrowL');$('rdPrev').innerHTML=svg('right');rd.querySelector('[data-x]').innerHTML=svg('x');
+$('rdShare').innerHTML=svg('share');rd.querySelector('[data-x]').innerHTML=svg('x');
 // the places of an ayah of this mushaf in the Hafs count, which the texts follow
 const HF=[];const hafsOf=(b,o)=>{if(!HF.length){let n=0;INDEX.forEach((x,i)=>{HF[i+1]=n;n+=x[2]})}const a=ayatOf(b).all[o],from=Math.floor(startOf(b,o).v),to=Math.max(from+1,Math.ceil(a.v));return{s:a.s,from:from+1,to,h:Array.from({length:to-from},(_,i)=>HF[a.s]+from+i)}};
 const hafsNow=()=>AYAT?hafsOf(book(),READ.on||SEL?selNow():ayatOf(book()).first[S.page]).h[0]:0,selNow=()=>SEL?selAyah():READ.o;
@@ -85,9 +85,11 @@ function readClose(){if(!READ.on)return;READ.on=false;app.classList.remove('read
 function readResize(){if(!READ.on)return;const was=READ.side;readSize();if(was!==READ.side){READ.x=0;view.style.marginBottom=''}READ.x=readGoal();readPlace();readPut(READ.x);placePanes();readTabs()}
 
 // the ayah after or before: the page follows, and turns when it must
-function readStep(d,quick){const b=book(),o=clamp(READ.o+d,0,ayatOf(b).all.length-1);if(o===READ.o)return false;FIND.on=false;READ.moving=true;const n=pageOf(b,o);if(n<S.page||n>=S.page+step())Math.abs(n-S.page)<=step()+1?turn(Math.sign(n-S.page)):go(n);seek=true;pick(startOf(b,o));READ.moving=false;
-  if(quick){readSync();return true}READ.o=o;
+function readStep(d){const b=book(),o=clamp(READ.o+d,0,ayatOf(b).all.length-1);if(o===READ.o)return false;FIND.on=false;READ.moving=true;const n=pageOf(b,o);if(n<S.page||n>=S.page+step())Math.abs(n-S.page)<=step()+1?turn(Math.sign(n-S.page)):go(n);seek=true;pick(startOf(b,o));READ.moving=false;
+  READ.o=o;
   if(d>0){panes.push(panes.shift())}else panes.unshift(panes.pop());readName();readAll();readPlace();pump();return true}
+// the arrow keys: the text slides across as if pushed by a finger
+function readKey(d){if(bookT(S.text)&&readStep(d)){stopP();paneX-=d*view.clientWidth;placePanes();slideP(0,0)}else if(bookT(S.text)){stopP();slideP(0,d*700)}}
 let drag=null;const slideP=(to,v,done)=>{stopP();stopP=spring(paneX,to,v,x=>{paneX=x;placePanes()},{k:300,c:31},done)};
 view.onpointerdown=e=>{if(e.pointerType==='mouse'||!e.isPrimary)return;stopP();drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:paneX,ax:'',v:0,lx:e.clientX,lt:performance.now()}};
 view.onpointermove=e=>{const g=drag;if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.ax){if(Math.hypot(dx,dy)<9)return;if(Math.abs(dx)<=Math.abs(dy)||getSelection()?.toString()||!bookT(S.text)){drag=null;if(paneX)slideP(0,0);return}g.ax='x';view.setPointerCapture(g.id)}
@@ -102,5 +104,5 @@ function leaveRead(){sheet('');if(!FIND.on)pick(null)}
 rd.onclick=e=>{const x=e.target.closest('[data-tx]'),n=e.target.closest('.fn');if(x&&x.dataset.tx!==S.text){const l=chosenT().map(b=>b.id),d=l.indexOf(x.dataset.tx)-l.indexOf(S.text);S.text=x.dataset.tx;save();readAll(Math.sign(d)*(S.ar?-1:1));pump()}
   else if(e.target.closest('[data-more]'))sheet('sTexts');else if(e.target.closest('[data-again]')){panes.forEach(p=>p.key='');textsReady().then(()=>{readAll();pump()}).catch(()=>{})}
   else if(n){const s=n.nextSibling,on=s.hidden;s.hidden=false;n.setAttribute('aria-expanded',on);const h=s.offsetHeight;if(calm.matches)s.hidden=!on;else{const a=s.animate([{height:0,opacity:0},{height:h+'px',opacity:1}],{duration:260,easing:GLIDE,direction:on?'normal':'reverse'});s.style.overflow='hidden';a.onfinish=()=>{s.hidden=!on;s.style.overflow=''}}}};
-$('rdNext').onclick=()=>readStep(1,true);$('rdPrev').onclick=()=>readStep(-1,true);
+$('rdKeep').onclick=keepAyah;$('rdShare').onclick=shareAyah;
 $('ayRead').onclick=()=>sheet('sRead');

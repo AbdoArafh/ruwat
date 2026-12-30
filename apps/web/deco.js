@@ -15,7 +15,7 @@ const flower=(g,x,y,r,c,mid)=>{for(let i=0;i<5;i++){const q=.3+i*TAU/5;shape(g,(
 const plate=(g,x,y,w,h,c,lw,s)=>shape(g,()=>{const r=h/2;for(const m of[1,-1]){const X=v=>x+w/2+m*(w/2-v*r),Y=v=>y+r-m*r+m*v*r;m>0?g.moveTo(x+r*1.5,y):0;g.lineTo(X(1.5),Y(0));g.bezierCurveTo(X(1.1),Y(.05),X(1.05),Y(.5),X(.62),Y(.55));g.bezierCurveTo(X(.3),Y(.6),X(.25),Y(.92),X(0),Y(1));g.bezierCurveTo(X(.25),Y(1.08),X(.3),Y(1.4),X(.62),Y(1.45));g.bezierCurveTo(X(1.05),Y(1.5),X(1.1),Y(1.95),X(1.5),Y(2))}g.closePath()},c,lw,s);
 // text that shrinks to fit
 const label=(g,text,x,y,size,max,c,font)=>{g.font=`${size}px ${font}`;const w=g.measureText(text).width;if(w>max)g.font=`${size*max/w}px ${font}`;g.fillStyle=c;g.textAlign='center';g.direction=S.ar||font==='Marker'?'rtl':'ltr';g.textBaseline='alphabetic';g.fillText(text,x,y+Math.min(1,max/w)*size*.3)};
-const words=()=>S.ar?'Mushaf':'"Markazi Text"';
+const words=()=>S.ar?'Mushaf':'Ui';
 // a motif repeated a whole number of times down both sides
 const sides=(g,x,y,w,h,b,size,put)=>{const n=Math.round(h/size),s=h/n;for(let i=0;i<n;i++)for(const[X,a]of[[x+b/2,-1],[x+w-b/2,1]]){g.save();g.translate(X,y+(i+.5)*s);g.rotate(a*Math.PI/2);put(s,b);g.restore()}};
 const along=(w,size,put)=>{const n=Math.round(w/size/2)*2+1,s=w/n;for(let i=0;i<n;i++)put((i+.5)*s,i-(n-1)/2)};
@@ -67,7 +67,7 @@ const DECO={
     slot(g,x,y,w,h){plate(g,x,y+2.5,w,h-5,C.paper,1.1,C.line)},text:()=>C.line,page(g,x,y,r){star(g,x,y,r*1.16,16,.88,C.red);dot(g,x,y,r*.92,C.paper,1,C.line)},
     head(g,x,y,w,h){const b=h*.18,c=[C.red,C.line,C.gold];rect(g,x,y,w,h,C.pale);for(const Y of[y+b/2,y+h-b/2])along(w,12,(X,i)=>{gem(g,x+X,Y,6,b/2,c[(i%3+3)%3]);gem(g,x+X,Y,2.4,b*.2,C.paper)});for(const Y of[y+b,y+h-b])rect(g,x,Y-.5,w,1,C.ink);rect(g,x,y,w,h,null,1.4,C.ink)}}};
 const deco=()=>DECO[S.deco];
-let titles;const decoFonts=()=>titles??=Promise.all([document.fonts.load('30px Title','\ue001'),document.fonts.load('20px Mushaf','سورة'),document.fonts.load('20px Marker','١'),document.fonts.load('20px "Markazi Text"','Juz')]).catch(()=>{});
+let titles;const decoFonts=()=>titles??=Promise.all([document.fonts.load('30px Title','\ue001'),document.fonts.load('20px Mushaf','سورة'),document.fonts.load('20px Marker','١'),document.fonts.load('20px Ui','Juz')]).catch(()=>{});
 
 // a page with room for a heading before each surah that starts on it
 function withHeads(p,n,book){return n<3?p:p.hd??=(()=>{const{ys,pitch,list,title}=ayatOn({n,book,p}),A=ayatOf(book),seen={},heads=[];

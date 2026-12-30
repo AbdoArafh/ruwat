@@ -11,7 +11,7 @@ The whole reader as a web app that installs to the home screen and works offline
 - **Icons.** [Phosphor](https://phosphoricons.com) regular (MIT licence), 22 px in the bars and 24 px in the 48 px mushaf button. Every touch area is 48 px. Our own icon is drawn on Phosphor's grid, and the list icon is mirrored in Arabic.
 - **Colours.** Four papers (white, sepia, dark, black), black ink and one lapis blue accent. No green background.
 - **Decoration.** Plain by default; five styles in settings, drawn by `deco.js`, which `build.py` puts inside `app.js`. Bands hold the surah, juz, riwayah and page, so the app's own bars are hidden. Headings only push lines apart. The first two pages follow the plan of a printed opening, and their scenery is drawn once and kept.
-- **Fonts.** King Fahd Complex Uthmanic Hafs for names of surahs and riwayat, Markazi Text for everything else. Headings use the surah calligraphy of quran.com.
+- **Fonts.** King Fahd Complex Uthmanic Hafs for names of surahs and riwayat, Readex Pro for everything else, drawn at 76% because it is large for its size. Headings use the surah calligraphy of quran.com.
 - **Shapes.** Flat paper, thin lines, ayah markers as surah numbers. No floating cards, gradients or glass effects.
 - **Motion.** Springs that a finger can catch at any moment. Panels and bars glide without bounce: about 0.55 s to open a panel, 0.35 s to close it. Turned off when the phone asks for reduced motion.
 - **Every window size.** Text is never squeezed. If the whole page would be too small, it fills the width and scrolls. Wide windows show two facing pages. When the page needs the full height, the button hides while reading and comes back with the bars on a tap. Its corner still answers a hold or swipe while it is hidden.
@@ -68,4 +68,4 @@ Everything it needs is in this repository:
 - Vercel builds and serves the site on every push, with no settings of its own. The Root Directory must be the base of this repository.
 - The host must send the files unchanged. Turn off any option that rewrites HTML or JavaScript.
 
-`ui.woff2` is a subset of [Markazi Text](https://github.com/google/fonts/tree/main/ofl/markazitext), under the SIL Open Font License.
+`ui.woff2` is a subset of [Readex Pro](https://github.com/google/fonts/tree/main/ofl/readexpro). `brackets.woff2` is only the two Quran brackets of [Markazi Text](https://github.com/google/fonts/tree/main/ofl/markazitext). Both are under the SIL Open Font License.

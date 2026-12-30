@@ -59,7 +59,7 @@ for name in ["strings", "riwayat"]:
 assert app.count("/*shared:logo*/") == 1
 app = app.replace("/*shared:logo*/", json.dumps((shared / "logo-one-colour.svg").read_text().strip()))
 (out / "app.js").write_text(app)
-for f in ["index.html", "manifest.webmanifest", "licences.txt", "ui.woff2", "icon-192.png", "icon-512.png", "icon-full-512.png"]:
+for f in ["index.html", "manifest.webmanifest", "licences.txt", "ui.woff2", "brackets.woff2", "icon-192.png", "icon-512.png", "icon-full-512.png"]:
     shutil.copy(web / f, out / f)
 
 # The offline list: every file with its fingerprint and size.

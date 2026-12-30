@@ -112,8 +112,9 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Found in the source:** four long passages of Al-Baghawi (4:43, 17:4, 18:10, 33:9) are exactly 32,767 characters long, the most an Excel cell can hold. Their ends were lost before they reached us. The app says so there instead of pretending the text is whole.
 - **Footnotes** of the editors were inside the sentences, 68,785 in At-Tabari alone. They became small numbers that open on a tap.
 - **Fewer words:** each row first had a button saying "Download". Ten of them in a column were heavy, so each became an icon. "Download all" is an icon too, and asks first, with the number of texts and their size, so that a slip of the finger does not start 22 MB.
-- **Less on the sheet:** keep and share were tried at the top of the sheet and made it crowded. They stay only in the small pop-up beside the ayah.
+- **Less on the sheet:** keep and share were tried at the top of the sheet and made it crowded. They were first made too many there, five in a row; then they took the place of the two arrows, which only repeated the swipe and the arrow keys.
 - **Buttons:** solid blue blocks with sharp corners did not belong with the thin lines and paper colours around them. Every button now has a thin line, soft corners and a light tint, in all four colours.
+- **A new typeface for the app itself:** the serif Markazi Text gave way to a sans-serif, for a more modern look. Three were compared inside the app: IBM Plex Sans Arabic, Vazirmatn and Readex Pro. Readex Pro won: Arabic and English by one hand, so they sit level side by side, the letters needed for names such as Allāh and Raḥmān, and clear text with full vowel signs. It also takes 31 KB instead of 48. The mushaf pages and surah names are not touched by this.
 - **Checked:** a download that fails, a wrong file, closing in the middle, deleting one text, and reading without internet. The longest text, about 170,000 characters, appears in about 0.1 seconds on a processor slowed four times.
 
 ![Before: hold an ayah to keep or share it. After: the tafsir beside the page, and the list of texts](pictures/tafsir.png)
