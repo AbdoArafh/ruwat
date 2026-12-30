@@ -69,6 +69,5 @@ for f in sorted(p for p in out.rglob("*") if p.is_file()):
 worker = (web / "sw.js").read_text()
 assert worker.count("{}/*FILES*/") == 1
 (out / "sw.js").write_text(worker.replace("{}/*FILES*/", json.dumps(files, separators=(",", ":"))))
-for f in ["_headers", "vercel.json"]:  # settings for the host, not part of the offline list
-    shutil.copy(web / f, out / f)
+shutil.copy(web / "_headers", out / "_headers")
 print(f"{len(files)} files, {sum(s for _, s in files.values()) / 1e6:.1f} MB in {out}")
