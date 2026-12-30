@@ -18,8 +18,13 @@ Each stage is built and tested in the web app first. The Android app then follow
 4. **Tafsir and meanings:** in the chosen language, from sources we may include.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
-7. **Tap a word:** how each riwayah reads it. Needs a map from shapes to words, and a review of the differences.
-8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps.
+7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
+   - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.
+   - Every difference is shown to a qualified reviewer with both sources side by side. Nothing is changed automatically.
+   - Every approved correction is listed with its reason and sources, as `mushaf/ayah_numbers.json` does for ayah numbers.
+   - This comes before tapping words and our own layout, because both build on it.
+8. **Tap a word:** how each riwayah reads it. Needs a map from shapes to words, and a review of the differences.
+9. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps.
    - Needs a checked text for every riwayah; today 13 have none. Text is never made by editing Hafs.
    - Needs a font that covers the marks of every riwayah and that we may include.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.

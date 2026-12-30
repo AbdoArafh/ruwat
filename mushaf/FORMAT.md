@@ -33,6 +33,10 @@ These follow the source files, checked against the label inside each PDF. Qalun 
 | 13 Abu al-Harith | 14 al-Duri (al-Kisai) | 15 Ibn Wardan | 16 Ibn Jammaz |
 | 17 Ruways | 18 Rawh | 19 Idris, also used for Ishaq | 21 al-Asbahani |
 
+## Corrected ayah numbers
+
+`ayah_numbers.json` lists every misprinted number with its place. `ayah_numbers.py` replaces only the digits, copied from a right number in the same mushaf, and stops if anything is not as listed. The 72 pages this changes will show up as different in `verify.py`, inside the ayah marker only. Each correction was checked against the ayat before and after it, and against the published [ayah counts](https://github.com/quran-ws/qiraat-ayah-map); 96 were also compared with King Fahd Complex mushafs.
+
 ## Use
 
 `PDF_FOLDER` holds the Islamweb PDFs, named `book1.pdf` to `book21.pdf` by the numbers above. There is no `book20`, because Ishaq and Idris share one.

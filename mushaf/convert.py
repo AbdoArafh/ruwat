@@ -10,6 +10,8 @@ import pymupdf
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
+import ayah_numbers
+
 logging.disable(logging.CRITICAL)  # fontTools warns about odd dates in every font
 
 BOOKS = [b for b in range(1, 22) if b != 20]  # 20 (Ishaq) is the same mushaf as 19 (Idris)
@@ -168,6 +170,8 @@ def main(folder, target):
     for note in notes[:20]:
         print("NOTE", note)
     print(len(notes), "notes")
+
+    ayah_numbers.fix(books)
 
     use = collections.Counter(g[0] for pages in books.values() for p in pages for g in p[2])
     order = [k for k, _ in sorted(use.items(), key=lambda kv: (-kv[1], kv[0]))]

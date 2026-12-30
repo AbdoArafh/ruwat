@@ -22,6 +22,8 @@ The pages are those published by [Islamweb](https://www.islamweb.net), Ministry 
 
 20 PDFs of about 95 MB become one file of 9.2 MB. The letters are never typed or redrawn: their outlines are copied from the PDFs. Every one of the 12,080 pages was drawn again and compared with its PDF. Nine still differ slightly: one lacks a decorative line at the bottom edge, and the rest differ by a few pixels.
 
+The PDFs have some misprinted ayah numbers, such as 1390 for 139. The converter corrects 190 of them, all listed in [`mushaf/ayah_numbers.json`](mushaf/ayah_numbers.json). Nothing else on the pages is changed.
+
 Found a mistake in a page? Please open an issue with the riwayah and the page number.
 
 ## Licence
