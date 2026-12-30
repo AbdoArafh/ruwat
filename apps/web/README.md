@@ -21,6 +21,7 @@ The whole reader as a web app that installs to the home screen and works offline
 
 - **Hold an ayah** to choose it. A small pop-up beside it has bookmark and share. It stands above the ayah, or below when there is no room, and does not repeat the surah and number, which the page already shows. A tap anywhere closes it, and a hold on another ayah moves it.
 - **Switching riwayah keeps the ayah.** The place is stored as a position in Hafs numbering (`v`), so the right ayah is found even when its number, start or end differs.
+- **Search:** `search.js`, which `build.py` puts inside `app.js`. It looks through `shared/search.json`, made by `mushaf/search_index.py`, and draws every result from the mushaf pages.
 - **Where ayat are:** the app finds the markers on the page itself. `shared/ayat.json`, made by `mushaf/ayat.py`, only says how many ayat end on each page and where a riwayah's ayah ends differ from Hafs.
 - **Sharing** draws the ayah from the mushaf's own letters, line by line as printed. Text is never typed. The picture is made as soon as an ayah is chosen, so that sharing opens at once.
 - **Checked:** on all 12,080 pages, each of the 12,647,062 letters and marks belongs to one ayah or to a basmala line, and no mark is separated from its letter. The exceptions are three stray dots printed below the text.

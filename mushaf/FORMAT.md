@@ -41,6 +41,8 @@ These follow the source files, checked against the label inside each PDF. Qalun 
 
 `ayat.py` makes `shared/ayat.json`: how many ayat end on each page of each mushaf, and how each riwayah's ayah ends differ from Hafs. It stops if the printed numbers do not run 1, 2, 3... in every surah, or if the letters before the markers do not match Hafs. Run it again whenever the mushaf file changes.
 
+`search_index.py` makes `shared/search.json`, the bare letters that search looks through, from the King Fahd Complex texts as published by [quran-text](https://github.com/quran-ws/quran-text). They are only for finding an ayah and are never shown. Texts exist for Hafs, Shubah, Al-Duri from Abu Amr, Al-Susi, Al-Bazzi, Qalun and Warsh.
+
 The published places come from [qiraat-ayah-map](https://github.com/quran-ws/qiraat-ayah-map). Six riwayat differ from it in one or two surahs; the printed mushafs are followed there:
 
 | Riwayah | Surah | Printed | Published |

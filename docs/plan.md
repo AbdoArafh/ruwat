@@ -23,7 +23,10 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Results are drawn from the mushaf pages, never typed.
    - No search by meaning.
 
-   **3.5. Advanced search,** after search works and is checked: filters that can be combined, such as the first or last letters of an ayah, surah or juz, riwayah, several words, and words to leave out.
+   - Filters that can be combined: start or end of the ayah, surah or juz, a word it must have, a word it must not have, and where the letters differ from another riwayah.
+   - Built.
+
+   **3.5. Flowing ayah text:** in search results and shared pictures, an ayah starts at the right and runs on, instead of keeping the empty space of the printed line. The words are still the mushaf's own drawings, moved and never typed. Needs a way to tell words apart on the page, which stages 8 and 9 also need.
 4. **Tafsir and meanings:** in the chosen language, from sources we may include.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.

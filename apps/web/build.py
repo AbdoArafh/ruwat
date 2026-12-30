@@ -3,7 +3,7 @@
 Everything comes from this repository, and Python needs nothing installed.
 OUT must not exist yet. It becomes the folder to put online.
 """
-import hashlib, json, pathlib, shutil, struct, sys
+import hashlib, json, pathlib, shutil, struct, sys, zlib
 
 web = pathlib.Path(__file__).resolve().parent
 shared = web.parent.parent / "shared"
@@ -31,6 +31,9 @@ ayat = json.loads((shared / "ayat.json").read_text())
 assert data == "mushaf-" + ayat["mushaf"], "shared/ayat.json belongs to another mushaf file; run mushaf/ayat.py"
 shutil.copy(shared / "ayat.json", out / "ayat.json")
 
+# Search index, made by mushaf/search_index.py.
+(out / "search.bin").write_bytes(pack([zlib.compress((shared / "search.json").read_bytes(), 9)]))
+
 # Surah list: Arabic name, English name, ayat, page. The last row holds the first page of each juz.
 rows = json.loads((shared / "surahs.json").read_text())
 assert len(rows) == 115 and len(rows[114]) == 30
@@ -40,7 +43,9 @@ shutil.copy(shared / "surahs.json", out / "index.json")
 shutil.copy(shared / "names.ttf", out / "names.ttf")
 
 # The app, with the shared names and texts put in.
-app = (web / "app.js").read_text().replace("MUSHAF/", data + "/")
+app = (web / "app.js").read_text()
+assert app.count("/*search.js*/") == 1
+app = app.replace("/*search.js*/", (web / "search.js").read_text()).replace("MUSHAF/", data + "/")
 for name in ["strings", "riwayat"]:
     mark = f"/*shared:{name}*/"
     assert app.count(mark) == 1
