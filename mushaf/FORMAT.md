@@ -37,6 +37,10 @@ These follow the source files, checked against the label inside each PDF. Qalun 
 
 `ayah_numbers.json` lists every misprinted number with its place. `ayah_numbers.py` replaces only the digits, copied from a right number in the same mushaf, and stops if anything is not as listed. The 72 pages this changes will show up as different in `verify.py`, inside the ayah marker only. Each correction was checked against the ayat before and after it, and against the published [ayah counts](https://github.com/quran-ws/qiraat-ayah-map); 96 were also compared with King Fahd Complex mushafs.
 
+## Removed marks
+
+`marks.json` lists every mark taken off a page, with its place, the reason and who approved it. `marks.py` removes exactly those and stops if anything is not as listed. So far there is one: a kasra standing alone on page 489 of Shubah.
+
 ## Ayah ends
 
 `ayat.py` makes `shared/ayat.json`: how many ayat end on each page of each mushaf, and how each riwayah's ayah ends differ from Hafs. It stops if the printed numbers do not run 1, 2, 3... in every surah, or if the letters before the markers do not match Hafs. Run it again whenever the mushaf file changes.

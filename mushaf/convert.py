@@ -11,6 +11,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
 import ayah_numbers
+import marks
 
 logging.disable(logging.CRITICAL)  # fontTools warns about odd dates in every font
 
@@ -172,6 +173,7 @@ def main(folder, target):
     print(len(notes), "notes")
 
     ayah_numbers.fix(books)
+    marks.fix(books)
 
     use = collections.Counter(g[0] for pages in books.values() for p in pages for g in p[2])
     order = [k for k, _ in sorted(use.items(), key=lambda kv: (-kv[1], kv[0]))]
