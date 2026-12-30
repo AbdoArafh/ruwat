@@ -162,7 +162,7 @@ function layout(dt){const f=spot(),p=(f-off)/ROW,side=S.left?1:-1,u=ROW/46;calm.
 function tick(n){const dt=Math.min(40,Math.max(1,n-last));last=n;const E=EDGE();let v=fy<E?1-fy/E:fy>H-E?-(1-(H-fy)/E):0;if(v&&mode==='slide'&&moved>12)off+=Math.sign(v)*(.14+.6*Math.min(1,Math.abs(v))**1.6)*dt;off=clamp(off,spot()-(R.length-1)*ROW,spot());layout(dt);if(mode)raf=requestAnimationFrame(tick)}
 function open(at){ROW=clamp(H/16,32,46);fy=at;sel=S.riw;off=spot()-sel*ROW;grow.x=.25;grow.v=0;rs.forEach(m=>{m.s.x=.5;m.s.v=0;m.o.x=0});mode='slide';app.classList.add('open');last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
 function close(ok){glideL();if(ok){if(S.riw!==sel&&R[S.riw][0]===R[sel][0])toast(`${t('same')} ${who(S.riw)[0]}`);S.riw=sel}mode='';cancelAnimationFrame(raf);app.classList.remove('open','stay','up');show()}
-let holdT=0,downY=0,glideL=()=>{};
+let holdT=0,downY=0,lastY=0,glideL=()=>{};
 // after a tap the same list stays open and scrolls like any list, then settles on a name
 function browse(){used();app.classList.toggle('up',app.classList.contains('ctl'));app.classList.remove('ctl');open(H*.5);mode='stay';app.classList.add('stay')}
 const at=y=>clamp(Math.round((y-off)/ROW),0,R.length-1),settleL=(i,v=0,done)=>{glideL();glideL=spring(off,spot()-i*ROW,v,x=>{off=x},{k:210,c:27},done)};
@@ -172,8 +172,8 @@ veil.onpointerup=()=>{const g=grab;grab=null;if(!g||mode!=='stay')return;if(g.m>
   const x=S.left?W-g.x:g.x;if(x<W-430||x<W*.25)return close(true);const i=at(g.y);if(i===sel)close(true);else settleL(i,0,()=>{if(mode==='stay')close(true)})};
 veil.onpointercancel=()=>grab=null;veil.onwheel=e=>{e.preventDefault();if(mode==='stay'){glideL();off-=e.deltaY*.5;clearTimeout(holdT);holdT=setTimeout(()=>mode==='stay'&&settleL(sel),140)}};
 const used=()=>{if(S.tip){S.tip=false;$('tip').hidden=true;save()}};
-btn.onpointerdown=e=>{if(e.button)return;e.preventDefault();btn.setPointerCapture(e.pointerId);moved=0;fy=downY=pt(e)[1];clearTimeout(holdT);holdT=setTimeout(()=>{used();open(fy)},140)};
-btn.onpointermove=e=>{if(!btn.hasPointerCapture(e.pointerId))return;const n=clamp(pt(e)[1],0,H);moved+=Math.abs(n-fy);fy=n;if(!mode&&moved>8){clearTimeout(holdT);used();open(downY);fy=n}};
+btn.onpointerdown=e=>{if(e.button)return;e.preventDefault();btn.setPointerCapture(e.pointerId);moved=0;lastY=downY=pt(e)[1];clearTimeout(holdT);if(mode)return;/* a tap on the open list only closes it */fy=downY;holdT=setTimeout(()=>{used();open(fy)},140)};
+btn.onpointermove=e=>{if(!btn.hasPointerCapture(e.pointerId))return;const n=clamp(pt(e)[1],0,H);moved+=Math.abs(n-lastY);lastY=n;if(mode==='slide')fy=n;else if(moved>8){clearTimeout(holdT);used();if(mode){glideL();S.riw=sel;app.classList.remove('stay')}open(downY);fy=n}};
 btn.onpointerup=()=>{clearTimeout(holdT);if(mode)close(true);else if(app.classList.contains('tight')&&!app.classList.contains('ctl')&&!SEL&&!mode)app.classList.add('ctl');else browse()};btn.onpointercancel=()=>{clearTimeout(holdT);if(mode)close(false)};
 btn.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();S.riw=sel=clamp(S.riw+d,0,R.length-1);show()}else if(e.key==='Escape'&&mode)close(false);else if(e.key==='Enter'){e.preventDefault();if(mode)close(true);else browse()}};
 
