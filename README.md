@@ -21,3 +21,7 @@ The pages are those published by [Islamweb](https://www.islamweb.net), Ministry 
 20 PDFs of about 95 MB become one file of 9.2 MB. The letters are never typed or redrawn: their outlines are copied from the PDFs. Every one of the 12,080 pages was drawn again and compared with its PDF. Nine still differ slightly: one lacks a decorative line at the bottom edge, and the rest differ by a few pixels.
 
 Found a mistake in a page? Please open an issue with the riwayah and the page number.
+
+## Licence
+
+The code is under [GPL-3.0](LICENSE): use it, change it and share it, but versions you release must stay open too. The bundled font and icons keep their own licences, listed in [`licences.txt`](apps/web/licences.txt). The mushaf pages and the King Fahd Complex font are not covered.
