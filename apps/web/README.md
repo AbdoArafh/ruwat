@@ -19,10 +19,10 @@ The whole reader as a web app that installs to the home screen and works offline
 
 ## Ayat
 
-- **Hold an ayah** to choose it. A bar shows its name, with bookmark and share. A tap anywhere closes it, and a hold on another ayah moves it. The bar opens at the top when the finger is low on the page, so it does not cover the ayah.
+- **Hold an ayah** to choose it. A small pop-up beside it has bookmark and share. It stands above the ayah, or below when there is no room, and does not repeat the surah and number, which the page already shows. A tap anywhere closes it, and a hold on another ayah moves it.
 - **Switching riwayah keeps the ayah.** The place is stored as a position in Hafs numbering (`v`), so the right ayah is found even when its number, start or end differs.
 - **Where ayat are:** the app finds the markers on the page itself. `shared/ayat.json`, made by `mushaf/ayat.py`, only says how many ayat end on each page and where a riwayah's ayah ends differ from Hafs.
-- **Sharing** draws the ayah from the mushaf's own letters, line by line as printed. Text is never typed.
+- **Sharing** draws the ayah from the mushaf's own letters, line by line as printed. Text is never typed. The picture is made as soon as an ayah is chosen, so that sharing opens at once.
 - **Checked:** on all 12,080 pages, each of the 12,647,062 letters and marks belongs to one ayah or to a basmala line, and no mark is separated from its letter. The exceptions are three stray dots printed below the text.
 
 ## Build
@@ -44,6 +44,7 @@ Everything it needs is in this repository:
 - `sw.js` carries a list of every file with its fingerprint. A file is saved only if its fingerprint matches, so a wifi login page or a broken download can never become a mushaf page.
 - After opening, `app.js` downloads whatever is missing, nearest pages first, and continues after an interruption. On mobile data or with data saver on, it waits for the reader to tap Download in settings.
 - Files live in Cache Storage. Settings, bookmarks and the last page live in localStorage. The app asks the browser for persistent storage once everything is downloaded.
+- The pages are stored exactly as compressed in `mushaf.bin`, 8 to a file, and unpacked when opened. The whole app takes about 9.6 MB.
 - A new version downloads only the files that changed, and takes over the next time the app is opened, once it is complete.
 - `_headers` is for Cloudflare Pages and [`vercel.json`](../../vercel.json) for Vercel. Both ask browsers to check for new versions and search engines not to list the site.
 - Vercel builds and serves the site on every push, with no settings of its own. The Root Directory must be the base of this repository.

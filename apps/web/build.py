@@ -3,7 +3,7 @@
 Everything comes from this repository, and Python needs nothing installed.
 OUT must not exist yet. It becomes the folder to put online.
 """
-import base64, hashlib, json, pathlib, shutil, struct, sys
+import hashlib, json, pathlib, shutil, struct, sys
 
 web = pathlib.Path(__file__).resolve().parent
 shared = web.parent.parent / "shared"
@@ -17,12 +17,14 @@ raw = (shared / "mushaf.bin").read_bytes()
 assert raw[:4] == b"TQM1"
 books, pages = struct.unpack_from("<HH", raw, 4)
 offsets = struct.unpack_from(f"<{pages + 2}I", raw, 8 + books)
-block = lambda i: base64.b64encode(raw[offsets[i]:offsets[i + 1]]).decode()
+block = lambda i: raw[offsets[i]:offsets[i + 1]]
+# A file of blocks: how many, the length of each (32 bits, little-endian), then the blocks.
+pack = lambda blocks: struct.pack(f"<{len(blocks) + 1}I", len(blocks), *map(len, blocks)) + b"".join(blocks)
 data = "mushaf-" + hashlib.sha256(raw).hexdigest()[:10]
 (out / data / "p").mkdir(parents=True)
-(out / data / "shapes.json").write_text(json.dumps([block(0)]))
+(out / data / "shapes.bin").write_bytes(pack([block(0)]))
 for c in range(0, pages, 8):
-    (out / data / "p" / f"{c // 8}.json").write_text(json.dumps([block(p + 1) for p in range(c, min(pages, c + 8))]))
+    (out / data / "p" / f"{c // 8}.bin").write_bytes(pack([block(p + 1) for p in range(c, min(pages, c + 8))]))
 
 # Where every ayah ends, made by mushaf/ayat.py for exactly this mushaf file.
 ayat = json.loads((shared / "ayat.json").read_text())
