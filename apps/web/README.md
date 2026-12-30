@@ -46,7 +46,7 @@ The whole reader as a web app that installs to the home screen and works offline
 - After opening, `app.js` downloads whatever is missing, nearest pages first, and continues after an interruption. On mobile data or with data saver on, it waits for the reader to tap Download in settings.
 - Files live in Cache Storage. Settings, bookmarks and the last page live in localStorage. The app asks the browser for persistent storage once everything is downloaded.
 - A new version downloads only the files that changed, and takes over the next time the app is opened, once it is complete.
-- `_headers` is for Cloudflare Pages. It also asks search engines not to list the site.
+- `_headers` is for Cloudflare Pages and `vercel.json` for Vercel. Both ask browsers to check for new versions and search engines not to list the site. The build puts them in `OUT`. Deploy `OUT`, not this repository: the mushaf files are not here, so this source cannot run by itself.
 - The host must send the files unchanged. Turn off any option that rewrites HTML or JavaScript.
 
 `ui.woff2` is a subset of [Markazi Text](https://github.com/google/fonts/tree/main/ofl/markazitext), under the SIL Open Font License.
