@@ -48,7 +48,7 @@ const wordTabs=()=>WT.map(k=>`<button role="tab" data-wt="${k}">${t('w_'+k)}</bu
 // Riwayat named together, always in Arabic: an imam when all his narrators agree, and the known groups of imams.
 // The mushafs hold two ways of Warsh, al-Azraq and al-Asbahani, named only where they part.
 const IMAMS=[...new Set(RIWAYAT.map(r=>r.arFrom==='ورش'?'نافع':r.arFrom))],imamOf=i=>RIWAYAT[i].arFrom==='ورش'?'نافع':RIWAYAT[i].arFrom;
-const GROUPS=[['الكوفيون',['عاصم','حمزة','الكسائي','خلف العاشر']],['المدنيان',['نافع','أبي جعفر']]];
+const GROUPS=[['الكوفيون',['عاصم','حمزة','الكسائي','خلف العاشر']],['المدنيان',['نافع','أبي جعفر']],['البصريان',['أبي عمرو','يعقوب']]];
 const AR=i=>RIWAYAT[i].ar+(RIWAYAT[i].arFrom==='ورش'||RIWAYAT[i].ar==='خلف'||RIWAYAT.filter(r=>r.ar===RIWAYAT[i].ar).length>1?` عن ${RIWAYAT[i].arFrom}`:'');
 function together(l){const has=new Set(l),of=m=>RIWAYAT.map((_,i)=>i).filter(i=>imamOf(i)===m),full=m=>of(m).every(i=>has.has(i)),out=[],done=new Set();
   for(const m of IMAMS){if(done.has(m))continue;const g=GROUPS.find(([,k])=>k.includes(m)&&k.every(full));if(g){g[1].forEach(k=>done.add(k));out.push(g[0])}else if(full(m))out.push(m.replace(/^أبي /,'أبو '));
