@@ -2,19 +2,22 @@
 """Trial of our own mushaf (stage 8): pages where every word has one fixed place for all riwayat.
 
     pip install uharfbuzz
-    python3 own_page.py FONT TEXT_FOLDER OUTPUT.json hafs shubah
+    python3 own_page.py FONT TEXT_FOLDER OUTPUT.json hafs shubah [--places PLACES.json]
 
 FONT is oldmadina.ttf of github.com/DigitalKhatt/oldmadinafont (SIL Open Font License 1.1). TEXT_FOLDER holds one published text for each
 riwayah ({book}.json). Words are only drawn, never changed. own_lines.json says which word begins each line.
+PLACES holds the room that a calligrapher gave each word and each joined part of it, measured on a page: our letters are fitted to it.
+Without it the lines are filled by rule.
 """
 import difflib, json, pathlib, re, sys
 import uharfbuzz as hb
 
-font_file, folder, output, *books = sys.argv[1:]
+PLACES = json.load(open(sys.argv[sys.argv.index("--places") + 1])) if "--places" in sys.argv else None
+font_file, folder, output, *books = sys.argv[1:sys.argv.index("--places") if PLACES else None]
 font = hb.Font(hb.Face(hb.Blob.from_file_path(font_file)))
 EM = font.face.upem
 CIRCLE = font.get_nominal_glyph(0x25CC)   # drawn under a mark that finds no letter
-WIDTH = 15.6 * EM   # a line, in sizes of the letters
+WIDTH = (17.3 if PLACES else 15.6) * EM   # a line, in sizes of the letters
 KAF_FROM = 0.42 * EM   # a line this loose gets a wide kaf
 CLEAR = 0.05 * EM   # the least distance between the ink of two words
 WISH = 0.095 * EM   # the space between two words: letters are made longer while it is more than this
@@ -123,6 +126,7 @@ def shape(text, stretch=(), colour={}):
     hb.shape(font, buf, features)
     wider = {}
     x, out, tints = 0, [], []
+    shape.places = [(i.cluster, p.x_advance > 60) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
     for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
         if info.codepoint == 0:
             raise SystemExit(f"no shape for a letter of {text!r}")
@@ -195,7 +199,7 @@ def colours(word, other):
     return out
 
 
-def growth(word):
+def growth(word, fit=False):
     """The ways to make a word longer, best first: [(kind, most steps, step -> stretch)]."""
     ls = letters_of(word)
     c = [t[0] for _, t in ls]
@@ -211,8 +215,8 @@ def growth(word):
                 out.append(("kaf", (KAF_LESS + KAF_MORE) // KAF_STEP + 1, make))
     # short words such as the preposition min keep their last letter short, as calligraphers do. A tanween below the letter is
     # stretched with it and would touch the line below, so those stay short too.
-    if c[-1] in LAST and len(c) > 3 and not set(ls[-1][1]) & set("\u064d\u08f2"):
-        out.append(("last", LAST[c[-1]], lambda v: [(at[-1], at[-1] + 1, "cv01", v)] + fatha(len(c) - 1, 1 + v // 3)))
+    if c[-1] in LAST and (len(c) > 3 or fit) and not set(ls[-1][1]) & set("\u064d\u08f2"):
+        out.append(("last", LAST[c[-1]] * (2 if fit else 1), lambda v: [(at[-1], at[-1] + 1, "cv01", v)] + fatha(len(c) - 1, 1 + v // 3)))
     joins = []
     for k in range(len(c) - 1):
         a, b, end = c[k], c[k + 1], k + 2 == len(c) or c[k + 1] not in NEXT
@@ -226,7 +230,7 @@ def growth(word):
         if x.get(at[k]) != y.get(at[k]) and x.get(at[k + 1]) != y.get(at[k + 1]):
             joins.append((rank, -k, make))
     for n, (_, _, make) in enumerate(sorted(joins, key=lambda j: j[:2])):
-        out.append((f"join{min(n, 1)}", 3 if len(c) > 2 else 1, make))
+        out.append((f"join{min(n, 1)}", (8 if fit else 3) if len(c) > 2 or fit else 1, make))
     return out
 
 
@@ -351,6 +355,129 @@ def line(a, b, opens, closes):
     return before / EM, g / EM, out
 
 
+NOT_JOINING = set("اأإآٱدذرزوؤةىء")
+
+
+def parts(word, stretch=(), colour={}):
+    """The joined parts of a word: [[right, left, glyphs]], x counted from the right end of the word. The ends are those of the
+    letters, without the marks."""
+    of, k = {}, 0
+    for at, t in letters_of(word):
+        of[at] = k
+        k += t[0] in NOT_JOINING
+    size, glyphs = shape(word, stretch, colour)
+    out, last = {}, 0
+    for (cluster, is_letter), g in zip(shape.places, glyphs):
+        k = of[max(a for a in of if a <= cluster)]
+        q = out.setdefault(k, [-9e9, 9e9, []])
+        q[2].append([g[0], g[1] - size, *g[2:]])
+        if is_letter and side(g[0]):
+            ink = [v for e in side(g[0]).values() for v in e]
+            q[0], q[1] = max(q[0], max(ink) + g[1] - size), min(q[1], min(ink) + g[1] - size)
+    return [out[k] for k in sorted(out)]
+
+
+fitted = {}
+
+
+def fit(word, room, wide):
+    """The stretch that brings each joined part of a word nearest to the room it was given. room is a list of widths, one for each
+    part, or one width for the whole word, which is the last of the list. wide: the calligrapher drew a wide kaf in this word."""
+    key = (word, tuple(room), wide)
+    if key in fitted:
+        return fitted[key]
+    ways = growth(word, True)
+    make = lambda level: tuple(u for n, v in enumerate(level) if v for u in ways[n][2](v))
+
+    def cost(level):
+        p = parts(word, make(level))
+        off = ((max(q[0] for q in p) - min(q[1] for q in p) - room[-1]) / EM) ** 2
+        if len(room) == len(p) + 1:
+            off += 0.5 * sum(((q[0] - q[1] - r) / EM) ** 2 for q, r in zip(p, room))
+        # many small steps rather than one long pull
+        return off + sum({"last": 0.0001, "kaf": 0}.get(ways[n][0], 0.0008) * v * v for n, v in enumerate(level))
+
+    best = None
+    kafs = [n for n, w in enumerate(ways) if w[0] == "kaf"]
+    for begin in kafs if wide and kafs else [None]:
+        level = [0] * len(ways)
+        if begin is not None:
+            level[begin] = 12
+        now, step = cost(level), True
+        while step:
+            step = None
+            for n, w in enumerate(ways):
+                if w[0] == "kaf" and n != begin:
+                    continue
+                for d in ((1, -1, 5, -5) if w[0] == "kaf" else (1, -1)):
+                    v = level[n] + d
+                    if (1 if w[0] == "kaf" else 0) <= v <= w[1]:
+                        c = cost(level[:n] + [v] + level[n + 1:])
+                        if c < now - 1e-6 and (step is None or c < step[0]):
+                            step = (c, n, v)
+            if step:
+                now = step[0]
+                level[step[1]] = step[2]
+        if best is None or now < best[0]:
+            best = (now, make(level))
+    fitted[key] = best[1]
+    return best[1]
+
+
+def least(a, b):
+    """The smallest distance between the ink of glyphs a and the ink of glyphs b to their left"""
+    a, b = edge(a, True), edge(b, False)
+    return min([9 * EM] + [a[k] - b[q] for k in a for q in (k - 1, k, k + 1) if q in b])
+
+
+def placed_line(a, b, opens, closes, places):
+    items = [ayah(a)] if opens else []
+    items = [([w] * len(books), True) for w in items]
+    for i in range(a, b):
+        if i > a and i in ends:
+            items.append(([ayah(i)] * len(books), True))
+        items += [([m["sign"]] * len(books), True) for m in signs[0].get(i, []) if m["side"] == "before"]
+        items.append(([drawn(k, i) for k in range(len(books))], False))
+    if closes:
+        items.append(([ayah(b)] * len(books), True))
+    assert len(items) == len(places)
+    at = lambda v: WIDTH * (1 - v / 1000)
+    drawings, off = [], []
+    for here, ((words, fixed), (right, left, rooms, _, wide)) in enumerate(zip(items, places)):
+        right, left = at(right), at(left)
+        mine = {}
+        for w in sorted(set(words)):
+            if fixed:
+                size, g = shape(w)
+                mine[w] = [[[s, x - size + (right + left + size) / 2, y] for s, x, y in g]]
+                continue
+            n = len(parts(w))
+            use = fit(w, ([at(u) - at(v) for u, v in rooms] if len(rooms) == n else []) + [right - left], wide)
+            p = parts(w, use, colours(w, words[0]) if w != words[0] else {})
+            whole = max(q[0] for q in p), min(q[1] for q in p)
+            off.append((whole[0] - whole[1] - right + left) / EM)
+            # what is left goes between the joined parts, a little to each, and the word stands in the middle of its room
+            more = min(0.05 * EM, max(-0.03 * EM, (right - left - whole[0] + whole[1]) / (n - 1))) if n > 1 else 0
+            spare = (right - left - whole[0] + whole[1] - more * (n - 1)) / 2
+            shift = -spare if here == 0 else spare if here == len(items) - 1 else 0   # the ends of a line stay at its edges
+            move = [(right + left - whole[0] - whole[1]) / 2 - shift + more * ((n - 1) / 2 - k) for k in range(n)]
+            mine[w] = [[[s, x + m, *y] for s, x, *y in q[2]] for q, m in zip(p, move)]
+        drawings.append({w: [g for q in v for g in q] for w, v in mine.items()})
+    move = [0] * len(items)
+    near = [min(least(x, y) for x in p.values() for y in q.values()) for p, q in zip(drawings, drawings[1:])]
+    for _ in range(40):
+        for k, n in enumerate(near):
+            short = CLEAR - n - move[k] + move[k + 1]
+            if short > 0:
+                move[k] += short / 2
+                move[k + 1] -= short / 2
+    out = []
+    for (words, _), d, m in zip(items, drawings, move):
+        got = [[[s, round(x + m), *y] for s, x, *y in d[w]] for w in words]
+        out.append(got[0] if all(q == got[0] for q in got) else {"each": got})
+    return max(abs(m) for m in move) / EM, off, out
+
+
 if __name__ == "__main__":
     pages = {}
     gaps = []
@@ -361,9 +488,19 @@ if __name__ == "__main__":
             a, opens = row if isinstance(row, list) else (row, False)
             nxt = rows[k + 1] if k + 1 < len(rows) else last
             b, moved = nxt if isinstance(nxt, list) else (nxt, False)
+            if PLACES:
+                w = placed_line(a, b, opens, b in ends and not moved, PLACES[page][k])
+                gaps.append((round(w[0], 3), w[1], page, k + 1))
+                pages[page].append(w[2])
+                continue
             w = line(a, b, opens, b in ends and not moved)
             gaps.append((round(w[0], 3), round(w[1], 3), page, k + 1))
             pages[page].append(w[2])
     json.dump({"em": EM, "width": WIDTH, "books": books, "shapes": shapes, "pages": pages}, open(output, "w"), separators=(",", ":"))
+    if PLACES:
+        off = sorted(abs(v) for g in gaps for v in g[1])
+        print(len(gaps), "lines,", len(shapes), "shapes; width of a word against the room it was given, in sizes of the letters: half within", round(off[len(off) // 2], 3), "nine of ten within", round(off[len(off) * 9 // 10], 3), "worst", round(off[-1], 2))
+        print("words moved apart by at most", max(g[0] for g in gaps), [g[2:] for g in gaps if g[0] > 0.15])
+        sys.exit()
     print(len(gaps), "lines,", len(shapes), "shapes; space between words before", min(gaps)[0], "to", max(gaps)[0], "after", min(g[1] for g in gaps), "to", max(g[1] for g in gaps))
     print("tightest", sorted(gaps, key=lambda g: g[1])[:5], "loosest", sorted(gaps, key=lambda g: -g[1])[:5])

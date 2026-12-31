@@ -483,6 +483,19 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Other letters:** the 14 letters with the most shapes have 195 in the font. These eight pages use 118 of them, chosen by the letters around them.
 - **Checked:** no words touch, and nothing moves between Hafs and Shubah but the 8 words that differ. Not tried on a real phone.
 
+## 47. Every word in its place
+
+- **The owner's request:** words and letters should stand where they stand in the favourite mushaf, and take the same room.
+- **Measured:** the place and width of all 1,054 words and signs on pages 8 to 15 were read from the scan by a script. 12 words were read wrongly and corrected by eye.
+- **Found on the way:** our letters were about 12% too large for the line, so many words could not fit. The lines were also too close together.
+- **Chosen:** each word is now fitted to the room he gave it, and so is each joined part of a word. The 30 wide ك are in the same words as his.
+- **What went wrong:** moving each joined part to its exact place opened gaps inside words, because some joins of the font cannot grow. Now the parts stay together and the word stands in the middle of its room.
+- **Result:** half of the words are within 0.07 of the letter size of his width, and nine of ten within 0.17.
+- **Checked:** no words or lines touch, and only the 8 words that differ change between Hafs and Shubah. Not tried on a real phone.
+- **Rights:** the letters are still those of the open font. The King Fahd Complex [allows free use](https://qurancomplex.gov.sa/mushaf-printing) of its digital mushaf in programs and websites. Its page does not mention changing it, and does not speak of the first edition of 1405 AH. Until that is clear, the measured places stay out of this repository.
+
+![Three lines of page 14, before and after](pictures/47-word-places.png)
+
 ## Numbers for posts
 
 | | |
