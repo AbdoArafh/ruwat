@@ -504,6 +504,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Checked:** every page against its scan. Over about 450,000 dots of ink on each page, at most 3 are more than one dot away. No added mark touches another. Not tried on a real phone, and the 8 words still need the owner's review.
 - **Kept private:** the pages, the scan and the shapes are not in this repository, nor in the app, until the rights of the 1405 AH edition are settled.
 
+## 49. Back to the printed places
+
+- **The problem:** the editor of the sharp scan had moved words, letters and marks, and replaced the ayah frames. A clearer copy, but no longer the printed page.
+- **Words first:** a script divided the eight pages into words, each with its own marks. Every piece of ink belongs to exactly one word.
+- **Then their places:** each word was matched against the older colour scan of the print. The two agree at about 0.96 of 1. Where a word matched badly, its joined parts were placed one by one, then single marks and the small ۥ and ۦ.
+- **What went wrong:** the first round hid one small ۥ under the next word, and a fatha jumped onto the place of its neighbour. Now printed ink that we leave uncovered is counted as a mistake. About 70 spots were left at first; after the fixes, 3 on two pages, all slivers at the edge of a letter.
+- **The ayah frame:** the 53 frames on these pages, each only 36 dots wide, were laid over each other and averaged. The result is sharper than any one of them.
+- **Checked:** words touch in only one place, by a few dots. Nothing moves between Hafs and Shubah except the 8 words. Not tried on a real phone.
+- **Warsh, counted:** 570 of the 998 words on these pages are written differently in the published texts. Most of that is only the shape of the signs, such as a round sukun. With the same signs as Hafs, 208 remain.
+
 ## Numbers for posts
 
 | | |
