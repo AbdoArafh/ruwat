@@ -242,7 +242,8 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Went wrong:** a missing file that was made ready early gave its error before its turn, and the player stopped there. Now it is asked for again at its turn, and passed over.
 - **Downloads:** by surah or all together, after a question that gives the size. Sizes are measured for the files outside Hafs, and "about" for the rest.
 - **Corrected after the first look:** the arrow of the drop-down lists touched the border, and two entries without any recording were taken out.
-- **Tested:** real recordings of Qalun, Warsh and al-Asbahani, and short made sounds for everything else, in a desktop browser at phone, half-screen and wide sizes. **Not tested:** the real files of mp3quran.net, which hold all of Hafs and most whole surahs, because the building machine could not reach that site; and playing with the phone locked.
+- **Tested:** real recordings of Qalun, Warsh and al-Asbahani, and short made sounds for everything else, in a desktop browser at phone, half-screen and wide sizes. **Not tested:** the real files of mp3quran.net, which hold all of Hafs and most whole surahs, because the building machine could not reach that site at first; and playing with the phone locked. Later, one file of each of its 286 recordings was asked for: all answer and can be kept, and Hafs by ayah and whole surahs were played.
+- **Progress:** each surah had a bar and a percentage. The whole Quran and the list of reciters now have one too, by size.
 
 ![The player, its settings, the reciters and the download question](pictures/listening.png)
 
@@ -271,5 +272,4 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 ## What is not proven yet
 
 - Automatic tests run in a desktop browser at phone sizes, not on real phones.
-- The recordings on mp3quran.net have not been played by a test yet.
 - The full review against published mushafs is stage 7 of the [plan](plan.md).
