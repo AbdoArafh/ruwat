@@ -463,6 +463,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Page 15 in Hafs and in Shubah](pictures/44-own-mushaf-trial.png)
 
+## 45. Filling the lines as a calligrapher does
+
+- **The owner saw it at once:** the long letters of the first trial looked strange. Page 14 was put next to the favourite mushaf, line by line.
+- **What was wrong:** only the first letter of a join was made longer, which left a hard step in it. One join was pulled far, where the calligrapher makes many a little longer. The fatha grew into a long slash. The spaces were wide. And the wide ك, which fills most of the lines in the favourite mushaf, was never used.
+- **Chosen:** the font has its own rules for all this, in its source files. Our script now follows the main ones: both letters of a join grow together, and the fatha stays small. A line first gets one or two long last letters, then a wide ك if it has room, then small steps shared by all its joins.
+- **Result:** the space between words was up to 1.15 times the size of the letters before filling, and is now 0.14 at most. In the first trial it was 0.75 after filling. The letters are about 5% larger.
+- **Words that touched:** with narrow spaces, 16 pairs of words ran into each other. Spaces are now measured from ink to ink, and none touch. One sukun on the stem of a ط was raised.
+- **Checked:** still only 8 of 1,054 items change between Hafs and Shubah, and nothing else moves. Not tried on a real phone.
+
+![Three lines of page 14, before and after](pictures/45-filling-lines.png)
+
 ## Numbers for posts
 
 | | |

@@ -14,11 +14,15 @@ font_file, folder, output, *books = sys.argv[1:]
 font = hb.Font(hb.Face(hb.Blob.from_file_path(font_file)))
 EM = font.face.upem
 CIRCLE = font.get_nominal_glyph(0x25CC)   # drawn under a mark that finds no letter
-WIDTH = 16.35 * EM   # a line, in sizes of the letters
-LEAST, WISH = 0.10 * EM, 0.20 * EM   # the space between two words: never less, and stretch letters while it is more
-LONG = {"ن": 5, "ب": 4, "ت": 4, "ث": 4, "ف": 4, "ك": 5, "س": 3, "ش": 3, "ص": 3, "ض": 3, "ي": 3, "ى": 3}   # last letters that can be long
+WIDTH = 15.6 * EM   # a line, in sizes of the letters
+CLEAR = 0.05 * EM   # the least distance between the ink of two words
+WISH = 0.095 * EM   # the space between two words: letters are made longer while it is more than this
+# Which letters may be longer follows the rules of the font itself (table justdfa in its features.fea): a join grows on both its letters.
+LAST = {**dict.fromkeys("بتثكن", 4), **dict.fromkeys("ىصضسشفقيئ", 2)}   # last letters with a long form, and how long
+NEXT = "ئبتثنيجحخسشصضطظعغفقكلمهـ"   # letters that join the one after them
+RIGHT = "بتثنيئجحخسشصضطظعغفقمه"   # letters whose join may grow
 MARK = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06dc\u06df-\u06e8\u06ea-\u06ed\u08c9-\u08ff]")
-JOINS = set("بتثسشصضطظعغفقمنهيئ")   # letters that join the next one
+SUKUN = "headkhah"   # its name in the font
 CROWDED = "\u0670\u0653\u0640\u0654"
 shapes, number = [], {}
 
@@ -36,6 +40,46 @@ def outline(glyph):
         font.draw_glyph(glyph, pen, path)
         shapes.append("".join(path))
     return number[glyph]
+
+
+BAND = EM // 40
+sides = {}
+
+
+def side(number_of_shape):
+    """{height: (leftmost, rightmost ink)} of a shape, in bands"""
+    if number_of_shape not in sides:
+        out, last = {}, (0, 0)
+        for op, numbers in re.findall("([MLQC])([^MLQCZ]*)", shapes[number_of_shape]):
+            v = [float(n) for n in numbers.split()]
+            end = (v[-2], v[-1])
+            if op != "M":
+                steps = 24
+                for k in range(steps + 1):
+                    t = k / steps
+                    if op == "Q":
+                        x, y = ((1 - t) ** 2 * last[q] + 2 * t * (1 - t) * v[q] + t * t * v[2 + q] for q in (0, 1))
+                    elif op == "C":
+                        x, y = ((1 - t) ** 3 * last[q] + 3 * t * (1 - t) ** 2 * v[q] + 3 * t * t * (1 - t) * v[2 + q] + t ** 3 * v[4 + q] for q in (0, 1))
+                    else:
+                        x, y = (last[q] + t * (end[q] - last[q]) for q in (0, 1))
+                    b = round(y / BAND)
+                    lo, hi = out.get(b, (x, x))
+                    out[b] = (min(lo, x), max(hi, x))
+            last = end
+        sides[number_of_shape] = out
+    return sides[number_of_shape]
+
+
+def edge(glyphs, left):
+    """{band: leftmost or rightmost ink} of a word"""
+    out = {}
+    for s, x, y, *_ in glyphs:
+        for b, ends in side(s).items():
+            b += round(y / BAND)
+            v = ends[0 if left else 1] + x
+            out[b] = v if b not in out else (min if left else max)(out[b], v)
+    return out
 
 
 def shape(text, stretch=(), colour={}):
@@ -68,13 +112,38 @@ def shape(text, stretch=(), colour={}):
         names = [font.glyph_to_string(g) for g, _, _ in out]
         move = {"smallalef.joined": (-330, -90), "maddahabove": (-330, -330), "hamzaabove.joined": (-60, -75)}
         out = [(g, a + move.get(n, (0, 0))[0], b + move.get(n, (0, 0))[1]) for (g, a, b), n in zip(out, names)]
-    # a fatha that lands on a shadda goes above it
     names = [font.glyph_to_string(g) for g, _, _ in out]
+    # a sukun that lands on the stem of a tah goes above it
+    for i, n in enumerate(names):
+        for j, k in enumerate(names):
+            if SUKUN in n and k.startswith("tah."):
+                a, b = (edge([[outline(out[q][0]), out[q][1], out[q][2]]], False) for q in (i, j))
+                c, e = (edge([[outline(out[q][0]), out[q][1], out[q][2]]], True) for q in (i, j))
+                if any(c[h] < b[h] and e[h] < a[h] for h in a if h in b):
+                    out[i] = (out[i][0], out[i][1], out[i][2] - (max(a) - min(b) + 2) * BAND)
+    # a fatha that lands on a shadda goes above it
     for i, n in enumerate(names):
         for j, k in enumerate(names):
             if n == "fatha" and k == "shadda" and abs(out[i][1] - out[j][1]) < 150 and abs(out[i][2] - out[j][2]) < 100:
                 out[i] = (out[i][0], out[i][1], out[j][2] - 190)
     return x, [[outline(g), a, b] + ([t] if t else []) for (g, a, b), t in zip(out, tints)]
+
+
+def names_of(text, stretch):
+    """{place of a letter: name of its shape}"""
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.direction, buf.script, buf.language = "rtl", "Arab", "ar"
+    buf.cluster_level = hb.BufferClusterLevel.CHARACTERS
+    features = {}
+    for a, b, name, value in stretch:
+        features.setdefault(name, []).append((a, b, value))
+    hb.shape(font, buf, features)
+    out = {}
+    for i in buf.glyph_infos:
+        if not MARK.match(text[i.cluster]):
+            out[i.cluster] = out.get(i.cluster, "") + font.glyph_to_string(i.codepoint)
+    return out
 
 
 def letters_of(word):
@@ -97,16 +166,36 @@ def colours(word, other):
     return out
 
 
-def places(word):
-    """Letters of a word that may be stretched: the last one, and a join inside the word."""
-    letters = [i for i, c in enumerate(word) if not MARK.match(c)] + [len(word)]
-    base = letters[:-1]
-    # short words such as the preposition min keep their last letter short, as calligraphers do.
-    # A tanween below the letter is stretched with it and would touch the line below, so those stay short too.
-    end = [(base[-1], len(word), "cv01", LONG[word[base[-1]]])] if word[base[-1]] in LONG and len(base) > 3 and not set(word[base[-1]:]) & set("\u064d\u08f2") else []
-    joins = [k for k in range(len(base) - 1) if word[base[k]] in JOINS and word[base[k + 1]] != "ء"]
-    inside = [(base[k], letters[k + 1], "cv01", 4) for k in joins]
-    return end, inside
+def growth(word):
+    """The ways to make a word longer, best first: [(kind, most steps, step -> stretch)]."""
+    ls = letters_of(word)
+    c = [t[0] for _, t in ls]
+    at = [a for a, _ in ls]
+    marks = [(a + 1, a + len(t)) for a, t in ls]
+    out = []
+    fatha = lambda k, v: [(marks[k][0], marks[k][1], "cv01", v)] if marks[k][0] < marks[k][1] else []
+    for k in range(len(c) - 1):   # the wide kaf
+        if c[k] == "ك" and c[k + 1] not in "اٱآأإل":
+            out.append(("kaf", 1, lambda v, k=k: [(at[k], at[k] + 1, "cv03", 1), (at[k + 1], at[k + 1] + 1, "cv03", 1)] + fatha(k, 1)))
+    # short words such as the preposition min keep their last letter short, as calligraphers do. A tanween below the letter is
+    # stretched with it and would touch the line below, so those stay short too.
+    if c[-1] in LAST and len(c) > 3 and not set(ls[-1][1]) & set("\u064d\u08f2"):
+        out.append(("last", LAST[c[-1]], lambda v: [(at[-1], at[-1] + 1, "cv01", v)] + fatha(len(c) - 1, 1 + v // 3)))
+    joins = []
+    for k in range(len(c) - 1):
+        a, b, end = c[k], c[k + 1], k + 2 == len(c) or c[k + 1] not in NEXT
+        if a not in RIGHT or (b == "ق" and end) or (a in "ئبتثني" and b in "رز" and k and c[k - 1] in NEXT) or b in "كـء" or a == "ـ":
+            continue
+        tall = end and b in "آادذٱأإلهة"
+        rank = 0 if a in "بتثنيسشصض" and b in "بتثنيم" else 1 if tall else 2 if b in "رز" else 3
+        make = lambda v, k=k, tall=tall: [(at[k], at[k] + 1, "cv01", v), (at[k + 1], at[k + 1] + 1, "cv02", v if tall else 2 * v)]
+        # some joined forms can't grow; stretching only one side of a join would leave a step in it
+        x, y = names_of(word, ()), names_of(word, make(1))
+        if x.get(at[k]) != y.get(at[k]) and x.get(at[k + 1]) != y.get(at[k + 1]):
+            joins.append((rank, -k, make))
+    for n, (_, _, make) in enumerate(sorted(joins, key=lambda j: j[:2])):
+        out.append((f"join{min(n, 1)}", 3 if len(c) > 2 else 1, make))
+    return out
 
 
 texts = [json.load(open(pathlib.Path(folder) / f"{b}.json")) for b in books]
@@ -154,22 +243,64 @@ def line(a, b, opens, closes):
     wide = [width(j) for j in range(len(items))]
     gap = lambda: (WIDTH - sum(wide)) / (len(items) - 1)
     before = gap()
-    choices = [places(w[0]) if not fixed and len(set(w)) == 1 else ([], []) for w, fixed in items]
-    # the last letters first, from the end of the line, then joins inside words; one step at a time, so that no word is pulled far
-    for kind, wish, most_words, apart in ((0, WISH, 3, 1), (1, 0.32 * EM, 4, 1), (1, 0.45 * EM, 99, 0)):
-        order = [j for j in reversed(range(len(items))) if choices[j][kind]]
-        # not two long letters side by side
-        order = [j for n, j in enumerate(order) if not n or order[n - 1] - j > apart][:most_words]
-        for step in range(1, 6):
-            for j in order:
-                a1, b1, name, most = choices[j][kind][-1]
-                if step > most or gap() <= wish:
-                    continue
-                old, was = use[j], wide[j]
-                use[j] = tuple(u for u in old if u[0] != a1) + ((a1, b1, name, step),)
-                wide[j] = width(j)
-                if gap() < LEAST * 1.4:
-                    use[j], wide[j] = old, was
+    ways = [growth(w[0]) if not fixed and len(set(w)) == 1 else [] for w, fixed in items]
+    level = {}   # (word, way) -> steps taken
+
+    def take(j, n, step):
+        """Make one way of a word longer if the line still has room for it."""
+        old = level.get((j, n), 0)
+        kind, most, make = ways[j][n]
+        if step > most or old >= step:
+            return False
+        was, size = use[j], wide[j]
+        level[j, n] = step
+        use[j] = tuple(u for q in range(len(ways[j])) if level.get((j, q)) for u in ways[j][q][2](level[j, q]))
+        wide[j] = width(j)
+        if gap() < WISH or wide[j] <= size:
+            level[j, n], use[j], wide[j] = old, was, size
+            return False
+        return True
+
+    find = lambda kind: [(j, n) for j in range(len(items)) for n, w in enumerate(ways[j]) if w[0] == kind]
+    # 1. one or two long last letters: first the words before an ayah number, then from the end of the line
+    done = []
+    for j, n in sorted(find("last"), key=lambda q: (not (q[0] + 1 < len(items) and items[q[0] + 1][1]), -q[0])):
+        if len(done) < (1 if before < 0.35 * EM else 2) and all(abs(j - q) > 1 for q in done):
+            for step in range(1, ways[j][n][1] + 1):
+                if take(j, n, step) and j not in done:
+                    done.append(j)
+    # 2. the wide kaf, when the line has room: one, or two when it is very loose
+    done = 0
+    for j, n in find("kaf"):
+        if done < (2 if before > 0.45 * EM else 1 if before > 0.22 * EM else 0) and take(j, n, 1):
+            done += 1
+    # 3. small steps shared by the whole line: every join a little before any join a lot
+    for step in (1, 2, 3):
+        for kind in ("join0", "join1", "last"):
+            for j, n in reversed(find(kind)):
+                take(j, n, step)
+    # words whose ink would touch get more room, taken from the other spaces of the line
+    ink = [[shape(w, use[j]) for w in sorted(set(items[j][0]))] for j in range(len(items))]
+
+    def free(j):
+        """How near the ink of word j+1 comes to word j when there is no space between them."""
+        least = 9 * EM
+        for size, right in ink[j]:
+            a = edge([[s, dx + (wide[j] - size) / 2, dy] for s, dx, dy in right], True)
+            for size2, left in ink[j + 1]:
+                b = edge([[s, dx + (wide[j + 1] - size2) / 2 - wide[j + 1], dy] for s, dx, dy in left], False)
+                least = min([least] + [a[k] - b[q] for k in a for q in (k - 1, k, k + 1) if q in b])
+        return least
+
+    need = [CLEAR - free(j) for j in range(len(items) - 1)]
+    room, spaces = WIDTH - sum(wide), [gap()] * (len(items) - 1)
+    for _ in range(20):   # raise the spaces that are too small, share the rest
+        fixed = [n for n, g in zip(need, spaces) if n >= g - 0.01]
+        rest = len(spaces) - len(fixed)
+        if not rest:
+            break
+        share = (room - sum(fixed)) / rest
+        spaces = [n if n >= g - 0.01 else share for n, g in zip(need, spaces)]
     x, out, g = WIDTH, [], gap()
     for j, (words, _) in enumerate(items):
         x -= wide[j]
@@ -178,7 +309,7 @@ def line(a, b, opens, closes):
             size, glyphs = shape(w, use[j], colours(w, words[0]) if w != words[0] else {})
             got.append([[s, round(x + (wide[j] - size) / 2 + dx), dy, *tint] for s, dx, dy, *tint in glyphs])
         out.append(got[0] if all(q == got[0] for q in got) else {"each": got})
-        x -= g
+        x -= spaces[j] if j < len(spaces) else 0
     return before / EM, g / EM, out
 
 

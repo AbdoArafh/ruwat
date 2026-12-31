@@ -71,6 +71,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - The fatha over «أ» should sit a little higher than in the PDFs, as the owner asked in the review.
    - Measured: against Hafs, the PDFs put 59 to 125 words on another page and 4,153 to 16,615 words on another line, depending on the mushaf. One fixed layout removes all of that.
    - Tried on pages 8 to 15 in Hafs and Shubah with `mushaf/own_page.py`: every word has one fixed place for all riwayat, wide enough for the widest form.
+   - Lines are filled as in the favourite mushaf: long last letters, the wide ك, then many small steps, following the rules of the font.
    - Letters that differ keep the colours of the present mushafs: magenta, and blue for a letter merged into the next one.
    - Next: more variants of the letters, and riwayat whose words or ayat are divided otherwise.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
