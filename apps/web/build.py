@@ -3,7 +3,7 @@
 Everything comes from this repository, and Python needs nothing installed.
 OUT must not exist yet. It becomes the folder to put online.
 """
-import hashlib, json, pathlib, shutil, struct, sys, zlib
+import hashlib, json, pathlib, re, shutil, struct, sys, zlib
 
 web = pathlib.Path(__file__).resolve().parent
 shared = web.parent.parent / "shared"
@@ -61,6 +61,9 @@ for f in ["names.ttf", "titles.woff2"]:
 app = (web / "app.js").read_text()
 assert app.count("/*search.js*/") == 1
 app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("/*listen.js*/", (web / "listen.js").read_text()).replace("MUSHAF/", data + "/")
+# All parts share one scope, and a second function with the same name would quietly replace the first.
+named = re.findall(r"(?:^|[;}])\s*(?:async )?function\*? (\w+)\(", app, re.M)
+assert len(named) == len(set(named)), f"used twice: {sorted(n for n in set(named) if named.count(n) > 1)}"
 for name in ["strings", "riwayat"]:
     mark = f"/*shared:{name}*/"
     assert app.count(mark) == 1

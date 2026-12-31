@@ -73,6 +73,8 @@ Each stage is built and tested in the web app first. The Android app then follow
 
 **Far future, after everything above:** for riwayat that have published recordings but no ayah timings, make the timings with free, open models, check them, and publish them for everyone.
 
+**After the far future:** build the web app with Vite, with real modules instead of parts joined into one file.
+
 Prayer times, adhan, qibla and hadith are out of scope.
 
 ## Known limits

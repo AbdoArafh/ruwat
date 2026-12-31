@@ -60,11 +60,11 @@ function stretch(at){const h=S.hear,A=ayatOf(book()),all=A.all;if(h.what==='on')
   if(h.what==='page'){const n=pageOf(book(),o);z=(A.first[n+1]??all.length)-1;o=A.first[n]}else{const f=A.from[at.s],m=INDEX[at.s]?A.from[at.s+1]-f:all.length-f;if(h.what==='part'){o=f+Math.min(h.a,m)-1;z=f+clamp(h.b,Math.min(h.a,m),m)-1}else{o=f;z=f+m-1}}
   return[atO(o),{s:all[z].s,v:all[z].v}]}
 // starts at a place: a surah, and what lies before it in the Hafs count
-async function hear(at,{part=true,play=true}={}){wake();const run=++HEAR.run;HEAR.busy=true;await qariReady().catch(()=>{});if(run!==HEAR.run)return;if(!QARI.length){HEAR.busy=false;return toast(t('fail1'))}
+async function hear(at,{part=true,play=true}={}){wake();const run=++HEAR.run;HEAR.busy=true;HEAR.go=play;await qariReady().catch(()=>{});if(run!==HEAR.run)return;if(!QARI.length){HEAR.busy=false;return toast(t('fail1'))}
   const q=chosenQ(S.riw);HEAR.q=q;HEAR.riw=S.riw;if(part){[HEAR.from,HEAR.to]=stretch(at);HEAR.round=0;if(HEAR.from&&S.hear.what==='part')at=HEAR.from}
   if(!has(q,at.s)){HEAR.busy=false;HEAR.on||hearOn(false);return toast(t('noSurah'))}
   const units=unitsOf(q,at.s);let i=units.findIndex(u=>u.v>at.v+1e-6);i=Math.max(0,i);HEAR.done=0;if(part&&at.v&&!timed(q,at.s))toast(t('noTimes'));await play_(run,at.s,units,i,at.v===0,play)}
-async function play_(run,s,units,i,opening,play=true){const q=HEAR.q,old=mine();while(gone(q,s,units[i]?.n)&&i<units.length-1)i++;Object.assign(HEAR,{s,units,i,busy:true,passed:false,bare:false});hearOn(true);
+async function play_(run,s,units,i,opening,play=true){const q=HEAR.q,old=mine();while(gone(q,s,units[i]?.n)&&i<units.length-1)i++;Object.assign(HEAR,{s,units,i,go:play,busy:true,passed:false,bare:false});hearOn(true);
   let segs=null;if(q.files==='surah'&&timed(q,s))try{segs=await timesOf(q,s)}catch{segs=[]}if(run!==HEAR.run)return;HEAR.segs=segs;
   const first=opening&&openS(q,s),u=q.files==='ayah'?first||urlS(q,s,units[i].n):urlS(q,s);HEAR.bare=!!first;
   if(q.files==='ayah'){const k=ready_[1-on_]===u?1-on_:on_;if(k!==on_){old.pause();on_=k}else if(ready_[k]===u)el[k].currentTime=0}else old.pause();
@@ -87,14 +87,16 @@ el.forEach((a,k)=>{a.onended=()=>{if(k!==on_||!HEAR.on||a.src.startsWith('data:'
     fetch(urlNow(),{method:'HEAD'}).then(r=>{if(run!==HEAR.run)return;if(r.status===404&&HEAR.bare)return play_(++HEAR.run,HEAR.s,HEAR.units,HEAR.i,false);if(r.status===404&&HEAR.q.files==='ayah')return obey(after());throw 0}).catch(()=>{if(run===HEAR.run){toast(t('fail1'));bar()}})}});
 const urlNow=()=>HEAR.q.files==='surah'?urlS(HEAR.q,HEAR.s):HEAR.bare?openS(HEAR.q,HEAR.s):urlS(HEAR.q,HEAR.s,unit().n);
 // a file of a whole surah is followed by the times. A reciter may go back and say an ayah again, so an ayah is over after its last time
-function tick(){const g=HEAR.segs,a=mine();if(!HEAR.on||HEAR.busy||!g?.length||a.paused||a.seeking)return;const x=a.currentTime*1000,u=unit(),last=g.findLast(q=>q.n===u.n);
+function watchS(){const g=HEAR.segs,a=mine();if(!HEAR.on||HEAR.busy||!g?.length||a.paused||a.seeking)return;const x=a.currentTime*1000,u=unit(),last=g.findLast(q=>q.n===u.n);
   if(last&&!HEAR.passed&&x>=last.b-30){const d=decide();if(d&&d.s===HEAR.s&&d.i===HEAR.i+1||d&&typeof d==='object'&&d.s!==HEAR.s)HEAR.passed=true;else return obey(d)}
   const j=g.findLast(q=>q.a<=x+20);if(j&&j.n!==u.n){const i=HEAR.units.findIndex(q=>q.n===j.n);if(i>=0&&(HEAR.passed||i<HEAR.i||last&&x<last.a)){HEAR.i=i;HEAR.passed=false;bar();keepUp(true)}}}
-setInterval(tick,60);el.forEach(a=>a.addEventListener('timeupdate',tick));
+setInterval(watchS,60);el.forEach(a=>a.addEventListener('timeupdate',watchS));
 function hearStop(){HEAR.run++;el.forEach(a=>a.pause());HEAR.on=false;hearOn(false);if(SEL?.play)pick(null);if('mediaSession'in navigator)navigator.mediaSession.playbackState='none'}
-const toggle=()=>{const a=mine();if(!HEAR.on)return hear(hereS());wake();if(!a.paused)a.pause();else if(ready_[on_])a.play().catch(()=>{});else play_(++HEAR.run,HEAR.s,HEAR.units,HEAR.i,false)};
+// nothing plays until the reader presses play, and the first time in each riwayah they choose a reciter before that
+let WANT=null;const begin=at=>{if(S.qari[S.riw])return hear(at);WANT=at;sheet('sQari')};
+const toggle=()=>{const a=mine();if(!HEAR.on)return begin(hereS());wake();if(!a.paused)a.pause();else if(ready_[on_])a.play().catch(()=>{});else play_(++HEAR.run,HEAR.s,HEAR.units,HEAR.i,false)};
 function skip(d){if(!HEAR.on)return;HEAR.done=0;let n;if(d>0)n=after();else{let i=HEAR.i-1;while(i>0&&gone(HEAR.q,HEAR.s,HEAR.units[i].n))i--;if(i>=0)n={s:HEAR.s,units:HEAR.units,i};else{let s=HEAR.s-1;while(s>0&&!has(HEAR.q,s))s--;if(s){const u=unitsOf(HEAR.q,s);n={s,units:u,i:u.length-1}}}}
-  if(!n)return;if(HEAR.to&&(placeOf(n.s,n.units[n.i].v)>placeOf(HEAR.to.s,HEAR.to.v)+1e-6||placeOf(n.s,n.i?n.units[n.i-1].v:0)<placeOf(HEAR.from.s,HEAR.from.v)-1e-6))HEAR.from=HEAR.to=null;play_(++HEAR.run,n.s,n.units,n.i,!!n.opening)}
+  if(!n)return;if(HEAR.to&&(placeOf(n.s,n.units[n.i].v)>placeOf(HEAR.to.s,HEAR.to.v)+1e-6||placeOf(n.s,n.i?n.units[n.i-1].v:0)<placeOf(HEAR.from.s,HEAR.from.v)-1e-6))HEAR.from=HEAR.to=null;play_(++HEAR.run,n.s,n.units,n.i,!!n.opening,HEAR.busy?HEAR.go:!mine().paused)}
 // where to start: the chosen ayah, or the first of the page
 const hereS=()=>atO(SEL?selAyah():ayatOf(book()).first[S.page]);
 // the page follows the voice, unless the reader has gone to another page or chosen an ayah
@@ -102,21 +104,21 @@ const inSight=o=>{const n=pageOf(book(),o);return n>=S.page&&n<S.page+step()};
 let wasO=-1;function keepUp(moved){const o=hearO();if(!HEAR.on||o<0||mode||FIND.on||SEL&&!SEL.play){wasO=o;return}const was=wasO;wasO=o;const pn=panel();if(pn&&!READ.on)return;
   if(!inSight(o)){if(!moved||was<0||!inSight(was)||P.size){if(SEL?.play)pick(null);return}const n=pageOf(book(),o),m=READ.moving;READ.moving=true;if(Math.abs(n-S.page)<=step()+1&&n!==S.page)turn(Math.sign(n-S.page));if(!inSight(o))go(n);READ.moving=m}
   if(SEL?.play&&selAyah()===o)return;seek=true;pick({...startOf(book(),o),play:true})}
-// another riwayah: its own reciter goes on from the same ayah
-let riwT;function hearRiw(){if(!HEAR.on||mode)return;clearTimeout(riwT);if(S.riw===HEAR.riw)return setTimeout(keepUp);riwT=setTimeout(()=>{if(!HEAR.on||S.riw===HEAR.riw||mode)return;const was=mine().paused&&!HEAR.busy;hear({s:HEAR.s,v:before(HEAR.i)},{part:false,play:!was})},500)}
+// another riwayah: the voice stops. Its chosen reciter waits at the same ayah for the reader to press play
+let riwT;function hearRiw(){if(!HEAR.on||mode)return;clearTimeout(riwT);if(S.riw===HEAR.riw)return setTimeout(keepUp);mine().pause();riwT=setTimeout(()=>{if(!HEAR.on||S.riw===HEAR.riw||mode)return;if(!S.qari[S.riw])return hearStop();hear({s:HEAR.s,v:before(HEAR.i)},{part:false,play:false})},500)}
 
 // ---- the bar of the player ----
 $('hear').innerHTML=`<button class="ic" id="hPlay"></button><button id="hName"><b></b><small></small></button><button class="ic" id="hPrev">${svg('skipB')}</button><button class="ic" id="hNext">${svg('skipF')}</button><button class="ic" id="hStop">${svg('x')}</button>`;
 const lowBar=()=>HEAR.on?short?60:76:0;
 function hearOn(v){HEAR.on=v;app.classList.toggle('hearing',v);if(!READ.on)setLow(lowBar());bar()}
-function bar(){const a=mine(),run=HEAR.on&&(!a.paused||HEAR.busy);for(const k of['hPlay','bPlay']){$(k).innerHTML=svg(run?'pause':'play');$(k).setAttribute('aria-label',t(run?'pause':'listen'))}
+function bar(){const a=mine(),run=HEAR.on&&(HEAR.busy?HEAR.go:!a.paused);for(const k of['hPlay','bPlay']){$(k).innerHTML=svg(run?'pause':'play');$(k).setAttribute('aria-label',t(run?'pause':'listen'))}
   if(!HEAR.on||!HEAR.q)return;const o=hearO(),name=o<0?INDEX[HEAR.s-1][S.ar?0:1]:nameHear(o);$('hName').firstChild.innerHTML=name;$('hName').lastChild.textContent=qName(HEAR.q);
   if('mediaSession'in navigator){const m=navigator.mediaSession,title=$('hName').firstChild.textContent;if(m.metadata?.title!==title||m.metadata?.artist!==qName(HEAR.q))m.metadata=new MediaMetadata({title,artist:qName(HEAR.q),album:who(S.riw).join(' '),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});m.playbackState=run?'playing':'paused'}}
 const nameHear=o=>span(book(),o,o);
 if('mediaSession'in navigator)for(const[k,f]of[['play',toggle],['pause',toggle],['previoustrack',()=>skip(-1)],['nexttrack',()=>skip(1)],['stop',hearStop]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
 $('hPlay').onclick=toggle;$('bPlay').onclick=()=>{app.classList.remove('ctl');toggle()};$('hPrev').onclick=()=>skip(-1);$('hNext').onclick=()=>skip(1);$('hStop').onclick=hearStop;// the name brings back the page that is being read, and opens the screen when it is already there
 $('hName').onclick=()=>{const o=hearO();if(o<0||inSight(o))return sheet('sHear');go(pageOf(book(),o));keepUp()};
-$('ayPlay').onclick=()=>{const at=hereS();pick(null);wasO=-1;hear(at)};
+$('ayPlay').onclick=()=>{const at=hereS();pick(null);wasO=-1;begin(at)};
 
 // ---- its screens: how to listen, the reciters, and what one of them has ----
 const pills=(k,l)=>`<div class="pills" role="radiogroup" aria-label="${t('h_'+k)}">${l.map(([v,n])=>`<button role="radio" data-h="${k}" data-v="${v}" aria-checked="${String(S.hear[k])===String(v)}">${n}</button>`).join('')}</div>`,times=[1,2,3,5,10,0].map(n=>[n,n?loc(n):'∞']);
@@ -133,9 +135,9 @@ $('sHear').onchange=e=>{const k=e.target.dataset.p;if(!k)return;S.hear[k]=+e.tar
 // a new part while listening: go on if the voice is inside it, else start it
 function newPart(){if(!HEAR.on)return;[HEAR.from,HEAR.to]=stretch({s:HEAR.s,v:before(HEAR.i)});HEAR.round=0;const u=unit(),x=placeOf(HEAR.s,u.v);if(HEAR.from&&(x<=placeOf(HEAR.from.s,HEAR.from.v)||placeOf(HEAR.s,before(HEAR.i))>=placeOf(HEAR.to.s,HEAR.to.v)))hear(HEAR.from,{part:false,play:!mine().paused})}
 const rowQ=q=>{const on=chosenQ(S.riw)===q,n=GOT[q.id].size;return`<div class="set tb qr${on?' on':''}" data-r1="${q.id}"><button data-q="${q.id}" aria-pressed="${on}"><p>${qName(q)}<small>${[styleQ(q),n?`${loc(n)} ${t('of')} ${loc(surahsOf(q).length)} ${t('onDevice')}`:about(q)+big(sizeQ(q))].filter(Boolean).join(S.ar?'، ':', ')}</small></p>${on?svg('check'):''}</button><button class="ic" data-dl="${q.id}" aria-label="${t('soundGet')}: ${qName(q)}">${svg('get')}</button><i style="transform:scaleX(${shareG(q)})"></i></div>`};
-function qariSheet(){const l=qariOf(S.riw);$('sQari').innerHTML=head('reciters')+`${l.length>20?`<div class="fld mini">${svg('find')}<input id="qq" type="search" autocomplete="off" placeholder="${t('findQ')}" aria-label="${t('findQ')}"></div>`:''}<div class="body"></div>`;$('sQari').querySelector('h2').innerHTML=`${t('reciters')} <small>${who(S.riw).join(' ')}</small>`;listQ();$('qq')?.addEventListener('input',listQ)}
+function qariSheet(){if(!QARI.length){$('sQari').innerHTML=head('reciters')+'<div class="body"></div>';qariReady().then(()=>$('sQari').classList.contains('on')&&qariSheet()).catch(()=>{$('sQari').lastChild.innerHTML=`<p class="say">${t('fail1')}</p>`});return}const l=qariOf(S.riw);$('sQari').innerHTML=head('reciters')+`${l.length>20?`<div class="fld mini">${svg('find')}<input id="qq" type="search" autocomplete="off" placeholder="${t('findQ')}" aria-label="${t('findQ')}"></div>`:''}<div class="body"></div>`;$('sQari').querySelector('h2').innerHTML=`${t('reciters')} <small>${who(S.riw).join(' ')}</small>`;listQ();$('qq')?.addEventListener('input',listQ)}
 function listQ(){const w=plain($('qq')?.value||'').trim(),l=qariOf(S.riw).filter(q=>!w||plain(q.ar).includes(w)||plain(q.en).includes(w));if(!w){const i=l.indexOf(chosenQ(S.riw));l.unshift(...l.splice(i,1))}$('sQari').lastChild.innerHTML=l.map(rowQ).join('')||`<p class="say">${t('nothing')}</p>`}
-$('sQari').onclick=e=>{const q=e.target.closest('[data-q]'),d=e.target.closest('[data-dl]');if(d){GETQ=recT(d.dataset.dl);return sheet('sGet',true)}if(!q)return;S.qari[S.riw]=+q.dataset.q;save();const at=HEAR.on?{s:HEAR.s,v:before(HEAR.i)}:null,was=at&&!mine().paused;sheet(from);if(at)hear(at,{part:false,play:was})};
+$('sQari').onclick=e=>{const q=e.target.closest('[data-q]'),d=e.target.closest('[data-dl]');if(d){GETQ=recT(d.dataset.dl);return sheet('sGet',true)}if(!q)return;S.qari[S.riw]=+q.dataset.q;save();const at=HEAR.on?{s:HEAR.s,v:before(HEAR.i)}:null,first=!from&&WANT;WANT=null;sheet(from);if(at)hear(at,{part:false,play:false});else if(first)hear(first,{play:false})};
 let GETQ=null;const rowG=(q,s)=>{const want=wants(q).includes(s),full=GOT[q.id].has(s),k=PART[q.id+'/'+s]||0,name=INDEX[s-1][S.ar?0:1],say=full?t('onDevice'):want?(stopS?t(stopS):pumpingS&&PART[q.id+'/'+s]!==undefined?`${t('offRun1')} ${loc(Math.floor(k*100))}%`:t('soundWait')):about(q)+big(sizeS(q,s));
   return`<div class="set tb sg" data-g1="${s}"><p>${loc(s)}${S.ar?'،':','} ${name}<small class="st">${say}</small></p><button class="ic" data-${want?'no':'yes'}="${s}" aria-label="${t(want?'delete':'offGet')} ${name}">${svg(full?'trash':want?'x':'get')}</button><i style="transform:scaleX(${want&&!full?k:0})"></i></div>`};
 // how much of what was asked for is here, by size; 0 when nothing is on its way
