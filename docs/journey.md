@@ -333,6 +333,12 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Books:** البدور الزاهرة and seven others, as text to search and mostly also as scans, so that a correction can point to the printed page.
 - **Kept out of the repository:** the books belong to others. Only the list of them and a script that fetches them are here.
 
+## 33. A correction changes one page
+
+- **The problem:** a letter drawing's number was its place by how often it is used. Correcting one mark could change the order, and then all 604 pages of the file would be new.
+- **Now:** the numbers are written down in `numbers.json` and stay as they are. A new drawing goes at the end.
+- **Tested:** the file made with the list is the same, byte for byte, as before. Then one correction was left out on purpose: only its own page changed.
+
 ## Numbers for posts
 
 | | |

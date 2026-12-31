@@ -93,3 +93,4 @@ Prayer times, adhan, qibla and hadith are out of scope.
 - The mushafs were printed with different line spacing, so lines shift a little between riwayat. A shared line grid would fix most of it; the lines separate cleanly on all pages.
 - Switching keeps the page, not the ayah. The same page held the same ayat in the samples checked, not yet on every page.
 - Ishaq and Idris use the same mushaf.
+- Rachid Belalya in Warsh, surah ash-Shuara (26): the project owner heard a very bad cut in the recording. The files come from Quranpedia, one per ayah. To do: find the ayah, and look for a better cut or another copy.

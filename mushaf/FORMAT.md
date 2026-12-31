@@ -11,6 +11,8 @@ Each block is zlib data and can be read alone.
 
 **Block 0:** varint shape count, then for each shape: varint units per em, signed usual advance (1/1000 em), varint operation count, one letter per operation (`M L Q C Z`), then signed coordinate differences. Coordinates are doubled, y points up. Then varint style count, and for each style: varint size (1/100 pt), varint outline width (1/100 pt, 0 means filled), three bytes red, green, blue.
 
+The number of every shape and style is fixed in `numbers.json`. `convert.py` reads it and adds new ones at the end, so a correction changes only its own page, and people download only that page again.
+
 **Page block:** five kinds of data, each stored for every book in turn. First come 5 × book count varint lengths, then the data:
 
 1. varint page width, height, crop box (left, top, right, bottom), letter count. Unit: 1/50 pt

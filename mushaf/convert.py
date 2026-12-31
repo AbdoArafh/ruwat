@@ -3,7 +3,7 @@
 
     python3 convert.py PDF_FOLDER OUTPUT_FILE
 """
-import collections, hashlib, io, logging, struct, sys, zlib
+import collections, hashlib, io, json, logging, pathlib, struct, sys, zlib
 from multiprocessing import Pool
 
 import pymupdf
@@ -19,6 +19,7 @@ BOOKS = [b for b in range(1, 22) if b != 20]  # 20 (Ishaq) is the same mushaf as
 PAGES = 604
 GRID = 50  # positions are stored in 1/50 of a point
 MAGIC = b"TQM1"
+NUMBERS = pathlib.Path(__file__).with_name("numbers.json")  # the number of every shape and style, so that a correction leaves the other pages as they are
 
 
 def varint(n, out):
@@ -176,10 +177,13 @@ def main(folder, target):
     marks.fix(books)
 
     use = collections.Counter(g[0] for pages in books.values() for p in pages for g in p[2])
-    order = [k for k, _ in sorted(use.items(), key=lambda kv: (-kv[1], kv[0]))]
+    fixed = json.loads(NUMBERS.read_text()) if NUMBERS.exists() else {"shapes": [], "styles": []}
+    known = [bytes.fromhex(k) for k, _ in fixed["shapes"]]
+    order = known + [k for k, _ in sorted(use.items(), key=lambda kv: (-kv[1], kv[0])) if k not in set(known)]
     number = {k: i for i, k in enumerate(order)}
     styles = collections.Counter(g[3:] for pages in books.values() for p in pages for g in p[2])
-    style_order = [s for s, _ in sorted(styles.items(), key=lambda kv: (-kv[1], kv[0]))]
+    known = [(size, tuple(rgb), stroke) for size, rgb, stroke in fixed["styles"]]
+    style_order = known + [s for s, _ in sorted(styles.items(), key=lambda kv: (-kv[1], kv[0])) if s not in known]
     style_number = {s: i for i, s in enumerate(style_order)}
 
     gaps = [collections.Counter() for _ in order]
@@ -189,6 +193,9 @@ def main(folder, target):
                 if a[2] == b[2]:
                     gaps[number[a[0]]][round((b[1] - a[1]) * 100000 / GRID / a[3])] += 1
     advances = [min(g.items(), key=lambda kv: (-kv[1], kv[0]))[0] if g else 0 for g in gaps]
+    advances[:len(fixed["shapes"])] = [a for _, a in fixed["shapes"]]
+    lists = [json.dumps(list(l)) for l in ([k.hex(), a] for k, a in zip(order, advances))], [json.dumps(s) for s in style_order]
+    NUMBERS.write_text('{"shapes": [\n%s\n],\n"styles": [\n%s\n]}\n' % tuple(",\n".join(l) for l in lists))
 
     head = bytearray()
     varint(len(order), head)
