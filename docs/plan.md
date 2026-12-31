@@ -68,6 +68,7 @@ Each stage is built and tested in the web app first. The Android app then follow
 8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps. The layout and the letters will probably follow the owner's favourite mushaf, to be named when stage 7 is done.
    - Needs a checked text for every riwayah; today 13 have none. Text is never made by editing Hafs.
    - Needs a font that covers the marks of every riwayah and that we may include.
+   - The fatha over «أ» should sit a little higher than in the PDFs, as the owner asked in the review.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
    - Every page needs review by someone qualified before release. The printed mushafs stay available beside it.
 

@@ -373,6 +373,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **The others were checked for the same thing:** a script looked beside each correction for a loose mark of the same kind, and the suspects were drawn and looked at. No other case.
 - **A word that could not be found:** the page gave only the Hafs ayah number, 89, where al-Bazzi has 88. Each word now has the page, the line and the ayah number of its own mushaf.
 - **The word in its place:** each correction also shows its line from our mushaf with the line before and after, and the word marked. They are drawn from the mushaf file, not pictures.
+- **The height of the fatha on «أ»:** the owner found it low in 3:73. It is the same in all 1,743 places compared in Ibn Wardan, on a third of the pages, so it stays as printed until our own mushaf has its own font.
 - **Broken letters in the source text:** some marks and letters of the King Fahd words fell back to the phone's own font, because the fonts were older than the text. The fonts now match it.
 - **Send for review:** a button appears once a note is written. It wakes Claude in the chat. The word shows “Being checked” until then, and changes or leaves the list by itself.
 
