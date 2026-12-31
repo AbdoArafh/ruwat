@@ -12,7 +12,7 @@ const count=(n,k)=>{if(!S.ar)return`${n} ${k}${n===1?'':'s'}`;const c=COUNT[k],m
 const onDay=d=>new Intl.DateTimeFormat(S.ar?'ar-EG-u-nu-arab':'en',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(d*864e5);
 // Turning forward from a page that stayed open counts it as read, if it is the next one. Up to two short pages may be passed quickly.
 let sat=0,since=0;
-function seen(){if(S.page!==sat){sat=S.page;since=Date.now()}partShow()}
+function seen(){if(S.page!==sat){sat=S.page;since=Date.now()}past();partShow()}
 function readOn(){const k=khatm();if(k&&!SEL?.play&&Date.now()-since>8000&&lastSeen()>k.read&&S.page<=part(k).read+3)readTo(lastSeen())}
 function readTo(p){const k=part(khatm()),was=k.read>=k.goal;k.read=p;if(p<k.from-1){k.day=0;part(k)}save();partShow();
   if(p>=PG){const{days,times}=k;S.khatm[S.riw]={times:times+1};save();partShow();askBox(t('k_done'),t('k_doneS'),t('close'),t('k_again'),()=>{plan(days,0,times+1);go(1)})}
@@ -45,3 +45,54 @@ function khatmTap(e){const b=e.target.closest('button');if(!b)return false;const
   else if('kstop' in d){askBox(t('k_stopQ'),t('k_stopS'),t('k_back'),t('k_stop'),()=>{S.khatm[S.riw]={times:khatm().times};form=null;save();partShow();rowsOf()});return true}
   else if(d.kr){S.riw=sel=+d.kr;form=null;sheet('');app.classList.remove('ctl');go(Math.min(PG,khatm().read+1));return true}
   else return false;rowsOf();return true}
+
+// ---- places read lately: S.past, newest first ----
+// A page open for eight seconds is remembered. Reading on moves the same entry along, so it is one place, not many.
+let pastT=0;
+function past(){clearTimeout(pastT);const p=S.page,i=S.riw;pastT=setTimeout(()=>{if(document.hidden||S.page!==p||S.riw!==i||mode)return;const a=S.past[0],on=a&&a.riw===i&&Math.abs(a.p-p)<=3;
+  S.past=[{p,riw:i,day:today()},...S.past.filter((x,j)=>!(j===0&&on)&&!(x.riw===i&&Math.abs(x.p-p)<=1))].slice(0,30);save()},8000)}
+
+// ---- notes on ayat: S.notes, by the place of the ayah in the Hafs count, so a note is there in every riwayah ----
+const ayahOf=(b,a)=>{const A=ayatOf(b);let o=A.from[a.s];while(A.all[o].v<=a.v&&A.all[o+1]?.s===a.s)o++;return o};
+const noteAt=()=>{const b=book(),o=selAyah();return S.notes.find(n=>n.s===SEL.s&&ayahOf(b,n)===o)};
+let NOTE=null,noteT=0;
+function noteSheet(){const b=book(),o=selAyah(),n=noteAt();NOTE=n||{s:SEL.s,v:SEL.v,text:'',at:0};
+  $('sNote').innerHTML=head('noteA').replace(t('noteA'),`${t('noteA')} <small>${span(b,o,o)}</small>`)+`<div class="body"><canvas class="na" aria-hidden="true"></canvas><textarea id="noteT" dir="auto" maxlength="20000" aria-label="${t('noteA')}" placeholder="${t('noteHint')}"></textarea><p class="say">${t('noteS')}</p><button class="act no_" id="noteX"${n?'':' hidden'}>${t('noteDel')}</button></div>`;
+  const e=$('noteT');e.value=NOTE.text;e.oninput=()=>{$('noteX').hidden=!e.value.trim();clearTimeout(noteT);noteT=setTimeout(noteKeep,400)};
+  $('noteX').onclick=()=>askBox(t('noteDelQ'),t('noteDelS'),t('k_back'),t('noteDel'),()=>{e.value='';noteKeep();sheet(from)});
+  rowsFrom(b,o,o).then(all=>{const c=document.querySelector('#sNote .na');if(!c||!c.clientWidth)return;const cut=all.rows.length>3,l=cut?{...all,rows:all.rows.slice(0,3)}:all,q=Math.min(3,devicePixelRatio||1),w=Math.round(c.clientWidth*q),h=Math.round(drawRows(null,l,w,0));c.width=w;c.height=h;c.style.height=h/q+'px';drawRows(c.getContext('2d'),l,w,0,S.theme);c.classList.toggle('cut',cut)}).catch(()=>{});
+  if(!n)setTimeout(()=>$('sNote').classList.contains('on')&&e.focus({preventScroll:true}),350)}
+// written while typing; an empty note is removed
+function noteKeep(){clearTimeout(noteT);const e=$('noteT');if(!NOTE||!e)return;const x=e.value.trim(),i=S.notes.findIndex(n=>n.s===NOTE.s&&n.v===NOTE.v);if(x===(S.notes[i]?.text||''))return;
+  if(x){NOTE.text=x;NOTE.at=Date.now();if(i<0)S.notes.push(NOTE);else S.notes[i]=NOTE;S.notes.sort((a,b)=>a.s-b.s||a.v-b.v)}else{S.notes.splice(i,1);NOTE={...NOTE,text:''}}save();glow()}
+addEventListener('pagehide',noteKeep);document.addEventListener('visibilitychange',()=>{if(document.hidden)noteKeep()});
+
+// ---- the tab of what the reader kept: places read lately, notes, ayat, pages ----
+function keptHtml(row){const b=book(),side=S.ar?0:1,when=d=>{const n=today()-d;return n<1?t('p_today'):n<2?t('p_yest'):onDay(d)},h=[];
+  const old=S.past.map((x,i)=>[x,i]).filter(([x])=>!(x.riw===S.riw&&x.p===S.page)).slice(0,5);
+  const put=(k,l)=>{if(l.length)h.push(`<h3 class="kl">${t(k)}</h3>${l.join('')}`)};
+  put('past',old.map(([x,i])=>row(x.p,0,`${t('page')} ${loc(x.p)}`,`${who(x.riw)[0]}${S.ar?'،':','} ${when(x.day)}`,surah(x.p)[side],false).replace('data-p','data-old="'+i+'" data-p')));
+  put('notes',S.notes.map((n,i)=>{const o=ayahOf(b,n);return`<button class="row nt" data-n="${i}" data-p="${pageOf(b,o)}"><span>${span(b,o,o)}<small dir="auto">${escT(n.text)}</small></span></button>`}));
+  put('keptAyat',S.ayat.map((a,i)=>{const o=ayahOf(b,a),p=pageOf(b,o);return row(p,0,`${t('ayah')} ${loc(ayatOf(b).all[o].n)}`,`${t('page')} ${loc(p)}`,INDEX[a.s-1][side],false).replace('data-p','data-a="'+i+'" data-p')}));
+  put('keptPages',S.marks.map(p=>row(p,0,`${t('page')} ${loc(p)}`,S.ar?'الجزء '+ORD[juz(p)-1]:'Juz '+juz(p),surah(p)[side],p===S.page)));
+  return h.join('')||`<p class="say">${t('none')}</p>`}
+function keptOpen(d){if(d.old){const x=S.past[d.old];S.riw=sel=x.riw}go(+d.p);const a=d.a?S.ayat[d.a]:d.n?S.notes[d.n]:null;if(a)pick(startOf(book(),ayahOf(book(),a)))}
+
+// ---- a copy in a file: what the reader made, and the looks. Not what was downloaded. ----
+const LOOKS=['theme','deco','colour','keep','pick','left','ar','alike'],MADE=['marks','ayat','notes','khatm','past'];
+const copyRow=()=>`<div class="set cp"><p>${t('copy')}<small>${t('copyS')}</small></p><button class="act" id="cpOut">${t('copyOut')}</button><button class="act" id="cpIn">${t('copyIn')}</button><input type="file" id="cpFile" accept=".json,application/json" hidden></div>`;
+function copyOut(){const d=new Date,p=n=>String(n).padStart(2,'0'),o={app:'ruwat',version:1,made:d.toISOString()};for(const k of['riw','page',...LOOKS,...MADE])o[k]=S[k];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=`ruwat-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);toast(t('copyDone'))}
+// A file can come from anywhere, so only what has the right form is taken from it.
+function copyRead(x){const d=JSON.parse(x);if(d?.app!=='ruwat'||d.version!==1)throw 0;const int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b,list=(l,f)=>Array.isArray(l)?l.filter(e=>{try{return f(e)}catch{return false}}):[],num_=n=>Number.isFinite(n)&&n>=0;
+  const place=a=>int(a.s,1,114)&&num_(a.v)&&a.v<=INDEX[a.s-1][2],o={marks:list(d.marks,p=>int(p,1,PG)),ayat:list(d.ayat,place).map(({s,v})=>({s,v})),notes:list(d.notes,n=>place(n)&&typeof n.text==='string'&&n.text.trim()&&num_(n.at)).map(({s,v,text,at})=>({s,v,text:text.slice(0,20000),at})),past:list(d.past,x=>int(x.p,1,PG)&&int(x.riw,0,R.length-1)&&int(x.day,0,1e5)).map(({p,riw,day})=>({p,riw,day})),khatm:{}};
+  for(const[i,k]of Object.entries(d.khatm||{})){if(!int(+i,0,R.length-1)||!k)continue;const times=int(k.times,0,1e4)?k.times:0;if(int(k.days,1,1e4)&&int(k.read,0,PG-1)&&['day','end'].every(q=>int(k[q],0,1e5))&&int(k.per,1,PG)&&int(k.from,1,PG)&&int(k.goal,1,PG))o.khatm[i]={days:k.days,read:k.read,times,end:k.end,per:k.per,day:k.day,from:k.from,goal:k.goal};else if(times)o.khatm[i]={times}}
+  o.looks={};if(PAPER[d.theme])o.looks.theme=d.theme;if(d.deco==='none'||Object.hasOwn(DECO,d.deco))o.looks.deco=d.deco;for(const k of LOOKS.slice(2))if(typeof d[k]==='boolean')o.looks[k]=d[k];if(int(d.page,1,PG)&&int(d.riw,0,R.length-1))o.at=[d.page,d.riw];return o}
+// Added to what is here, never in place of it. Of two notes on one ayah the newer stays, and of two khatmahs the one read later.
+function copyMix(o){const same=(a,b)=>a.s===b.s&&a.v===b.v,by=(a,b)=>a.s-b.s||a.v-b.v;S.marks=[...new Set([...S.marks,...o.marks])].sort((a,b)=>a-b);for(const a of o.ayat)if(!S.ayat.some(b=>same(a,b)))S.ayat.push(a);S.ayat.sort(by);
+  for(const n of o.notes){const i=S.notes.findIndex(m=>same(n,m));if(i<0)S.notes.push(n);else if(n.at>S.notes[i].at)S.notes[i]=n}S.notes.sort(by);
+  for(const i in o.khatm){const a=S.khatm[i],b=o.khatm[i],times=Math.max(a?.times||0,b.times),k=!a?.days||b.days&&(b.day>a.day||b.day===a.day&&b.read>a.read)?b.days?b:a||b:a;S.khatm[i]={...k,times}}
+  for(const x of o.past)if(!S.past.some(y=>y.p===x.p&&y.riw===x.riw))S.past.push(x);S.past=S.past.sort((a,b)=>b.day-a.day).slice(0,30);
+  Object.assign(S,o.looks);if('ar' in o.looks)S.picked=true;save();apply();if(o.at){S.riw=sel=o.at[1];go(o.at[0])}setSheet();toast(t('copyBack'))}
+async function copyIn(f){let o;try{if(f.size>2e7)throw 0;o=copyRead(await f.text())}catch{return toast(t('copyBad'))}
+  const n=[[o.notes.length,'notes'],[o.ayat.length,'keptAyat'],[o.marks.length,'keptPages'],[Object.values(o.khatm).filter(k=>k.days).length,'khatms']].map(([n,k])=>`${t(k)}: ${loc(n)}`).join('<br>');askBox(t('copyQ'),`${n}<br><br>${t('copyQS')}`,t('k_back'),t('copyIn'),()=>copyMix(o))}

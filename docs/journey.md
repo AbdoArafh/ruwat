@@ -301,6 +301,19 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Starting a khatmah, today's part, the button on its last page, and two riwayat at once](pictures/khatmah.png)
 
+## 30. Places read lately, notes, and a backup file
+
+- **Places read lately:** a page open for eight seconds is remembered, with its riwayah and day. Reading on moves the same entry along, so an evening of twenty pages is one place in the list, not twenty. The five latest are shown, and thirty are kept.
+- **Notes:** hold an ayah number and tap the pencil. The note is saved while typing, with no save button to forget. It is tied to the place of the ayah, not to its number, because the numbers differ between riwayat: a note written in Hafs is on the same ayah in Warsh.
+- **One tab for all that is kept:** places, notes, ayat and pages are in the bookmarks tab, so there is no fifth tab.
+- **Backup:** the app has no accounts, so clearing the browser would lose everything. Settings can now save one small file and restore it. Recordings and tafsirs are not in it, because they can be downloaded again.
+- **Restoring adds, it never replaces.** Of two notes on one ayah the newer stays, and of two khatmahs the one read later.
+- **A file can come from anywhere,** so each part is checked and only sound parts are taken. The tests include a file that is not a backup, and one with false pages and code hidden in a note.
+- **What went wrong:** hiding the empty number column of these rows squeezed their text into it, because the row is a grid. The tests passed; only the picture showed it.
+- **Tested:** 38 checks in a desktop browser, with small, wide and half-height windows, dark and decorated pages, and both languages. The earlier tests were run again. Not on a real phone.
+
+![The pencil, a note, what is kept, and restoring a backup](pictures/notes.png)
+
 ## Numbers for posts
 
 | | |

@@ -51,7 +51,7 @@ Each stage is built and tested in the web app first. The Android app then follow
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist. Built, with 321 recitations of all the riwayat. To check on a phone: playing with the screen locked.
    - Added: Ash-Shu'ara and An-Naml 1 to 14 in Ruways, read by Sheikh Abdul Fattah Al-Marsafi (died 1409 AH), the first recitation we host ourselves.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
-   - Khatmah: built, one for each riwayah. Next: reading history, then notes, then backup, which must cover all of them.
+   - Built: a khatmah for each riwayah, the places read lately, notes on ayat, and a backup file that covers all of them. Not yet tried on a real phone.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
    - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.
    - First, give every letter shape a fixed number, so that a correction changes only its own page file. Today the numbers follow how often a shape is used, and can swap.
