@@ -61,13 +61,12 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Built: 693 corrections, all approved by the owner and in the app. Mistakes that most mushafs share can remain in the twelve without a digital text, in words that the other eight read differently.
    - This comes before our own layout, which builds on it. The word matches and qiraat notes of 4.5 are reviewed here too.
 
-   **7.5. Text for every riwayah,** so that search covers all twenty. Seven have a published text; thirteen are searched in the Hafs text today.
-   - First look for published texts we may include.
-   - For the rest, start from the closest riwayah that has a text and apply the known differences, from published datasets of the qiraat.
-   - Check the result against the mushaf itself: every printed word is known, so a word whose letters are drawn differently must be a listed difference, and the other way round.
-   - A text made this way is for searching only and says how it was made. Quran text shown in the app still comes only from the mushafs, or from a text approved in stage 7.
-8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps. The layout and the letters will probably follow the owner's favourite mushaf, to be named when stage 7 is done.
-   - Needs a checked text for every riwayah; today 13 have none. Text is never made by editing Hafs.
+   **7.5. Text for every riwayah,** so that search covers all twenty. Seven have a published text, and no open text of the other thirteen was found.
+   - Built: the letters of the thirteen are read from their own mushaf pages, by `mushaf/page_letters.py`. See the [journey](journey.md).
+   - This text is for searching only. Quran text shown in the app still comes only from the mushafs, or from a text approved in stage 7.
+8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps. The layout and the letters will probably follow the owner's favourite mushaf: the first Madinah mushaf of the King Fahd Complex, in the handwriting of Uthman Taha (1405 AH, [scan](https://archive.org/details/mushaf_madinah_tercetak)). The owner loves its letters, layout, care and colours.
+   - The Complex holds the rights, so its letters need a permission or a clear licence before anything of them is used.
+   - Needs a checked text for every riwayah; the texts of stage 7.5 hold letters for searching, not all marks, so 13 still need one. Text is never made by editing Hafs.
    - Needs a font that covers the marks of every riwayah and that we may include.
    - The fatha over «أ» should sit a little higher than in the PDFs, as the owner asked in the review.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.

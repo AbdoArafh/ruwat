@@ -412,6 +412,24 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Four of the corrected words, before and after](pictures/all-693.png)
 
+## 41. Search covers every riwayah
+
+- **The problem:** seven riwayat have a published text. The other thirteen were searched in the text of Hafs, with a notice that said so. «إبراهام» in Hisham found 12 ayat, as a near spelling only.
+- **Looked for first:** an open text of the others, on GitHub and the web. There is none. What exists covers al-Fatihah and the last juz, or lists differences only.
+- **Chosen:** read the letters from the mushaf pages. The plan was to change the nearest text by lists of differences, but the page already says what each riwayah reads. Every letter drawing in our file has a number, 964 in use, and the seven texts show which letters each number draws. The table is `mushaf/shape_letters.json`, and `mushaf/page_letters.py` reads the words with it. Where the letters are those of a published text, that text is used. The result is for searching only and is never shown: every result is still drawn from the mushaf.
+- **What went wrong:**
+  - The first comparison was too loose. It took a small alef over a dotless yaa for a yaa, so 17 of Hisham's 33 «إبراهام» were lost, and so was «مولاها» of Ibn Amir in 2:148. A last ي and ى, and ة and ه, were also counted as the same, which hid places like «لقضى» 10:11, «قضي» 39:42, «تري» 37:102 and «نعمة» 31:20.
+  - A few rare drawings had the wrong letter. The noon of Yaqub's «نقضي» in 20:114 was taken for a yaa. After that, the whole table was drawn and checked by eye.
+- **Checked:**
+  - Qunbul has a King Fahd text that we do not use here. His words, read from his pages, were compared with it: 77,433 words and no difference in letters.
+  - Six of the published riwayat were read from their pages without their own text. The words that came out different, of about 77,430 each: Qalun 51, Warsh 24, Duri 11, Susi 9, Bazzi 1, Shubah 1. Those looked at are mostly other spellings of the same word and words written joined.
+  - The words that differ from Hafs were read through against the known qiraat.
+- **Result:** search and the filter for differences work in all twenty mushafs. Riwayat differ from each other in letters in 685 places. The index grew by 5 KB, to 219 KB. Results from other riwayat now name the readers together, like the word cards: «حمزة، الكسائي، خلف العاشر».
+- **Found on the way:** ten more misprints in the PDFs. In five a letter is wrong or missing, like Hisham and Ibn Dhakwan 2:177 without the و of «والمغرب». In five words of al-Asbahani the small alef is missing. They wait for the owner, and nothing on the pages changed.
+- **Tested** in a desktop browser at phone size, not on a real phone. Typing each difference of each riwayah finds its place.
+
+![Searching for Ibraham in Hisham, before and after](pictures/41-search-every-riwayah.webp)
+
 ## Numbers for posts
 
 | | |
@@ -433,6 +451,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Words matched across the mushafs | about 1.55 million; 111 left out |
 | Words drawn alike in all 20 mushafs | 51,270 of 77,432 |
 | Marks and letters corrected in stage 7 | 693 |
+| Riwayat that search covers | all, from 7 published texts and 13 read from the pages |
 | Recitations | 321, of which 314 can be followed ayah by ayah |
 
 ## What is not proven yet

@@ -32,7 +32,7 @@ function places(name,q,level,near){const p=alike(LEVEL[level](q.core)).replace(/
 // the last word of every ayah of a mushaf, counted in Hafs words
 function endsOf(b){return IX2.ends[b]??=(()=>{const{ayah,mushaf,inner}=IX2,first=[];let n=0;for(const x of INDEX){first.push(n);n+=x[2]}return ayatOf(b).all.map(({s,v})=>{const n=Math.ceil(v),a=first[s-1]+n-1;return n===v?(ayah[a+1]??mushaf.length)-1:ayah[a]+inner[s+':'+n][+(v-n+1).toFixed(3)]})})()}
 const ayahOfWord=(b,w)=>{const e=endsOf(b);let x=0,y=e.length-1;while(x<y){const m=x+y>>1;e[m]>=w?y=m:x=m+1}return x};
-const textName=i=>RIWAYAT[i].text||'hafs';
+const textName=i=>RIWAYAT[i].text;
 const unlike=(a,b,w)=>{const x=IX2.own[a]?.get(w),y=IX2.own[b]?.get(w);return(x&&x[0]+x[1])!==(y&&y[0]+y[1])};
 const differing=(a,b)=>[...new Set([...(IX2.own[a]?.keys()||[]),...(IX2.own[b]?.keys()||[])])].filter(w=>unlike(a,b,w)).sort((x,y)=>x-y);
 
@@ -54,7 +54,9 @@ function answer(){const F=FIND,b=book(),mine=textName(S.riw),q=typed(F.q),A=ayat
   // a space that hides results, often added by the keyboard, is always pointed out
   if(!F.place&&(q.start||q.end)&&level===1){const wide=new Set(places(mine,{...q,start:false,end:false},1).filter(fits).map(([x,y])=>ay(x)+','+ay(y)));if(wide.size>res.mine.length&&!F.scope)res.all=wide.size}
   return res}
-const TEXTS=R.map((_,i)=>({...RIWAYAT[i],i})).filter(r=>r.text);
+// one for each text: Ishaq and Idris have the same mushaf
+const TEXTS=R.map((_,i)=>({...RIWAYAT[i],i})).filter((r,i,l)=>l.findIndex(x=>x.text===r.text)===i),withText=x=>R.map((_,i)=>i).filter(i=>textName(i)===x);
+const textWho=r=>withText(r.text).map(i=>S.ar?AR(i):RIWAYAT[i].en+(RIWAYAT.filter(x=>x.en===RIWAYAT[i].en).length>1?` (${RIWAYAT[i].enFrom})`:'')).join(S.ar?' و':' & ');
 
 // surahs, ayat and pages that the typed text names
 const article=/^(al|ar|as|at|an|ad|az|ash|adh|ath|aal)[- ](?=.)/;
@@ -89,8 +91,7 @@ function run(){const F=FIND,box=$('found');if(!box)return;$('qX').hidden=!F.q;fo
   RES=IX2&&answer();scopes();
   const row=(x,i)=>x.p?`<button class="row" data-n="${i}"><b class="no"></b><span>${t('page')} ${loc(x.p)}</span><i></i></button>`:`<button class="row" data-n="${i}"><b class="no" style="font-weight:400">${S.ar?'\u06dd'+num(x.s):x.s}</b><span>${S.ar?`<i class="ar">${INDEX[x.s-1][0]}</i>`:INDEX[x.s-1][1]}</span><i class="ref">${x.a?`${t('ayah')} ${loc(x.a)}`:`${t('page')} ${loc(INDEX[x.s-1][3])}`}</i></button>`;
   F.names=names;h+=names.map(row).join('');
-  if(RES){const a=RES.mine.length,o=RES.others.length;if(!RIWAYAT[S.riw].text)h+=`<p class="say">${said('noText',who(S.riw)[0])}</p>`;
-    F.tab=F.pickT??(o&&!a?1:o?F.tab:0);
+  if(RES){const a=RES.mine.length,o=RES.others.length;F.tab=F.pickT??(o&&!a?1:o?F.tab:0);
     h+=o?`<div class="two" role="tablist"><button role="tab" data-t="0" aria-selected="${!F.tab}">${who(S.riw)[0]}<small>${loc(a)}</small></button><button role="tab" data-t="1" aria-selected="${!!F.tab}">${t('others')}<small>${loc(o)}</small></button></div>`:a?`<p class="say">${ayatN(a)}${RES.loose?` ${t('loose')}`:''}</p>`:F.q.trim()||F.differs?names.length&&!a?'':`<p class="say">${t('nothing')}</p>`:'';
     if(RES.all&&!F.tab)h+=`<p class="say hint">${said('edges',loc(a),loc(RES.all))} <button data-all>${t('showAll')}</button></p>`;
     if(RES.more&&!F.tab)h+=`<p class="say hint">${t('similar')}: ${loc(RES.more)} <button data-wide>${t('showAll')}</button></p>`;
@@ -101,11 +102,11 @@ function run(){const F=FIND,box=$('found');if(!box)return;$('qX').hidden=!F.q;fo
   F.last=IX2&&[F_(),IX2].join();box.innerHTML=h+'<div id="hits"></div>';box.scrollTop=0;
   drawer=new IntersectionObserver(l=>l.forEach(x=>{const c=x.target;c.near=x.isIntersecting;if(c.near)drawRow(c);else if(c.dataset.ok){c.width=0;c.dataset.ok=''}}),{root:box,rootMargin:'600px'});more()}
 function scopes(){const F=FIND,opt=(v,l)=>`<option value="${v}" ${v===F.scope?'selected':''}>${l}</option>`,per=RES?.per||{},some=RES&&F.q.trim();$('fScope').innerHTML=opt('',t('allMushaf'))+`<optgroup label="${t('surahs')}">${INDEX.map((x,i)=>!some||per[i+1]||F.scope==='s'+(i+1)?opt('s'+(i+1),(S.ar?plainName(x[0]):x[1])+(some&&per[i+1]?` (${loc(per[i+1])})`:'')):'').join('')}</optgroup><optgroup label="${t('juz')}">${JUZ.map((_,i)=>opt('j'+(i+1),S.ar?'الجزء '+ORD[i]:'Juz '+(i+1))).join('')}</optgroup>`;
-  const mine=textName(S.riw);if(F.differs===mine)F.differs='';$('fDiffers').innerHTML=`<option value="">${t('differs')}</option>`+TEXTS.filter(r=>r.text!==mine).map(r=>`<option value="${r.text}" ${F.differs===r.text?'selected':''}>${said('differsFrom',S.ar?r.ar:r.en)}</option>`).join('');$('fDiffers').parentNode.classList.toggle('on',!!F.differs)}
+  const mine=textName(S.riw);if(F.differs===mine)F.differs='';$('fDiffers').innerHTML=`<option value="">${t('differs')}</option>`+TEXTS.filter(r=>r.text!==mine).map(r=>`<option value="${r.text}" ${F.differs===r.text?'selected':''}>${said('differsFrom',textWho(r).replace(/^أبو /,'أبي '))}</option>`).join('');$('fDiffers').parentNode.classList.toggle('on',!!F.differs)}
 const plainName=s=>s.replace(/[\u064b-\u0652]/g,'');
 function more(){const box=$('found'),F=FIND,hits=$('hits');if(!hits||F.shown>=F.hits.length||hits.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom+900)return;const to=Math.min(F.hits.length,F.shown+15);let h='';
   for(let i=F.shown;i<to;i++){const x=F.hits[i];
-    if(F.tab){const r=x.r[0],b=r.book,o=ayahOfWord(b,x.x),e=ayahOfWord(b,x.y);h+=`<div class="res"><button data-i="${i}" data-riw="${r.i}"><span class="h">${head_(b,o,e)}<small>${x.r.map(r=>S.ar?r.ar:r.en).join(S.ar?'، ':', ')}</small></span><canvas data-d="${b},${o},${e}"></canvas></button><button data-i="${i}"><span class="h">${head_(book(),x.o,x.e)}<small>${said('yours',who(S.riw)[0])}</small></span><canvas data-d="${book()},${x.o},${x.e}"></canvas></button></div>`}
+    if(F.tab){const r=x.r[0],b=r.book,o=ayahOfWord(b,x.x),e=ayahOfWord(b,x.y);h+=`<div class="res"><button data-i="${i}" data-riw="${r.i}"><span class="h">${head_(b,o,e)}<small lang="ar" dir="rtl">${together(x.r.flatMap(r=>withText(r.text)))}</small></span><canvas data-d="${b},${o},${e}"></canvas></button><button data-i="${i}"><span class="h">${head_(book(),x.o,x.e)}<small>${said('yours',who(S.riw)[0])}</small></span><canvas data-d="${book()},${x.o},${x.e}"></canvas></button></div>`}
     else h+=`<div class="res"><button data-i="${i}"><span class="h">${head_(book(),x.o,x.e)}</span><canvas data-d="${book()},${x.o},${x.e}"></canvas></button></div>`}
   const from=hits.childElementCount;hits.insertAdjacentHTML('beforeend',h);F.shown=to;[...hits.children].slice(from).forEach(e=>e.querySelectorAll('canvas').forEach(c=>drawer.observe(c)));more()}
 const head_=(b,o,e)=>`<b class="${S.ar?'ar':''}">${span(b,o,e)}</b>`;
