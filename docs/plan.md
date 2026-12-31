@@ -52,6 +52,9 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Added: Ash-Shu'ara and An-Naml 1 to 14 in Ruways, read by Sheikh Abdul Fattah Al-Marsafi (died 1409 AH), the first recitation we host ourselves.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
    - Built: a khatmah for each riwayah, the places read lately, notes on ayat, and a backup file that covers all of them. Not yet tried on a real phone.
+   **6.5. Keep going with the khatmah:** rewards and active reminders. The design is not decided yet.
+   - Reminders: a web app cannot send them on time without a server. The Android app can, offline. For the web, a repeating event for the phone's own calendar is an option.
+   - Rewards: to be chosen with the owner.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
    - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.
    - First, give every letter shape a fixed number, so that a correction changes only its own page file. Today the numbers follow how often a shape is used, and can swap.
