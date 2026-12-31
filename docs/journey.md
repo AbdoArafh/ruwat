@@ -360,6 +360,12 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
   - The list never seemed to end. Approved words now leave it, and a bar shows how many are left.
 - **Not affected:** these were mistakes in the review page only. The mushafs and the corrections stayed the same.
 
+## 36. Every mistake of the PDFs in one list
+
+- **The owner asked** for everything wrong in the original PDFs to be written down in detail.
+- **The list:** [838 places](pdf-mistakes.md), mushaf by mushaf, with the page, the line, the word, what is wrong and how we know. It also has what looked wrong but was right.
+- **Kept in step:** `mushaf/mistakes.py` writes it from the lists the converter uses.
+
 ## Numbers for posts
 
 | | |
