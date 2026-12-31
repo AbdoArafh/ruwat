@@ -192,7 +192,7 @@ def ways():
 
     # Places where the source files the readings under a wrong word or names wrong narrators. The dots of the mushafs and the notes
     # of the Tafsir Center both contradict it. They are left out, not corrected.
-    wrong = {(2, 34, 1), (3, 81, 4), (3, 93, 3), (3, 187, 2), (3, 187, 3), (4, 165, 1), (5, 48, 4), (23, 69, 1), (30, 9, 2), (59, 8, 2)}  # surah, ayah, place in its list
+    wrong = {(2, 34, 1), (3, 81, 4), (3, 93, 3), (3, 187, 2), (4, 165, 1), (5, 48, 4), (23, 69, 1), (27, 43, 1), (30, 9, 2), (59, 8, 2)}  # surah, ayah, place in its list
     source, left = json.loads(gzip.open(sys.argv[4]).read()), set()
     got = {k: "" for k in AYAT}
     for x in source["data"]:
