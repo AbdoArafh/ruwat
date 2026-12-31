@@ -64,8 +64,13 @@ function noteSheet(){const b=book(),o=selAyah(),n=noteAt();NOTE=n||{s:SEL.s,v:SE
   if(!n)setTimeout(()=>$('sNote').classList.contains('on')&&e.focus({preventScroll:true}),350)}
 // written while typing; an empty note is removed
 function noteKeep(){clearTimeout(noteT);const e=$('noteT');if(!NOTE||!e)return;const x=e.value.trim(),i=S.notes.findIndex(n=>n.s===NOTE.s&&n.v===NOTE.v);if(x===(S.notes[i]?.text||''))return;
-  if(x){NOTE.text=x;NOTE.at=Date.now();if(i<0)S.notes.push(NOTE);else S.notes[i]=NOTE;S.notes.sort((a,b)=>a.s-b.s||a.v-b.v)}else{S.notes.splice(i,1);NOTE={...NOTE,text:''}}save();glow()}
+  if(x){NOTE.text=x;NOTE.at=Date.now();if(i<0)S.notes.push(NOTE);else S.notes[i]=NOTE;S.notes.sort((a,b)=>a.s-b.s||a.v-b.v)}else{S.notes.splice(i,1);NOTE={...NOTE,text:''}}save();slots.forEach(keptOn);glow()}
 addEventListener('pagehide',noteKeep);document.addEventListener('visibilitychange',()=>{if(document.hidden)noteKeep()});
+
+// On the page a saved ayah is highlighted, and one with a note is underlined. Both lie behind the letters, so they can never cover one.
+function keptOn(c){let sv='',nt='';if(AYAT&&c.geo&&S.ayat.length+S.notes.length)for(const g of c.geo){const has=l=>new Set(l.map(a=>ayahOf(g.book,a))),a=has(S.ayat),n=has(S.notes);
+  for(const{o,parts}of ayatOn(g).list)for(const q of parts){const[l,r,t,b]=a.has(o)||n.has(o)?boxOf(g,q):[];if(a.has(o))sv+=`M${l} ${t}H${r}V${b}H${l}Z`;if(n.has(o))nt+=`M${l} ${(b-2).toFixed(1)}H${r}`}}
+  c.k.innerHTML=(sv&&`<path class="sv" d="${sv}"/>`)+(nt&&`<path class="nt" d="${nt}"/>`)}
 
 // ---- the tab of what the reader kept: places read lately, notes, ayat, pages ----
 function keptHtml(row){const b=book(),side=S.ar?0:1,when=d=>{const n=today()-d;return n<1?t('p_today'):n<2?t('p_yest'):onDay(d)},h=[];
@@ -93,6 +98,6 @@ function copyMix(o){const same=(a,b)=>a.s===b.s&&a.v===b.v,by=(a,b)=>a.s-b.s||a.
   for(const n of o.notes){const i=S.notes.findIndex(m=>same(n,m));if(i<0)S.notes.push(n);else if(n.at>S.notes[i].at)S.notes[i]=n}S.notes.sort(by);
   for(const i in o.khatm){const a=S.khatm[i],b=o.khatm[i],times=Math.max(a?.times||0,b.times),k=!a?.days||b.days&&(b.day>a.day||b.day===a.day&&b.read>a.read)?b.days?b:a||b:a;S.khatm[i]={...k,times}}
   for(const x of o.past)if(!S.past.some(y=>y.p===x.p&&y.riw===x.riw))S.past.push(x);S.past=S.past.sort((a,b)=>b.day-a.day).slice(0,30);
-  Object.assign(S,o.looks);if('ar' in o.looks)S.picked=true;save();apply();if(o.at){S.riw=sel=o.at[1];go(o.at[0])}setSheet();toast(t('copyBack'))}
+  Object.assign(S,o.looks);if('ar' in o.looks)S.picked=true;save();apply();slots.forEach(keptOn);if(o.at){S.riw=sel=o.at[1];go(o.at[0])}setSheet();toast(t('copyBack'))}
 async function copyIn(f){let o;try{if(f.size>2e7)throw 0;o=copyRead(await f.text())}catch{return toast(t('copyBad'))}
   const n=[[o.notes.length,'notes'],[o.ayat.length,'keptAyat'],[o.marks.length,'keptPages'],[Object.values(o.khatm).filter(k=>k.days).length,'khatms']].map(([n,k])=>`${t(k)}: ${loc(n)}`).join('<br>');askBox(t('copyQ'),`${n}<br><br>${t('copyQS')}`,t('k_back'),t('copyIn'),()=>copyMix(o))}

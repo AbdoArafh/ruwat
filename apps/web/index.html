@@ -31,6 +31,8 @@ svg{fill:currentColor;pointer-events:none;display:block}
 .slot::before,.slot::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:1px;background:var(--line)}.slot::before{left:-1px}.slot::after{right:-1px}
 .wait canvas{opacity:0}
 /* the chosen ayah, coloured behind the letters */
+.qr.not p{color:var(--soft)}
+.kept{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform-origin:0 0}.kept .sv{fill:#f2b632;fill-opacity:.24}.sepia .kept .sv{fill-opacity:.34}.dark .kept .sv,.black .kept .sv{fill-opacity:.2}.kept .nt{fill:none;stroke:var(--lapis);stroke-width:1.2;stroke-opacity:.6}
 .glow{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform-origin:0 0;fill:color-mix(in srgb,var(--lapis) 15%,#0000);opacity:0;transition:opacity .16s}.glow.on{opacity:1}.glow.glide path{transition:d .34s var(--glide)}.dark .glow,.black .glow{fill:color-mix(in srgb,var(--lapis) 24%,#0000)}
 /* its pop-up */
 #ay{position:absolute;z-index:3;display:flex;padding:0 4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #0000001f;opacity:0;transform:scale(.7);visibility:hidden;transition:opacity .1s,transform .1s,visibility .1s}#ay.on{opacity:1;transform:none;visibility:visible;transition:opacity .12s,transform .35s var(--spring),visibility 0s}#ay.mv{transition:left .32s var(--glide),top .32s var(--glide),opacity .12s,transform .35s var(--spring),visibility 0s}.word #ayNote,.word #ayKeep,.word #ayShare,#ay.word #ayNote,#ay.word #ayKeep,#ay.word #ayShare,.word #rdKeep,.word #rdShare{display:none}.open #ay,.reading #ay{opacity:0;visibility:hidden}#ay button:active{color:var(--lapis)}

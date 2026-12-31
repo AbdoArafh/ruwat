@@ -225,7 +225,8 @@
     "copyBad": "This is not a Ruwat backup",
     "copyQ": "Restore this backup?",
     "copyQS": "It is added to what is on this device, and nothing here is deleted. Its settings are applied.",
-    "copyBack": "The backup is restored"
+    "copyBack": "The backup is restored",
+    "notHere": "No recording of this place"
   },
   "ar": {
     "index": "الفهرس",
@@ -454,6 +455,7 @@
     "copyBad": "هذا ليس ملف نسخة من رواة",
     "copyQ": "استعادة هذه النسخة؟",
     "copyQS": "تُضاف إلى ما على هذا الجهاز ولا تحذف منه شيئًا. وتُطبق إعداداتها.",
-    "copyBack": "استُعيدت النسخة"
+    "copyBack": "استُعيدت النسخة",
+    "notHere": "ليس لديه تلاوة لهذا الموضع"
   }
 }

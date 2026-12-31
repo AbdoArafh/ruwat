@@ -314,6 +314,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The pencil, a note, what is kept, and restoring a backup](pictures/notes.png)
 
+## 31. Seeing what is kept on the page
+
+- **Problem:** the owner saved an ayah and wrote a note, and the page looked the same as before. Only the pop-up knew.
+- **Tried and dropped:** a small ribbon and pencil under the ayah number. They were clear but looked old. Then the frame of the number, filled for a saved ayah and ringed for a note. It was quiet, but its meaning had to be learned.
+- **Chosen, the owner's idea:** as in a printed book. A saved ayah is highlighted, one with a note is underlined, and an ayah can have both. The highlight is amber, because blue already means a chosen ayah or the one being recited. Both lie behind the letters, so nothing covers them.
+- **A reciter who has no recording of an ayah:** pressing play only showed an error. Now the list of reciters opens for that ayah, with those who have it first, and the chosen one is started from there.
+- **Tested:** 21 new checks, with six riwayat, two pages side by side, zoom and page 1, and the earlier tests again. Not on a real phone.
+
+![Saved ayat highlighted, ayat with notes underlined, and the list of reciters](pictures/kept-ayat.png)
+
 ## Numbers for posts
 
 | | |
