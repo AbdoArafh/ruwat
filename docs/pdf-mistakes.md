@@ -1,13 +1,13 @@
 # Mistakes in the PDF mushafs
 
-The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 903 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
+The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 906 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
 
 | Kind | Places | In the app | List |
 |---|---|---|---|
 | Misprinted ayah numbers | 190 | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | 23 | corrected | `mushaf/marks.json` |
 | Marks and letters found in stage 7 | 113 | corrected | `mushaf/letters.json` |
-| Marks and letters found in stage 7 | 577 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
+| Marks and letters found in stage 7 | 580 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
 
 ## How to read the lists
 
@@ -34,13 +34,13 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | [Shubah, شعبة](#shubah-9) | 0 | 2 | 14 | 16 |
 | [Hafs, حفص](#hafs-10) | 0 | 1 | 10 | 11 |
 | [Khalaf, خلف](#khalaf-11) | 0 | 2 | 16 | 18 |
-| [Khallad, خلاد](#khallad-12) | 0 | 4 | 23 | 27 |
+| [Khallad, خلاد](#khallad-12) | 0 | 4 | 24 | 28 |
 | [Abu al-Harith, أبو الحارث](#abu-al-harith-13) | 0 | 0 | 19 | 19 |
 | [Al-Duri (from Al-Kisai), الدوري](#al-duri-from-al-kisai-14) | 0 | 1 | 13 | 14 |
 | [Ibn Wardan, ابن وردان](#ibn-wardan-15) | 28 | 1 | 66 | 95 |
 | [Ibn Jammaz, ابن جماز](#ibn-jammaz-16) | 28 | 1 | 66 | 95 |
-| [Ruways, رويس](#ruways-17) | 9 | 2 | 15 | 26 |
-| [Rawh, روح](#rawh-18) | 8 | 2 | 21 | 31 |
+| [Ruways, رويس](#ruways-17) | 9 | 2 | 16 | 27 |
+| [Rawh, روح](#rawh-18) | 8 | 2 | 22 | 32 |
 | [Ishaq and Idris, إسحاق وإدريس](#ishaq-and-idris-19) | 0 | 0 | 14 | 14 |
 
 ## Qalun 1
@@ -893,6 +893,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
+| 15 | 10 | 2:98 | 8 وميكال | The ya is drawn with the wrong letter shape, so it joins badly | King Fahd text of another riwayah |
 | 155 | 14 | 7:43 | 25 جاءت | Missing imala dot on ج | printed mushaf, page 155 |
 | 179 | 6 | 8:19 | 21 وأن | Missing fatha on و | printed mushaf, page 179 |
 | 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
@@ -900,7 +901,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 205 | 15 | 9:117 | 26 رءوف | Missing fatha on ر | printed mushaf, page 205 |
 | 214 | 14 | 10:52 | 8 هل | Extra sukun on ل | printed mushaf, page 214 |
 | 249 | 10 | 13:4 | 16 ونفضل | Missing fatha on و | printed mushaf, page 249 |
-| 278 | 5 | 16:96 | 8 ولنجزين | Missing fatha on ل | printed mushaf, page 278 |
+| 278 | 5 | 16:96 | 8 ولنجزين | Missing fatha on ل, and the ya is drawn with the wrong letter shape | printed mushaf, page 278 |
 | 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 404 | 12 | 30:4 | 1 في | Missing kasra on ف | printed mushaf, page 404 |
@@ -1255,6 +1256,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
+| 125 | 12 | 5:110 (Hafs 107) | 14 الأوليان | The ya is drawn with the wrong letter shape, so it joins badly | King Fahd text of another riwayah |
 | 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 225 | 5 | 11:31 | 10 ولا | Missing fatha on و | printed mushaf, page 225 |
 | 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
@@ -1305,6 +1307,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
 | 120 | 10 | 5:78 (Hafs 75) | 9 من | Two words in the wrong order (written من قبله) | printed mushaf, page 120 |
+| 125 | 12 | 5:110 (Hafs 107) | 14 الأوليان | The ya is drawn with the wrong letter shape, so it joins badly | King Fahd text of another riwayah |
 | 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 225 | 5 | 11:31 | 10 ولا | Missing fatha on و | printed mushaf, page 225 |
 | 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
