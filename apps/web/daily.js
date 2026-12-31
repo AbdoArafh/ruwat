@@ -67,9 +67,10 @@ function noteKeep(){clearTimeout(noteT);const e=$('noteT');if(!NOTE||!e)return;c
   if(x){NOTE.text=x;NOTE.at=Date.now();if(i<0)S.notes.push(NOTE);else S.notes[i]=NOTE;S.notes.sort((a,b)=>a.s-b.s||a.v-b.v)}else{S.notes.splice(i,1);NOTE={...NOTE,text:''}}save();slots.forEach(keptOn);glow()}
 addEventListener('pagehide',noteKeep);document.addEventListener('visibilitychange',()=>{if(document.hidden)noteKeep()});
 
-// On the page a saved ayah is highlighted, and one with a note is underlined. Both lie behind the letters, so they can never cover one.
+// On the page a saved ayah is highlighted, and one with a note has a wavy line under it. Both lie behind the letters, so they can never cover one.
+const wave=(l,r,y)=>{const n=Math.max(2,Math.round((r-l)/3.5)),w=(r-l)/n;return`M${l} ${y.toFixed(1)}q${(w/2).toFixed(2)} -2.6 ${w.toFixed(2)} 0`+`t${w.toFixed(2)} 0`.repeat(n-1)};
 function keptOn(c){let sv='',nt='';if(AYAT&&c.geo&&S.ayat.length+S.notes.length)for(const g of c.geo){const has=l=>new Set(l.map(a=>ayahOf(g.book,a))),a=has(S.ayat),n=has(S.notes);
-  for(const{o,parts}of ayatOn(g).list)for(const q of parts){const[l,r,t,b]=a.has(o)||n.has(o)?boxOf(g,q):[];if(a.has(o))sv+=`M${l} ${t}H${r}V${b}H${l}Z`;if(n.has(o))nt+=`M${l} ${(b-2).toFixed(1)}H${r}`}}
+  for(const{o,parts}of ayatOn(g).list)for(const q of parts){const[l,r,t,b]=a.has(o)||n.has(o)?boxOf(g,q):[];if(a.has(o))sv+=`M${l} ${t}H${r}V${b}H${l}Z`;if(n.has(o))nt+=wave(+l,+r,b-2.5)}}
   c.k.innerHTML=(sv&&`<path class="sv" d="${sv}"/>`)+(nt&&`<path class="nt" d="${nt}"/>`)}
 
 // ---- the tab of what the reader kept: places read lately, notes, ayat, pages ----
