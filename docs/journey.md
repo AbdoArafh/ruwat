@@ -396,6 +396,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **A second search:** the 8 mushafs that have a King Fahd text were compared with it word by word, whatever the other mushafs print. Every doubtful place was looked at. The same words were then checked in the other 12.
 - **67 more corrections,** in 12 words: the fatha of that hamza in 8:23, 17:75 and 17:100, an extra fatha in 33:67 in Hafs and four others, 12 extra maddas, and three single marks. A madda like those 12 is printed once in Qalun and left out in 558 other places.
 - **Still open:** mistakes shared by most mushafs can remain in words that only the other 12 read differently, because there is no text of theirs to compare with.
+- **Al-Duri is بالقصر:** the owner noticed a madda proposed in 6:113 of al-Duri from Abu Amr. The King Fahd text prints his riwayah with the longer madd, and ours has the short one. Four waiting corrections had taken that madda; now they add only the small alef. None of them was in the app.
 - **Now:** 574 corrections wait for approval.
 
 ## Numbers for posts

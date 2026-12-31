@@ -577,7 +577,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 138 | 15 | 6:90 | 8 لا | Missing shadda on لا | King Fahd text |
 | 138 | 15 | 6:90 | 15 ذكرى | Printed taqlil circle on ر; should be imala dot on ر | King Fahd text |
 | 139 | 12 | 6:94 | 2 جئتمونا | Printed fatha on ج; should be kasra on ج | King Fahd text |
-| 142 | 6 | 6:113 | 1 ولتصغى | Missing small alef on ي and madda on ي | King Fahd text |
+| 142 | 6 | 6:113 | 1 ولتصغى | Missing small alef on ي. The King Fahd text also has a madda, left out because this mushaf is بالقصر | King Fahd text |
 | 145 | 8 | 6:135 | 14 الدار | Missing shadda on د | King Fahd text |
 | 146 | 2 | 6:138 | 14 ظهورها | Printed fatha on ظ; should be damma on ظ | King Fahd text |
 | 174 | 11 | 7:185 (Hafs 186) | 7 ويذرهم | Missing fatha on و | King Fahd text |
@@ -589,8 +589,8 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 236 | 12 | 12:12 | 4 يرتع | Missing shadda on ن | King Fahd text |
 | 261 | 11 | 14:47 (Hafs 48) | 10 القهار | Missing imala dot on ه | King Fahd text |
 | 263 | 11 | 15:27 | 6 نار | Missing imala dot on ا | King Fahd text |
-| 267 | 8 | 16:1 | 1 أتى | Missing small alef on ي and madda on ي | King Fahd text |
-| 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي and madda on ي | King Fahd text |
+| 267 | 8 | 16:1 | 1 أتى | Missing small alef on ي. The King Fahd text also has a madda, left out because this mushaf is بالقصر | King Fahd text |
+| 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي. The King Fahd text also has a madda, left out because this mushaf is بالقصر | King Fahd text |
 | 280 | 15 | 16:118 | 9 قبل | Missing damma on ل | King Fahd text |
 | 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
 | 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text |
@@ -602,7 +602,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 359 | 8 | 24:64 | 1 ألا | Missing fatha on ا | King Fahd text |
 | 403 | 1 | 29:52 (Hafs 53) | 3 ولولا | Missing sukun on و | King Fahd text |
 | 411 | 6 | 31:5 (Hafs 6) | 14 هزوا | Missing damma on ز | King Fahd text |
-| 416 | 1 | 32:11 (Hafs 12) | 2 ترى | Missing small alef on ي and madda on ي | King Fahd text |
+| 416 | 1 | 32:11 (Hafs 12) | 2 ترى | Missing small alef on ي. The King Fahd text also has a madda, left out because this mushaf is بالقصر | King Fahd text |
 | 421 | 10 | 33:28 | 1 ياأيها | Extra madda on ي | King Fahd text |
 | 434 | 6 | 34:54 | 1 وحيل | Missing fatha on ل | King Fahd text |
 | 443 | 1 | 36:40 (Hafs 41) | 5 ذريتهم | Missing shadda on ي | King Fahd text |
