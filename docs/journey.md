@@ -474,6 +474,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Three lines of page 14, before and after](pictures/45-filling-lines.png)
 
+## 46. A ك for every line
+
+- **The owner's remark:** in the original every letter has many shapes, one for each case, while our ك only repeats.
+- **Counted by eye on pages 8 to 15:** the calligrapher widens 30 of 131 ك, each to its own width. We widened 59, nearly all to the same width.
+- **Why:** the finished font file has one width for the body of the wide ك. In the font's source it can be changed, so our script now does the same: the head stays as it is, and the long strokes under it grow or shrink.
+- **Now:** 32 are wide, in 19 widths. Only a loose line gets one, and it takes the width that the line needs. It can also come before ا and ل, as in «كلوا», which was blocked before.
+- **Other letters:** the 14 letters with the most shapes have 195 in the font. These eight pages use 118 of them, chosen by the letters around them.
+- **Checked:** no words touch, and nothing moves between Hafs and Shubah but the 8 words that differ. Not tried on a real phone.
+
 ## Numbers for posts
 
 | | |

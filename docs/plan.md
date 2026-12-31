@@ -73,7 +73,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Tried on pages 8 to 15 in Hafs and Shubah with `mushaf/own_page.py`: every word has one fixed place for all riwayat, wide enough for the widest form.
    - Lines are filled as in the favourite mushaf: long last letters, the wide ك, then many small steps, following the rules of the font.
    - Letters that differ keep the colours of the present mushafs: magenta, and blue for a letter merged into the next one.
-   - Next: more variants of the letters, and riwayat whose words or ayat are divided otherwise.
+   - Next: more variants, letter by letter, as was done for the ك: count what the calligrapher does, describe it in words, use what the font has, and draw only what is missing. Then riwayat whose words or ayat are divided otherwise.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
    - Every page needs review by someone qualified before release. The printed mushafs stay available beside it.
 

@@ -15,13 +15,16 @@ font = hb.Font(hb.Face(hb.Blob.from_file_path(font_file)))
 EM = font.face.upem
 CIRCLE = font.get_nominal_glyph(0x25CC)   # drawn under a mark that finds no letter
 WIDTH = 15.6 * EM   # a line, in sizes of the letters
+KAF_FROM = 0.42 * EM   # a line this loose gets a wide kaf
 CLEAR = 0.05 * EM   # the least distance between the ink of two words
 WISH = 0.095 * EM   # the space between two words: letters are made longer while it is more than this
 # Which letters may be longer follows the rules of the font itself (table justdfa in its features.fea): a join grows on both its letters.
 LAST = {**dict.fromkeys("بتثكن", 4), **dict.fromkeys("ىصضسشفقيئ", 2)}   # last letters with a long form, and how long
 NEXT = "ئبتثنيجحخسشصضطظعغفقكلمهـ"   # letters that join the one after them
 RIGHT = "بتثنيئجحخسشصضطظعغفقمه"   # letters whose join may grow
+KAF_LESS, KAF_MORE, KAF_STEP = int(0.24 * EM), int(0.5 * EM), int(0.02 * EM)   # how much narrower and wider the body of the wide kaf may be
 MARK = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06dc\u06df-\u06e8\u06ea-\u06ed\u08c9-\u08ff]")
+WIDE = re.compile(r"kaf\.(init|medi)(\.beforelam)?\.ii")
 SUKUN = "headkhah"   # its name in the font
 CROWDED = "\u0670\u0653\u0640\u0654"
 shapes, number = [], {}
@@ -82,6 +85,25 @@ def edge(glyphs, left):
     return out
 
 
+def wide_kaf(glyph, more):
+    """The wide kaf with a body that is `more` wider or narrower. Its head stays as it is and only the long strokes under it grow, as
+    in the font's own source (kaf.init.ii, third parameter), whose finished files hold one width only."""
+    key = (glyph, more)
+    if key not in number:
+        path = shapes[outline(glyph)]
+        a, b = 0.55 * EM, 1.10 * EM
+
+        def move(m):
+            v = [float(n) for n in m.group(2).split()]
+            for q in range(0, len(v), 2):
+                v[q] += more * min(1, max(0, (v[q] - a) / (b - a)))
+            return m.group(1) + " ".join(f"{n:.0f}" for n in v)
+
+        number[key] = len(shapes)
+        shapes.append(re.sub("([MLQC])([^MLQCZ]*)", move, path))
+    return number[key]
+
+
 def shape(text, stretch=(), colour={}):
     """(width, [[shape, x, y] or [shape, x, y, colour]]).
 
@@ -94,9 +116,12 @@ def shape(text, stretch=(), colour={}):
     if CROWDED in text:
         at = text.index(CROWDED) + 2
         stretch = tuple(stretch) + ((at, at + 1, "cv01", 3),)
+    body = {a: value for a, _, name, value in stretch if name == "body"}
     for a, b, name, value in stretch:
-        features.setdefault(name, []).append((a, b, value))
+        if name != "body":
+            features.setdefault(name, []).append((a, b, value))
     hb.shape(font, buf, features)
+    wider = {}
     x, out, tints = 0, [], []
     for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
         if info.codepoint == 0:
@@ -105,6 +130,9 @@ def shape(text, stretch=(), colour={}):
             raise SystemExit(f"a mark without its letter in {text!r}")
         out.append((info.codepoint, x + pos.x_offset, -pos.y_offset))
         tints.append(colour.get(info.cluster, 0))
+        if info.cluster in body and WIDE.match(font.glyph_to_string(info.codepoint)):
+            wider[len(out) - 1] = body[info.cluster]
+            x += body[info.cluster]
         x += pos.x_advance
     # A small alef, a madda and then a hamza over one join (Shubah 2:98): the font puts them on the letter before. The join is made
     # longer below, and here the marks are moved onto it. To be replaced when the font has its own rule for it.
@@ -126,7 +154,7 @@ def shape(text, stretch=(), colour={}):
         for j, k in enumerate(names):
             if n == "fatha" and k == "shadda" and abs(out[i][1] - out[j][1]) < 150 and abs(out[i][2] - out[j][2]) < 100:
                 out[i] = (out[i][0], out[i][1], out[j][2] - 190)
-    return x, [[outline(g), a, b] + ([t] if t else []) for (g, a, b), t in zip(out, tints)]
+    return x, [[wide_kaf(g, wider[i]) if wider.get(i) else outline(g), a, b] + ([t] if t else []) for i, ((g, a, b), t) in enumerate(zip(out, tints))]
 
 
 def names_of(text, stretch):
@@ -138,6 +166,7 @@ def names_of(text, stretch):
     features = {}
     for a, b, name, value in stretch:
         features.setdefault(name, []).append((a, b, value))
+    features.pop("body", None)
     hb.shape(font, buf, features)
     out = {}
     for i in buf.glyph_infos:
@@ -175,8 +204,11 @@ def growth(word):
     out = []
     fatha = lambda k, v: [(marks[k][0], marks[k][1], "cv01", v)] if marks[k][0] < marks[k][1] else []
     for k in range(len(c) - 1):   # the wide kaf
-        if c[k] == "ك" and c[k + 1] not in "اٱآأإل":
-            out.append(("kaf", 1, lambda v, k=k: [(at[k], at[k] + 1, "cv03", 1), (at[k + 1], at[k + 1] + 1, "cv03", 1)] + fatha(k, 1)))
+        if c[k] == "ك":
+            make = lambda v, k=k: [(at[k], at[k] + 1, "cv03", 1), (at[k + 1], at[k + 1] + 1, "cv03", 1),
+                                   (at[k], at[k] + 1, "body", (v - 1) * KAF_STEP - KAF_LESS)] + fatha(k, 1)
+            if WIDE.match(names_of(word, make(1)).get(at[k], "")):
+                out.append(("kaf", (KAF_LESS + KAF_MORE) // KAF_STEP + 1, make))
     # short words such as the preposition min keep their last letter short, as calligraphers do. A tanween below the letter is
     # stretched with it and would touch the line below, so those stay short too.
     if c[-1] in LAST and len(c) > 3 and not set(ls[-1][1]) & set("\u064d\u08f2"):
@@ -269,16 +301,22 @@ def line(a, b, opens, closes):
             for step in range(1, ways[j][n][1] + 1):
                 if take(j, n, step) and j not in done:
                     done.append(j)
-    # 2. the wide kaf, when the line has room: one, or two when it is very loose
-    done = 0
-    for j, n in find("kaf"):
-        if done < (2 if before > 0.45 * EM else 1 if before > 0.22 * EM else 0) and take(j, n, 1):
-            done += 1
+    # 2. one wide kaf, only in a loose line. The favourite mushaf widens 30 of the 131 on these pages: the nearest to the end of the
+    # line is taken here. It starts narrow, and takes what is left at the end.
+    wide_one = None
+    if before > KAF_FROM:
+        for j, n in reversed(find("kaf")):
+            if take(j, n, 1):
+                wide_one = (j, n)
+                break
     # 3. small steps shared by the whole line: every join a little before any join a lot
     for step in (1, 2, 3):
         for kind in ("join0", "join1", "last"):
             for j, n in reversed(find(kind)):
                 take(j, n, step)
+        if wide_one:   # each kaf gets the width that its own line needs
+            for v in range(2, min(ways[wide_one[0]][wide_one[1]][1], 13 * step) + 1):
+                take(*wide_one, v)
     # words whose ink would touch get more room, taken from the other spaces of the line
     ink = [[shape(w, use[j]) for w in sorted(set(items[j][0]))] for j in range(len(items))]
 
