@@ -46,6 +46,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Built. The qiraat section of Al-Mawsuah al-Quraniyyah is one of the texts of an ayah, beside the tafsirs. It is read live from the official [Quranpedia API](https://api.quranpedia.net/api-docs), which is free for apps. Its text is not in this repository or in the offline files: the site's licence says contemporary books remain their owners'. Al-Mudih is still to be checked.
    - Offline only with permission from the owners of the book; a message asking for it is ready. The open questions are in [licensing.md](licensing.md). The owner does not want «إتحاف فضلاء البشر» instead: too big, and not divided by ayah.
    - Meaning, grammar and form are written for Hafs. A word drawn otherwise in the riwayah on the screen says so. To do: a source that explains such words in the other riwayat.
+   - For review: in Qalun's mushaf, the last letter of «الكافرين» in 2:34 has no fatha, the only such place there.
    - For review: three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
@@ -69,6 +70,8 @@ Each stage is built and tested in the web app first. The Android app then follow
 **Far future, after everything above:** in Al-Mawsuah al-Quraniyyah, find the part on a chosen word. The book goes ayah by ayah, and in each ayah by word.
    - Tried once on all 3,534 headings: 3,312 (94%) were matched to a word of the ayah. A heading is a line that ends with a colon. Its letters are compared with the words of the ayah in Hafs, without hamzas, alifs, waws and yas (`BONE` in `apps/web/book.js`), and if the whole heading fails, its last words are tried, because some headings are run together with the line before.
    - The other 222 are mostly misprints, or lines that are not headings. The rest of the ayah must stay visible, so that a failed match hides nothing.
+
+**Far future, after everything above:** for riwayat that have published recordings but no ayah timings, make the timings with free, open models, check them, and publish them for everyone.
 
 Prayer times, adhan, qibla and hadith are out of scope.
 

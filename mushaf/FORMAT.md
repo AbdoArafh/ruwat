@@ -73,7 +73,7 @@ The published places come from [qiraat-ayah-map](https://github.com/quran-ws/qir
     python3 convert.py PDF_FOLDER mushaf.bin    # about 2 minutes
     python3 verify.py PDF_FOLDER mushaf.bin     # every page, about 10 minutes
 
-`words_dump.js` and `words.py` make `shared/words.json`, which says which word of each mushaf is which word in Hafs, and which mushafs draw it alike. Run them again whenever the pages, `ayat.json` or the way the app finds words changes. The start of `words.py` explains how to run them and what the file holds.
+`words_dump.js` and `words.py` make `shared/words.json`, which says which word of each mushaf is which word in Hafs, and which mushafs draw it alike. Run them again whenever the pages, `ayat.json` or the way the app finds words changes. `alike.json` lists shapes that look the same under different numbers. The start of `words.py` explains how to run them and what the file holds.
 
 ## Pages of the qiraat book
 

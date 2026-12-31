@@ -217,6 +217,19 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The labelled button before, the arrows, and the line on a word that differs from Hafs](pictures/word-ayah.png)
 
+## 23. One box for one drawing
+
+- **The problem:** the owner saw the same drawing in two boxes. For «الكافرين» in 2:34, Ruways stood alone although his word looks exactly like that of Warsh and Al-Duri. His mushaf uses another shape number for the same dot.
+- **The rule:** only what is clearly the same drawing goes together. A word drawn differently keeps its own box.
+- **First idea, dropped:** group by the reading, not by the drawing. The owner asked only for the repeated boxes to go.
+- **What was done:** each pair of shapes was laid over each other as it is drawn on the page. Pairs that cover at least 94.5% of each other at the same height count as one. Fatha and kasra have the same form, and only the height tells them apart. 17 letters that are a little wider were added by eye. 378 pairs in all, in `mushaf/alike.json`.
+- **What went wrong:** the check drew the merged words and found some that were not the same, with and without a small ya or a madd. An old rule ignored an added mark. It hid real differences between riwayat, so it was removed.
+- **Result:** 5,168 words lost a repeated box, and 2,237 gained one that had been hidden. 51,194 words are now drawn alike in all 20 mushafs, 52,294 before.
+- **Found on the way:** in Qalun's mushaf the last letter of that same word has no fatha, the only such place in his mushaf. It is left as printed until the owner decides.
+- **Checked:** every merged word mark by mark, the unusual ones by eye, and all the earlier tests, in a desktop browser at phone sizes.
+
+![Two boxes with the same drawing before, one after](pictures/same-drawing.png)
+
 ## Numbers for posts
 
 | | |
@@ -236,7 +249,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted words replaced | 1 |
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
-| Words drawn alike in all 20 mushafs | 52,294 of 77,432 |
+| Words drawn alike in all 20 mushafs | 51,194 of 77,432 |
 
 ## What is not proven yet
 

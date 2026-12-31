@@ -17,7 +17,7 @@ Output:
   kinds   patterns: per mushaf a letter, the same letter for the same drawing, "." for no match
   word    per Hafs word, its pattern
 """
-import collections, difflib, itertools, json, re, sqlite3, sys
+import collections, difflib, itertools, json, pathlib, re, sqlite3, sys
 from multiprocessing import Pool
 
 folder, database, target = sys.argv[1:4]
@@ -31,6 +31,9 @@ SAME = [((40,), (270,)), ((118,), (332,)), ((135,), (419,)), ((280, 194), (383,)
         ((100,), (200,)), ((0, 173), (60, 440)), ((522,), (284,)), ((4, 71), (60, 139)), ((0, 235), (60, 497)), ((143, 74), (610,)),
         ((550, 74), (770,)), ((33,), (71,)), ((2, 49), (60, 422)), ((179,), (60, 508)), ((139,), (33,)), ((478,), (681,)),
         ((9,), (50,)), ((5,), (76,)), ((0,), (5,)), ((35,), (14,))]
+# Marks and letters that look the same but have several shape numbers (a dot, a fatha...). Measured: laid over each other as drawn
+# on the page they cover at least 94.5% of each other, at the same height. A few letters a little wider were added by eye.
+ALIKE = [tuple(map(tuple, p)) for p in json.load(open(pathlib.Path(__file__).with_name("alike.json")))]
 Bag = collections.Counter
 
 
@@ -121,6 +124,12 @@ def changes(a, b):
     return [(a[i1:i2], b[j1:j2]) for t, i1, i2, j1, j2 in ops if t != "equal"]
 
 
+def same(a, b, rules):
+    """Nothing but known widths of the same letters, or the same shapes drawn in another order."""
+    left = [p for p in changes(a, b) if p not in rules]
+    return sorted(p[0] for p in left if p[0]) == sorted(p[1] for p in left if p[1])
+
+
 def widths(drawn, text):
     """Changes of letters that do not change the word: learned from words Hafs spells the same and draws in more than one way."""
     ways = collections.defaultdict(Bag)
@@ -135,7 +144,7 @@ def widths(drawn, text):
                 for p in c:
                     seen[p] += 1
                     seen[p[::-1]] += 1
-    rules = {p for p, n in seen.items() if n >= 2}
+    rules = {p for p, n in seen.items() if n >= 2 and all(p)}  # a mark more or less is a difference
     bare, first = collections.defaultdict(list), {}
     for t, w in ways.items():
         for q in w:
@@ -148,7 +157,7 @@ def widths(drawn, text):
             if first[a] != first[b] and c and all(p in rules for p in c):
                 worst = min(c, key=lambda p: seen[p])
                 rules -= {worst, worst[::-1]}
-    rules |= {q for p in SAME for q in (p, p[::-1])}
+    rules |= {q for p in SAME + ALIKE for q in (p, p[::-1])}
     alike = [(first[a], first[b], changes(a, b)) for same in bare.values() for a, b in itertools.combinations(same, 2)
              if first[a] != first[b] and all(p in rules for p in changes(a, b))]
     assert not alike, ("different words look alike", alike)
@@ -170,7 +179,7 @@ def main():
                         if w is None:
                             name += "."
                             continue
-                        at = next((k for k, g in enumerate(groups) if any(all(p in rules for p in changes(w, x)) for x in g)), None)
+                        at = next((k for k, g in enumerate(groups) if any(same(w, x, rules) for x in g)), None)
                         if at is None:
                             at = len(groups)
                             groups.append([])
