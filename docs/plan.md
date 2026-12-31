@@ -89,6 +89,12 @@ Each stage is built and tested in the web app first. The Android app then follow
 
 **Later stage, smaller recordings for slow internet:** the 320 recitations take about 406 GB. Opus at 24 kbps makes a 128 kbps recording about four times smaller, and stays close to the original by PESQ, a standard measure of speech quality (4.28 of 4.64 for Al-Husary in Qalun). At seven times smaller the loss is plain. The copies need a host: GitHub recommends under 5 GB for a repository, and browsers cannot keep files from its releases. Hugging Face and Cloudflare R2 are the candidates.
 
+**Later stage, our font for everyone:** export the letters of our own mushaf as an ordinary font file and share it freely, so that anyone can use it. We may use it in our other app too.
+- It is built on DigitalKhatt Old Madina, whose licence (SIL Open Font License 1.1) asks that every changed version keeps the same licence and the copyright notice. The font may be bundled with an app under any licence, but not sold by itself.
+- Give it a name of its own, and say what was changed.
+- The rules that our pages follow in code, such as which letters grow long, must move into the font where they can, so that it also works outside our app.
+- Before sharing, ask the makers of the original font how its letters were drawn.
+
 **After the far future:** build the web app with Vite, with real modules instead of parts joined into one file.
 
 Prayer times, adhan, qibla and hadith are out of scope.
