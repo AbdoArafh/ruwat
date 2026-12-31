@@ -339,6 +339,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Now:** the numbers are written down in `numbers.json` and stay as they are. A new drawing goes at the end.
 - **Tested:** the file made with the list is the same, byte for byte, as before. Then one correction was left out on purpose: only its own page changed.
 
+## 34. Looking for missing marks
+
+- **How:** every word was compared with the same word in the other mushafs. A mark that all the others have, or that the mushaf itself writes everywhere else, is probably missing.
+- **Found:** 626 places to correct, on 327 words. Most are one missing mark. A few are a wrong mark or a letter in the wrong place.
+- **Checked with sources:** eight riwayat against the text of the King Fahd Complex by script, and twelve by eye against printed mushafs, line by line. All 626 agree with the source.
+- **A trap:** the printed mushaf of Abu Jafar has Hafs in its lines and Abu Jafar in its margin. For those words the margin is the source.
+- **Not errors after all:** about a dozen suspects were dropped, among them words whose mark was only stored with the next word.
+- **Tried on a copy:** the 626 corrections change 583 pages and no other letter.
+- **Word matches:** the drawn letters of 1.47 million matched words were compared with Hafs. 445 words had different letters. Each is a real difference in reading, or a word drawn joined or in two pieces. No match was wrong.
+- **Nothing is changed yet:** the owner sees every correction beside its source first, and may refuse any.
+
 ## Numbers for posts
 
 | | |
