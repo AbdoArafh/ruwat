@@ -1,16 +1,18 @@
-"""Makes the tafsir and translation files: python3 mushaf/texts.py quran.db QURANENC_DIR shared
+"""Makes the tafsir and translation files: python3 mushaf/texts.py quran.db QURANENC_DIR shared qiraat.json.gz
 
 quran.db      the Tafsir Center for Quranic Studies database, CC BY 4.0
               https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data
 QURANENC_DIR  list.json   from https://quranenc.com/api/v1/translations/list/en
               KEY-N.json  from https://quranenc.com/api/v1/translation/sura/KEY/N for each KEY below and N = 1..114
 
+qiraat.json.gz  from https://quranpedia.net/dumps, free for use inside apps: https://api.quranpedia.net/dumps/LICENSE.md
+
 Writes shared/texts.json and shared/texts/ID/N.bin. Every .bin holds the texts of some ayat, one after another in the
 order of the Hafs mushaf, as deflated JSON. `null` means the same text as the ayah before it: the author explained them
 together. In words/ each file has six lists (see words()), each with a list per ayah. Inside a text, \\u0001...\\u0002 is a footnote and \\u0003...\\u0004 is a word the author marked.
 No word is changed. Only web page codes, empty lines and page-joining codes are taken out.
 """
-import hashlib, json, pathlib, re, shutil, sqlite3, sys, zlib
+import gzip, hashlib, json, pathlib, re, shutil, sqlite3, sys, zlib
 
 PIECE = 90_000  # about this many bytes in one download
 # id, language, name in Arabic and in English, who made it in Arabic and in English
@@ -177,6 +179,39 @@ for id_, lang, ar, en, by_ar, by_en, place in BOOKS:
         row["version"] = version[place]
         row["url"] = f"https://quranenc.com/en/browse/{place}"
     store(row, [None if i and t == texts[i - 1] and AYAT[i][0] == AYAT[i - 1][0] else t for i, t in enumerate(texts)])
+
+
+def ways():
+    """Per ayah, null-free: "" or a list of [place, [[how, narrators]...], narrators the source leaves out]."""
+    names = ["قالون", "ورش", "البزي", "قنبل", "الدوري عن أبي عمرو", "السوسي", "هشام", "ابن ذكوان", "شعبة", "حفص", "خلف عن حمزة", "خلاد", "أبو الحارث",
+             "الدوري عن الكسائي", "ابن وردان", "ابن جماز", "رويس", "روح", "إسحاق", "إدريس"]
+    readers = ["نافع", "ابن كثير", "أبو عمرو", "ابن عامر", "عاصم", "حمزة", "الكسائي", "أبو جعفر", "يعقوب", "خلف العاشر"]
+
+    def who(ids):  # both narrators of a reader are named by the reader
+        return "، ".join(n for i, r in enumerate(readers) for n in ([r] if {2 * i + 1, 2 * i + 2} <= ids else [names[x - 1] for x in (2 * i + 1, 2 * i + 2) if x in ids]))
+
+    # Places where the source files the readings under a wrong word or names wrong narrators. The dots of the mushafs and the notes
+    # of the Tafsir Center both contradict it. They are left out, not corrected.
+    wrong = {(2, 34, 1), (3, 81, 4), (3, 93, 3), (3, 187, 2), (3, 187, 3), (4, 165, 1), (5, 48, 4), (23, 69, 1), (30, 9, 2), (59, 8, 2)}  # surah, ayah, place in its list
+    source, left = json.loads(gzip.open(sys.argv[4]).read()), set()
+    got = {k: "" for k in AYAT}
+    for x in source["data"]:
+        rows = []
+        for i, w in enumerate(x["qiraat"]):
+            if (place := (x["surah"], x["ayah"], i + 1)) in wrong:
+                left.add(place)
+                continue
+            sets = [(min(ids), re.sub(r"\s+", " ", q["qiraa_text"]).strip(), ids) for q in w["qiraat"] if (ids := {r["rawi"]["id"] for r in q["rewayat"]})]
+            assert all(ids <= set(range(1, 21)) for *_, ids in sets) and len(sets) > 1
+            rows.append([w["ayah_word"].strip(), [[how, who(ids)] for _, how, ids in sorted(sets, key=lambda s: s[:2])], who(set(range(1, 21)) - set().union(*(s[2] for s in sets)))])
+        got[x["surah"], x["ayah"]] = rows
+    assert len(got) == 6236 and left == wrong, (wrong - left, "the source changed")
+    return source["license"]["version"], [got[k] for k in AYAT]
+
+
+version_, texts = ways()
+store({"id": "ways", "lang": "qiraat", "ar": "القراءات العشر", "en": "The ten readings", "byAr": "موقع الموسوعة القرآنية", "byEn": "Quranpedia",
+       "version": version_, "url": "https://quranpedia.net", "site": "quranpedia.net"}, texts)
 store({"id": "words", "lang": "word", "ar": "معاني الكلمات وإعرابها", "en": "Word by word", "byAr": CENTER[0], "byEn": CENTER[1]}, words(),
       lambda ayat: [[[w[k] for w in a] for a in ayat] for k in range(6)])  # all meanings, then all grammar...: smaller
 (out / "texts.json").write_text(json.dumps(listed, ensure_ascii=False, separators=(",", ":")) + "\n")
