@@ -52,9 +52,6 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Added: Ash-Shu'ara and An-Naml 1 to 14 in Ruways, read by Sheikh Abdul Fattah Al-Marsafi (died 1409 AH), the first recitation we host ourselves.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
    - Built: a khatmah for each riwayah, the places read lately, notes on ayat, and a backup file that covers all of them. Not yet tried on a real phone.
-   **6.5. Keep going with the khatmah:** rewards and active reminders. The design is not decided yet.
-   - Reminders: a web app cannot send them on time without a server. The Android app can, offline. For the web, a repeating event for the phone's own calendar is an option.
-   - Rewards: to be chosen with the owner.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
    - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.
    - First, give every letter shape a fixed number, so that a correction changes only its own page file. Today the numbers follow how often a shape is used, and can swap.
@@ -79,6 +76,11 @@ Each stage is built and tested in the web app first. The Android app then follow
    - The other 222 are mostly misprints, or lines that are not headings. The rest of the ayah must stay visible, so that a failed match hides nothing.
 
 **Far future, after everything above:** for riwayat that have published recordings but no ayah timings, make the timings with free, open models, check them, and publish them for everyone.
+
+**Later stage, rewards and reminders for the khatmah:** once there is an Android app, which can send reminders on time and offline. The aim is for readers to encourage themselves. The design is not decided yet. Ideas so far:
+- A reminder at a time the reader chooses, with today's pages, and none once they are read.
+- A page border that grows with the khatmah, and a shelf of finished khatmahs with a place for each riwayah.
+- Days read are counted, and a missed day never sets the count back to zero.
 
 **Later stage, smaller recordings for slow internet:** the 320 recitations take about 406 GB. Opus at 24 kbps makes a 128 kbps recording about four times smaller, and stays close to the original by PESQ, a standard measure of speech quality (4.28 of 4.64 for Al-Husary in Qalun). At seven times smaller the loss is plain. The copies need a host: GitHub recommends under 5 GB for a repository, and browsers cannot keep files from its releases. Hugging Face and Cloudflare R2 are the candidates.
 
