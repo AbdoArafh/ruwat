@@ -41,7 +41,7 @@ These follow the source files, checked against the label inside each PDF. Qalun 
 
 ## Marks put back, dots removed
 
-`marks.json` lists every mark that the PDFs print away from its word, with both places, the reason and who approved it. `marks.py` moves exactly those and stops if anything is not as listed. So far there is one: the kasra of صراط in 42:53, on page 489 of Shubah.
+`marks.json` lists every mark that the PDFs print away from its word, with both places, the reason and who approved it. `marks.py` moves exactly those and stops if anything is not as listed. There are two: the kasra of صراط in 42:53, on page 489 of Shubah, and the sukun of «لهم» in 2:114, on page 18 of Rawh.
 
 It also lists five stray dots that belong to no letter. The PDFs use that shape nowhere else, and it is left out.
 

@@ -16,6 +16,23 @@
       "what": "The kasra of صراط in 42:53",
       "why": "The PDF has the word at the start of the fourth line but left its kasra at the end of the third, where Hafs has the word. The other mushafs print the kasra at exactly this place in the word, and the King Fahd Complex text of Shubah has it",
       "approved": "project owner, December 2026"
+    },
+    {
+      "book": 18,
+      "page": 18,
+      "shape": "3956236ae1b8cd0db8fbfd148d362b00",
+      "from": [
+        16587,
+        12290
+      ],
+      "to": [
+        16755,
+        12290
+      ],
+      "before": "16373c2398a65b894bb03299ac446c05",
+      "what": "The sukun of لهم in 2:114",
+      "why": "The PDF prints it between the word and the next one, and stores it with the next word. Everywhere else on this page the sukun stands at exactly the place of its meem",
+      "approved": "project owner, December 2026"
     }
   ],
   "remove": [
