@@ -45,7 +45,15 @@ function drawWord(c,ws,size,wide=1e9,middle){const L=[];let x=0;for(const w of w
 // ---- the word in the reading sheet ----
 const WT=['means','irab','sarf','qiraat'];let wt='means';
 const wordTabs=()=>WT.map(k=>`<button role="tab" data-wt="${k}">${t('w_'+k)}</button>`).join('')+'<i></i>';
-const AR=i=>RIWAYAT[i].ar+(RIWAYAT.filter(r=>r.ar===RIWAYAT[i].ar).length>1?` عن ${RIWAYAT[i].arFrom}`:'');
+// Riwayat named together, always in Arabic: an imam when all his narrators agree, and the known groups of imams.
+// The mushafs hold two ways of Warsh, al-Azraq and al-Asbahani, named only where they part.
+const IMAMS=[...new Set(RIWAYAT.map(r=>r.arFrom==='ورش'?'نافع':r.arFrom))],imamOf=i=>RIWAYAT[i].arFrom==='ورش'?'نافع':RIWAYAT[i].arFrom;
+const GROUPS=[['الكوفيون',['عاصم','حمزة','الكسائي','خلف العاشر']],['المدنيان',['نافع','أبي جعفر']]];
+const AR=i=>RIWAYAT[i].ar+(RIWAYAT[i].arFrom==='ورش'||RIWAYAT[i].ar==='خلف'||RIWAYAT.filter(r=>r.ar===RIWAYAT[i].ar).length>1?` عن ${RIWAYAT[i].arFrom}`:'');
+function together(l){const has=new Set(l),of=m=>RIWAYAT.map((_,i)=>i).filter(i=>imamOf(i)===m),full=m=>of(m).every(i=>has.has(i)),out=[],done=new Set();
+  for(const m of IMAMS){if(done.has(m))continue;const g=GROUPS.find(([,k])=>k.includes(m)&&k.every(full));if(g){g[1].forEach(k=>done.add(k));out.push(g[0])}else if(full(m))out.push(m.replace(/^أبي /,'أبو '));
+    else{const mine=of(m).filter(i=>has.has(i)),w=RIWAYAT.findIndex(r=>r.ar==='ورش'),a=RIWAYAT.findIndex(r=>r.arFrom==='ورش');for(const i of mine)if(i===a&&has.has(w))continue;else out.push(i===w&&!has.has(a)?'الأزرق عن ورش':AR(i))}}
+  return out.join('، ')}
 // what the source says about the readings: lines of @readers/how, for stopping on the word and for joining it
 const readHtml=(say,note)=>`<div class="tx" lang="ar" dir="rtl">`+(say?say.split('\n').flatMap(l=>l[0]==='#'?[`<h4>${escT(l.slice(1))}</h4>`]:l.split('@').filter(x=>x.trim()).map(x=>{const[who,...how]=x.split('/');return how.length?`<p><b>${escT(who.trim())}</b><br>${escT(how.join('/').trim())}</p>`:`<p>${escT(x)}</p>`})).join(''):`<p>${'لا خلاف بين القراء في هذا الموضع'}</p>`)+(note?`<h4>التوجيه</h4>${textHtml(note,{lang:'ar'})}`:'')+`<p class="by">${T.ar.from}</p></div>`;
 async function wordHtml(w){const b=bookT('words');if(w.h<0)return`<p class="say">${t('w_none')}</p>`;const q=wt==='qiraat';
@@ -58,8 +66,8 @@ const notHafs=w=>{const k=WD.kinds[WD.word[WD.at[w.h]+w.k]],c=k[WD.books.indexOf
 async function wordTiles(e,w){await wordsReady();if(w.h<0)return;const kind=WD.kinds[WD.word[WD.at[w.h]+w.k]],by=new Map(),none=[];R.forEach(([b],i)=>{const c=kind[WD.books.indexOf(b)];if(c==='.')none.push(i);else by.has(c)?by.get(c).push(i):by.set(c,[i])});
   if(by.size===1&&!none.length){e.innerHTML='<p class="say">تُرسم هكذا في جميع الروايات</p>';return}
   const mine=l=>l.some(i=>R[i][0]===w.b),sets=[...by.values()].sort((a,b)=>mine(b)-mine(a)||b.length-a.length),most=sets.reduce((a,b)=>b.length>a.length?b:a,[]);
-  const tiles=await Promise.all(sets.map(async l=>{const i=l.find(i=>i===shown())??l.find(i=>R[i][0]===w.b)??l[0],x=document.createElement('button'),c=document.createElement('canvas'),p=document.createElement('span');x.className='tile'+(mine(l)?' on':'');x.dataset.r=i;p.textContent=l===most&&l.length>9?'باقي الروايات':l.map(AR).join('، ');x.append(c,p);const ws=await wordIn(R[i][0],w);if(ws.length)drawWord(c,ws,58,Math.min(300,view.clientWidth-64));return x}));
-  e.replaceChildren(...tiles);if(none.length){const p=document.createElement('p');p.className='say';p.textContent='لا يقابلها موضع واحد في: '+none.map(AR).join('، ');e.append(p)}}
+  const tiles=await Promise.all(sets.map(async l=>{const i=l.find(i=>i===shown())??l.find(i=>R[i][0]===w.b)??l[0],x=document.createElement('button'),c=document.createElement('canvas'),p=document.createElement('span');x.className='tile'+(mine(l)?' on':'');x.dataset.r=i;p.textContent=l===most&&l.length>9?'باقي الروايات':together(l);x.append(c,p);const ws=await wordIn(R[i][0],w);if(ws.length)drawWord(c,ws,58,Math.min(300,view.clientWidth-64));return x}));
+  e.replaceChildren(...tiles);if(none.length){const p=document.createElement('p');p.className='say';p.textContent='لا يقابلها موضع واحد في: '+together(none);e.append(p)}}
 async function fillWord(p,w){const key=w?['w',w.b,w.o,w.i,wt,S.texts.includes('words'),S.ar,S.theme,shown(),view.clientWidth].join():'w-';if(p.key===key)return;const same=p.wkey&&w&&p.wkey===[w.b,w.o,w.i,S.theme].join();p.key=key;p.scrollTop=0;if(!w){p.wkey='';p.innerHTML='';return}
   if(!same){p.innerHTML='<div class="wd"><canvas></canvas></div><div class="wc"></div>';p.wkey=[w.b,w.o,w.i,S.theme].join();const l=await realOf(w.b,w.o);if(p.key!==key)return;drawWord(p.querySelector('canvas'),[l[w.i]],78,view.clientWidth-40)}
   const e=p.querySelector('.wc'),slow=setTimeout(()=>{if(p.key===key)e.innerHTML=`<p class="say in">${t('textWait')}</p>`},260);

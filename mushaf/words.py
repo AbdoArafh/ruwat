@@ -34,6 +34,9 @@ SAME = [((40,), (270,)), ((118,), (332,)), ((135,), (419,)), ((280, 194), (383,)
 # Marks and letters that look the same but have several shape numbers (a dot, a fatha...). Measured: laid over each other as drawn
 # on the page they cover at least 94.5% of each other, at the same height. A few letters a little wider were added by eye.
 ALIKE = [tuple(map(tuple, p)) for p in json.load(open(pathlib.Path(__file__).with_name("alike.json")))]
+# As-Susi in 26:193: the same shapes as others, but the shadda is on another letter. All the other words whose shapes come in another
+# order were drawn and looked at: this is the only one that differs.
+MOVED = {(0, 115, 0, 134, 47, 38)}
 Bag = collections.Counter
 
 
@@ -127,7 +130,9 @@ def changes(a, b):
 def same(a, b, rules):
     """Nothing but known widths of the same letters, or the same shapes drawn in another order."""
     left = [p for p in changes(a, b) if p not in rules]
-    return sorted(p[0] for p in left if p[0]) == sorted(p[1] for p in left if p[1])
+    if a in MOVED or b in MOVED:
+        return not left
+    return Bag(c for p in left for c in p[0]) == Bag(c for p in left for c in p[1])
 
 
 def widths(drawn, text):

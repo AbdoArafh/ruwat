@@ -258,6 +258,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **The count:** Ruways' mushaf has 226 ayat in Ash-Shu'ara, not 227. The times follow it.
 - **Size:** 50 MB became 16 MB, in Opus at 32 kbps. By PESQ, a standard measure of speech quality, it scores 4.33 of 4.64 on average against the original, and 4.15 in the weakest of three samples.
 
+## 26. Imams named together
+
+- **The problem:** a card listed every riwayah, so «Shubah, Abu al-Harith, Al-Duri, Ruways, Rawh, Ishaq, Idris» filled three lines. «Khalaf» alone did not say which of the two he is.
+- **The rule, from the owner:** when all the narrators of an imam agree, only the imam is named. Asim, Hamzah, Al-Kisai and Khalaf al-Ashir together are «الكوفيون», Nafi and Abu Jafar «المدنيان». Khalaf is written «خلف عن حمزة», apart from «خلف العاشر».
+- **Warsh:** there are two mushafs of him, Al-Azraq and Al-Asbahani. «ورش» now means both, and each is named only where they part.
+- **Checked:** each of the 1,733 different labels in the whole mushaf was turned back into its riwayat. All matched.
+- **Found on the way:** «مالك» in al-Fatihah still had two cards with one drawing. The shapes were the same but stored in another order. 27 words had this, and are now joined.
+- **What nearly went wrong:** the same change would have joined a 28th word, 26:193 in As-Susi, where the shadda is on another letter. All 28 were drawn and looked at, which caught it.
+
+![The names on the cards before and after](pictures/grouped-names.png)
+
 ## Numbers for posts
 
 | | |
