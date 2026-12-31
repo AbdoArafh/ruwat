@@ -33,7 +33,7 @@ printed = [(w["surah"], w["ayah"], w["printed"], *at) for w in numbers for at in
 total = len(early) + len(printed) + len(letters)
 
 waiting = sum("approved" not in x for x in letters)
-waiting = f"| Marks and letters found in stage 7 | {waiting} | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |\n" if waiting else ""
+waiting = f"| Marks and letters found in stages 7 and 7.5 | {waiting} | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |\n" if waiting else ""
 
 out = [f"""# Mistakes in the PDF mushafs
 
@@ -43,7 +43,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | Misprinted ayah numbers | {len(printed)} | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | {len(early)} | corrected | `mushaf/marks.json` |
-| Marks and letters found in stage 7 | {sum("approved" in x for x in letters)} | corrected | `mushaf/letters.json` |
+| Marks and letters found in stages 7 and 7.5 | {sum("approved" in x for x in letters)} | corrected | `mushaf/letters.json` |
 {waiting}
 ## How to read the lists
 
@@ -52,11 +52,11 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 - **Word** is its place in the ayah of Hafs, with its plain spelling, only to help find it.
 - **Tanween** is written in two ways: *stacked*, where the noon is pronounced clearly, and *staggered*, where it is merged or hidden.
 - **Imala dot** is a filled dot under the letter, and the **taqlil circle** is an open one.
-- **Source** is what the word was checked with: the published text of the King Fahd Complex, or a page of a [printed mushaf](sources.md). They were made apart from these PDFs.
+- **Source** is what the word was checked with: the published text of the King Fahd Complex, a page of a [printed mushaf](sources.md), or one of the [books of qiraat](sources.md). They were made apart from these PDFs.
 
 ## Mistakes by mushaf
 
-| Mushaf | Ayah numbers | Found first | Stage 7 | All |
+| Mushaf | Ayah numbers | Found first | Stages 7 and 7.5 | All |
 |---|---|---|---|---|"""]
 for b in books:
     n = sum(p[3] == b for p in printed), sum(m["book"] == b for _, m in early), sum(l["book"] == b for l in letters)
@@ -76,7 +76,7 @@ for b, l in books.items():
     for l, state in ([x for x in l if "approved" in x], "corrected"), ([x for x in l if "approved" not in x], "waiting for approval"):
         if not l:
             continue
-        out.append(f"\n**Found in stage 7, {state}**\n\n| Page | Line | Ayah | Word | Mistake | Source |\n|---|---|---|---|---|---|")
+        out.append(f"\n**Found in stages 7 and 7.5, {state}**\n\n| Page | Line | Ayah | Word | Mistake | Source |\n|---|---|---|---|---|---|")
         for x in sorted(l, key=lambda x: (x["page"], x["line"], list(map(int, x["word"].split(":"))))):
             s, h, w = x["word"].split(":")
             out.append(f"| {x['page']} | {x['line']} | {s}:{x['ayah']}{'' if int(h) == x['ayah'] else f' (Hafs {h})'} | {w} {word(x['word'])} | {x['what']} | {x['source']} |")

@@ -62,7 +62,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - This comes before our own layout, which builds on it. The word matches and qiraat notes of 4.5 are reviewed here too.
 
    **7.5. Text for every riwayah,** so that search covers all twenty. Seven have a published text, and no open text of the other thirteen was found.
-   - Built: the letters of the thirteen are read from their own mushaf pages, by `mushaf/page_letters.py`. See the [journey](journey.md).
+   - Built: the letters of the thirteen are read from their own mushaf pages, by `mushaf/page_letters.py`. See the [journey](journey.md). It also found ten more misprints, now corrected.
    - This text is for searching only. Quran text shown in the app still comes only from the mushafs, or from a text approved in stage 7.
 8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps. The layout and the letters will probably follow the owner's favourite mushaf: the first Madinah mushaf of the King Fahd Complex, in the handwriting of Uthman Taha (1405 AH, [scan](https://archive.org/details/mushaf_madinah_tercetak)). The owner loves its letters, layout, care and colours.
    - The Complex holds the rights, so its letters need a permission or a clear licence before anything of them is used.

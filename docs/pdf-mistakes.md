@@ -1,12 +1,12 @@
 # Mistakes in the PDF mushafs
 
-The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 906 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
+The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 916 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
 
 | Kind | Places | In the app | List |
 |---|---|---|---|
 | Misprinted ayah numbers | 190 | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | 23 | corrected | `mushaf/marks.json` |
-| Marks and letters found in stage 7 | 693 | corrected | `mushaf/letters.json` |
+| Marks and letters found in stages 7 and 7.5 | 703 | corrected | `mushaf/letters.json` |
 
 ## How to read the lists
 
@@ -15,31 +15,31 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 - **Word** is its place in the ayah of Hafs, with its plain spelling, only to help find it.
 - **Tanween** is written in two ways: *stacked*, where the noon is pronounced clearly, and *staggered*, where it is merged or hidden.
 - **Imala dot** is a filled dot under the letter, and the **taqlil circle** is an open one.
-- **Source** is what the word was checked with: the published text of the King Fahd Complex, or a page of a [printed mushaf](sources.md). They were made apart from these PDFs.
+- **Source** is what the word was checked with: the published text of the King Fahd Complex, a page of a [printed mushaf](sources.md), or one of the [books of qiraat](sources.md). They were made apart from these PDFs.
 
 ## Mistakes by mushaf
 
-| Mushaf | Ayah numbers | Found first | Stage 7 | All |
+| Mushaf | Ayah numbers | Found first | Stages 7 and 7.5 | All |
 |---|---|---|---|---|
 | [Qalun, قالون](#qalun-1) | 5 | 0 | 38 | 43 |
 | [Warsh, ورش](#warsh-2) | 82 | 0 | 28 | 110 |
-| [Al-Asbahani, الأصبهاني](#al-asbahani-21) | 6 | 3 | 38 | 47 |
+| [Al-Asbahani, الأصبهاني](#al-asbahani-21) | 6 | 3 | 43 | 52 |
 | [Al-Bazzi, البزي](#al-bazzi-3) | 5 | 0 | 70 | 75 |
 | [Qunbul, قنبل](#qunbul-4) | 6 | 1 | 108 | 115 |
 | [Al-Duri (from Abu Amr), الدوري](#al-duri-from-abu-amr-5) | 5 | 1 | 53 | 59 |
 | [Al-Susi, السوسي](#al-susi-6) | 6 | 1 | 56 | 63 |
-| [Hisham, هشام](#hisham-7) | 1 | 0 | 8 | 9 |
-| [Ibn Dhakwan, ابن ذكوان](#ibn-dhakwan-8) | 1 | 1 | 14 | 16 |
+| [Hisham, هشام](#hisham-7) | 1 | 0 | 9 | 10 |
+| [Ibn Dhakwan, ابن ذكوان](#ibn-dhakwan-8) | 1 | 1 | 15 | 17 |
 | [Shubah, شعبة](#shubah-9) | 0 | 2 | 14 | 16 |
 | [Hafs, حفص](#hafs-10) | 0 | 1 | 10 | 11 |
 | [Khalaf, خلف](#khalaf-11) | 0 | 2 | 16 | 18 |
-| [Khallad, خلاد](#khallad-12) | 0 | 4 | 24 | 28 |
+| [Khallad, خلاد](#khallad-12) | 0 | 4 | 25 | 29 |
 | [Abu al-Harith, أبو الحارث](#abu-al-harith-13) | 0 | 0 | 19 | 19 |
 | [Al-Duri (from Al-Kisai), الدوري](#al-duri-from-al-kisai-14) | 0 | 1 | 13 | 14 |
 | [Ibn Wardan, ابن وردان](#ibn-wardan-15) | 28 | 1 | 66 | 95 |
 | [Ibn Jammaz, ابن جماز](#ibn-jammaz-16) | 28 | 1 | 66 | 95 |
-| [Ruways, رويس](#ruways-17) | 9 | 2 | 16 | 27 |
-| [Rawh, روح](#rawh-18) | 8 | 2 | 22 | 32 |
+| [Ruways, رويس](#ruways-17) | 9 | 2 | 17 | 28 |
+| [Rawh, روح](#rawh-18) | 8 | 2 | 23 | 33 |
 | [Ishaq and Idris, إسحاق وإدريس](#ishaq-and-idris-19) | 0 | 0 | 14 | 14 |
 
 ## Qalun 1
@@ -56,7 +56,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 337 | 22 الحج | 29 | 39 |
 | 399 | 29 العَنكبُوت | 33 | 28 |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -190,7 +190,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 150 | 6 الأنعَام | 166 | 167 |
 | 345 | 23 المؤمنُون | 47 | 48 |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -246,7 +246,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 314 | Missing mark | The small alef of إلى in 20:40 | The PDF leaves it out. This mushaf has it in the other 262 places of the word, and al-Azraq, the other way of Warsh, has it here too. Copied from 20:38 in the same mushaf, where it stands at the same place over the same letter |
 | 390 | Missing mark | The small alef of إلى in 28:38 | The PDF leaves it out. This mushaf has it in the other 262 places of the word, and al-Azraq, the other way of Warsh, has it here too. Copied from 40:37 in the same mushaf, where it stands at the same place over the same letter |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -264,18 +264,23 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 188 | 12 | 9:12 | 11 أئمة | Missing fatha on ا | printed mushaf, page 188 |
 | 194 | 9 | 9:45 | 2 يستأذنك | Missing fatha on ت | printed mushaf, page 194 |
 | 224 | 8 | 11:24 | 9 مثلا | Printed tanween fath (staggered) on لا; should be tanween fath (stacked) on لا | printed mushaf, page 224 |
+| 247 | 5 | 12:99 | 5 آوى | Missing small alef on ي | the other 19 mushafs, and this mushaf in 20:71 |
+| 252 | 1 | 13:21 (Hafs 19) | 11 أعمى | Missing small alef on ي | the other 19 mushafs, and this mushaf in 20:71 |
 | 267 | 8 | 16:1 | 1 أتى | Missing small alef on ي | printed mushaf, page 267 |
 | 282 | 3 | 17:1 | 11 الأقصى | Missing fatha on ص | printed mushaf, page 282 |
 | 288 | 7 | 17:62 | 2 أرأيتك | Missing fatha on ر | printed mushaf, page 288 |
 | 296 | 3 | 18:21 | 22 ربهم | Missing damma on ه | printed mushaf, page 296 |
 | 301 | 2 | 18:62 (Hafs 63) | 2 أرأيت | Missing fatha on ر | printed mushaf, page 301 |
 | 308 | 3 | 19:41 | 8 نبيا | Printed tanween fath (staggered) on ي; should be tanween fath (stacked) on ي | printed mushaf, page 308 |
+| 314 | 1 | 20:37 (Hafs 38) | 6 يوحى | Missing small alef on ي | the other 19 mushafs, and this mushaf in 20:71 |
+| 316 | 12 | 20:72 (Hafs 73) | 14 وأبقى | Missing small alef on ي | the other 19 mushafs, and this mushaf in 20:71 |
 | 323 | 1 | 21:11 | 4 قرية | Printed tanween kasr (stacked) on ة; should be tanween kasr (staggered) on ة | printed mushaf, page 323 |
 | 333 | 11 | 22:13 | 9 ولبئس | Missing fatha on و | printed mushaf, page 333 |
 | 371 | 5 | 26:93 | 5 ينصرونكم | Missing fatha on ن | printed mushaf, page 371 |
 | 371 | 12 | 26:106 | 3 لهم | Missing damma on ه | printed mushaf, page 371 |
 | 400 | 13 | 29:37 | 6 دارهم | Missing kasra on ه | printed mushaf, page 400 |
 | 462 | 4 | 39:33 (Hafs 34) | 7 جزاء | Missing damma on و | printed mushaf, page 462 |
+| 471 | 2 | 40:34 | 14 حتى | Missing small alef on ي | the other 19 mushafs, and this mushaf in 20:71 |
 | 496 | 11 | 44:14 (Hafs 15) | 4 قليلا | Printed tanween fath (staggered) on لا; should be tanween fath (stacked) on لا | printed mushaf, page 496 |
 | 510 | 10 | 47:37 (Hafs 36) | 9 يؤتكم | Missing damma on ك | printed mushaf, page 510 |
 | 536 | 12 | 56:74 (Hafs 71) | 1 أفرأيتم | Missing damma on ت | printed mushaf, page 536 |
@@ -303,7 +308,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 337 | 22 الحج | 29 | 39 |
 | 339 | 22 الحج | 58 | 56 |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -399,7 +404,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 75 | Ayah number in the wrong place | Ayah number 193 in surah 3 goes back before ربنا | The number stands after the first word of the next ayah. The other mushafs and the ayah count have it before that word. The line takes the places it has in al-Bazzi, where it has the same letters in the same size |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -532,7 +537,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 308 | Extra mark | A small dot, below the last line | It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -611,7 +616,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 182 | Ayah ends in the wrong place | In surah 8, ayah 43 now begins after the first كان مفعولا, not the second, and the markers up to 45 follow | Al-Duri, the other narrator from Abu Amr, has the marker after the first, and so does the published ayah count. The words take the places they have on the same page of al-Duri; their shapes and colours stay those of al-Susi |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -682,10 +687,11 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 172 | 7 الأعرَاف | 162 | 163 |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
+| 27 | 1 | 2:176 (Hafs 177) | 8 والمغرب | Missing و before المغرب | King Fahd text of another riwayah; all ten readers have it |
 | 56 | 4 | 3:47 (Hafs 48) | 1 ويعلمه | Missing fatha on و | printed mushaf, page 56 |
 | 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 277 | 7 | 16:90 | 16 تذكرون | Missing fatha on ن | printed mushaf, page 277 |
@@ -711,11 +717,12 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 585 | Damaged word | شَآءَ in 80:12 | It has a fatha and no imala dot, only here in this mushaf. The word is copied, with its colour, from 80:22 on the same page. Al-Nashr (2:60): Ibn Dhakwan reads شاء with imala wherever it comes |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
 | 3 | 9 | 2:12 (Hafs 13) | 2 قيل | Missing fatha on ل | printed mushaf, page 3 |
+| 27 | 1 | 2:176 (Hafs 177) | 8 والمغرب | Missing و before المغرب | King Fahd text of another riwayah; all ten readers have it |
 | 72 | 2 | 3:167 | 4 وقيل | Missing fatha on و | printed mushaf, page 72 |
 | 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 224 | 14 | 11:28 | 11 رحمة | Missing tanween fath (staggered) on ة | printed mushaf, page 224 |
@@ -741,7 +748,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 489 | Mark in the wrong place | The kasra of صراط in 42:53 | The PDF has the word at the start of the fourth line but left its kasra at the end of the third, where Hafs has the word. The other mushafs print the kasra at exactly this place in the word, and the King Fahd Complex text of Shubah has it |
 | 604 | Extra mark | A small dot, before the last marker of the mushaf | It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -770,7 +777,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 420 | Wrong mark | The fatha of دون in 33:17 becomes a kasra | A misprint, found in Hafs and Ruways only. The other 18 mushafs and the King Fahd Complex text of Hafs have a kasra. The kasra is the shape this mushaf uses under the same letter, at the same place |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -796,7 +803,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 131 | Extra mark | The fatha of شاء in 6:35, printed over the imala dot | The word has the imala dot and a fatha at the same place, which are two different readings. The other places of the word in this mushaf have the dot alone. Al-Nashr (2:59): Hamzah reads شاء with imala wherever it comes |
 | 531 | Extra mark | A small dot, below the last line | It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -830,7 +837,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 365 | Extra mark | The fatha of شاء in 25:57, printed over the imala dot | The word has the imala dot and a fatha at the same place, which are two different readings. The other places of the word in this mushaf have the dot alone. Al-Nashr (2:59): Hamzah reads شاء with imala wherever it comes |
 | 575 | Ayah number in the wrong place | Ayah number 17 in surah 74 goes back before إنه | The number stands after the first word of the next ayah. The other mushafs and the ayah count have it before that word. The line takes the places it has in Hisham, where it has the same letters in the same size |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -848,6 +855,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 278 | 5 | 16:96 | 8 ولنجزين | Missing fatha on ل, and the ya is drawn with the wrong letter shape | printed mushaf, page 278 |
 | 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 321 | 12 | 20:133 | 8 تأتهم | Printed ت at the start; should be ي | البدور الزاهرة: read with ت only by Nafi, Abu Amr, Yaqub, Hafs and Ibn Jammaz |
 | 404 | 12 | 30:4 | 1 في | Missing kasra on ف | printed mushaf, page 404 |
 | 432 | 12 | 34:37 | 22 الغرفات | Printed damma on ر; should be sukun on ر | printed mushaf, page 432 |
 | 444 | 6 | 36:62 | 4 جبلا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | printed mushaf, page 444 |
@@ -863,7 +871,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 أبو الحارث عن الكسائي
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -897,7 +905,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 568 | Extra mark | A small dot, below the last line | It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -958,7 +966,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 31 | Damaged word | مَن يَقُولُ in 2:200 | The word من is missing in 2:200, with a blank in its place, and the damma of يقول too. Both words are copied from 2:8 in the same mushaf, where they are whole, and set with equal spaces |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -1072,7 +1080,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | 31 | Damaged word | مَن يَقُولُ in 2:200 | The word من is missing in 2:200, with a stray noon after يقول. Both words are copied from 2:8 in the same mushaf, where they are whole, and set with equal spaces |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -1168,7 +1176,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 122 | Ayah number in the wrong place | Ayah number 92 in surah 5 goes back before يأيها | The number stands after the first word of the next ayah. The other mushafs and the ayah count have it before that word. It is the end of the line, so the two only change places, with the same spaces |
 | 420 | Wrong mark | The fatha of دون in 33:17 becomes a kasra | A misprint, found in Hafs and Ruways only. The other 18 mushafs and the King Fahd Complex text of Hafs have a kasra. The kasra is the shape this mushaf uses under the same letter, at the same place |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -1183,6 +1191,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 427 | 6 | 33:67 | 8 السبيلا | Extra fatha on لا | King Fahd text of another riwayah |
 | 435 | 14 | 35:12 (Hafs 11) | 22 معمر | Extra fatha on ر | printed mushaf, page 435 |
 | 435 | 15 | 35:12 (Hafs 11) | 23 ولا | Missing fatha on لا | printed mushaf, page 435 |
+| 512 | 3 | 48:10 | 23 فسيؤتيه | Printed ن after س; should be ي | البدور الزاهرة and النشر: of the narrators of Yaqub, only Rawh reads it with ن |
 | 530 | 2 | 54:30 | 4 ونذر | Missing damma on ذ | printed mushaf, page 530 |
 | 530 | 9 | 54:39 | 3 ونذر | Missing damma on ذ | printed mushaf, page 530 |
 | 531 | 6 | 55:1 (Hafs 2) | 1 علم | Missing fatha on ع | printed mushaf, page 531 |
@@ -1213,7 +1222,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 18 | Mark in the wrong place | The sukun of لهم in 2:114 | The PDF prints it between the word and the next one, and stores it with the next word. Everywhere else on this page the sukun stands at exactly the place of its meem |
 | 477 | Extra mark | A small dot, inside 41:5, after وفي | It belongs to no letter. The PDFs use this shape only five times, and the other mushafs have nothing in the same place |
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
@@ -1231,6 +1240,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 358 | 14 | 24:61 | 69 طيبة | Extra fatha on ة | printed mushaf, page 358 |
 | 358 | 15 | 24:61 | 70 كذلك | Missing fatha on ك | printed mushaf, page 358 |
 | 375 | 15 | 26:205 (Hafs 206) | 5 يوعدون | Missing fatha on ن | printed mushaf, page 375 |
+| 405 | 11 | 30:11 | 8 ترجعون | Printed ت at the start; should be ي | النشر: Abu Amr, Shubah and Rawh read it with ي |
 | 427 | 6 | 33:67 | 8 السبيلا | Extra fatha on لا | King Fahd text of another riwayah |
 | 442 | 1 | 36:27 (Hafs 28) | 8 جند | Two words in the wrong order (written من جند) | printed mushaf, page 442 |
 | 453 | 14 | 38:14 (Hafs 15) | 3 هؤلاء | Extra fatha on ء and shadda on ء | printed mushaf, page 453 |
@@ -1244,7 +1254,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 إسحاق وإدريس عن خلف العاشر
 
-**Found in stage 7, corrected**
+**Found in stages 7 and 7.5, corrected**
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
