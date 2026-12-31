@@ -197,6 +197,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The question, in Arabic and English, and the button in Settings](pictures/install.png)
 
+## 21. A tab for the book
+
+- **The problem:** Al-Mawsuah al-Quraniyyah was a folded line at the end of the notes on the readings, and easy to miss.
+- **What was tried:** the notes and the book side by side, then a tab that shows only the part on the chosen word. The owner chose a tab with the whole ayah, as the book has it. Finding the word worked for 94% of the headings, and waits in the plan for the far future.
+- **What was chosen:** its own tab, Al-Abyari, after Readings. Readings holds only its own notes again. The book is asked for only when its tab is open.
+- **Said in the tab:** the book also lists irregular readings, which are not recited, so a line under the text says so.
+- **Licence questions** that are still open now have [a page of their own](licensing.md).
+
+![The book under the notes before, and in its own tab](pictures/book-tab.png)
+
 ## Numbers for posts
 
 | | |

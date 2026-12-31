@@ -19,8 +19,8 @@ function headsOf(text,ayat,last=1){const b=ayat.map(BONE),out=[];
 // what the text says on one ayah; the pages may begin in another ayah, so nearby beginnings are tried
 function onAyah(text,s,ayat,a){const x=partOf(text,s);for(const last of[a-3,1,a]){const h=headsOf(x,ayat,Math.max(1,last)),l=h.flatMap((m,i)=>m.f<=a&&a<=m.l?[x.slice(m.at,h[i+1]?.at).replace(/^[\d\s،,]+- */,'').trim()]:[]);if(l.length)return l}return[]}
 // ---- end of the shared part ----
-// It opens in place under the notes on the word, only after a tap. It then stays open until closed or the app is left.
-const BK={on:false,index:null,got:new Map()};
+// It has its own tab in the word panel, with all it says on the ayah, and is asked for only when that tab is open.
+const BK={index:null,got:new Map()};
 const bookIndex=()=>BK.index??=json('qiraat_book.json').catch(e=>{BK.index=null;throw e});
 function bookPages(book,v,p,n){const k=[v,p,n].join();let job=BK.got.get(k);if(!job){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
     job=fetch(`https://api.quranpedia.net/v2/books/${book}/passages?volume=${v}&from_page=${p}&per_page=${n}`,{signal:c.signal,referrerPolicy:'no-referrer'}).then(async r=>{if(!r.ok)throw Error(r.status);const l=(await r.json()).data;if(l.length!==n||l[0].page!==p)throw Error('other pages');return l.map(x=>x.text)}).finally(()=>clearTimeout(t));
@@ -31,9 +31,5 @@ async function bookSays(h){const s=surahOfHafs(h),a=h-HF[s]+1,[x,ix]=await Promi
   if(!say.length)throw Error('not there');return{say,v:rows[0][2],p:rows[0][3],url:`https://quranpedia.net/book/${x.book}/${rows[0][2]}/${rows[0][3]}`}}
 // The book quotes the whole ayah before the first word. The ayah is already on the page, so it is left out here.
 const justWord=(l,i,all)=>{if(i)return[l];const m=l.match(/^(?:\([^)]*\)|.*[\u064b-\u0652]\S*)\s+([^\u064b-\u0652]+:)\s*$/);if(m)return[m[1]];return/^\([^)]*\)\s*$|[\u064b-\u0652]\S*\s*$/.test(l)&&/:\s*$/.test(all[1]||'')?[]:[l]};
-const bookHtml=({say,v,p,url})=>say.map(t=>t.replace(/ +(?=\d{1,2}- *\D)/g,'\n').split('\n').filter(l=>l.trim()).flatMap(justWord).map(l=>{l=escT(l.trim()).replace(/\d+/g,n=>num(n));if(/^و?قر[ئى][^ ]{0,3}:$/.test(l))return`<p class="rq">${l}</p>`;return/:$/.test(l)?`<h4>${l.slice(0,-1)}</h4>`:`<p>${l}</p>`}).join('')).join('')+`<p class="by">الموسوعة القرآنية، إبراهيم الأبياري، ج ${num(v)}، ص ${num(p)}<br><a href="${url}" target="_blank" rel="noopener">quranpedia.net</a></p>`;
-const bookRow=h=>`<div class="bk" data-h="${h}" lang="ar" dir="rtl"><button class="out" aria-expanded="${BK.on}"><span>القراءات في الموسوعة القرآنية للأبياري<small>تُقرأ من موقع quranpedia.net، وتحتاج إلى إنترنت</small></span>${svg('down')}</button><div class="tx"></div></div>`;
-async function fillBook(e){const x=e.lastChild,h=+e.dataset.h;e.firstChild.setAttribute('aria-expanded',BK.on);if(!BK.on){x.innerHTML='';e.was='';return}if(e.was)return;e.was=1;const slow=setTimeout(()=>{if(e.was===1)x.innerHTML=`<p class="say in">${T.ar.bookWait}</p>`},260);
-  try{const d=await bookSays(h);if(BK.on)x.innerHTML=d?bookHtml(d):`<p class="say">${T.ar.bookNone}</p>`}catch{if(BK.on)x.innerHTML=`<p class="say">${T.ar.fail1} <button data-bk>${T.ar.again}</button></p>`;e.was=0}finally{clearTimeout(slow);if(e.was)e.was=2}}
-const fillBooks=()=>rd.querySelectorAll('.bk').forEach(fillBook);
-app.addEventListener('click',e=>{const b=e.target.closest('.bk button');if(!b)return;if(!('bk'in b.dataset))BK.on=!BK.on;fillBooks()});
+const bookHtml=({say,v,p,url})=>say.map(t=>t.replace(/ +(?=\d{1,2}- *\D)/g,'\n').split('\n').filter(l=>l.trim()).flatMap(justWord).map(l=>{l=escT(l.trim()).replace(/\d+/g,n=>num(n));if(/^و?قر[ئى][^ ]{0,3}:$/.test(l))return`<p class="rq">${l}</p>`;return/:$/.test(l)?`<h4>${l.slice(0,-1)}</h4>`:`<p>${l}</p>`}).join('')).join('')+`<p class="by">الموسوعة القرآنية، إبراهيم الأبياري، ج ${num(v)}، ص ${num(p)}<br>يذكر الكتاب القراءات المتواترة والشاذة<br><a href="${url}" target="_blank" rel="noopener">quranpedia.net</a></p>`;
+async function bookTab(h){const d=await bookSays(h);return d?`<div class="tx bk" lang="ar" dir="rtl">${bookHtml(d)}</div>`:`<p class="say">${T.ar.bookNone}</p>`}

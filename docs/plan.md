@@ -43,8 +43,8 @@ Each stage is built and tested in the web app first. The Android app then follow
    - **Books on the qiraat** the owner asked for: the qiraat section of Al-Mawsuah al-Quraniyyah, as in Al-Bahith al-Qurani, and Al-Mudih fi Wujuh al-Qiraat by Ibn Abi Maryam. To check first: a source we may republish, and whether the text can be matched to ayat.
    - **Meaning, root and grammar** of the word, from the same database, which has them for all 77,432 words. They are in Arabic only.
    - Needs a map of the words of all 20 mushafs. The words are already separated (3.5); matching them must be checked, and a word that can't be matched is left out, never guessed.
-   - Built. The qiraat section of Al-Mawsuah al-Quraniyyah is read live, ayah by ayah, from the official [Quranpedia API](https://api.quranpedia.net/api-docs), which is free for apps. Its text is not in this repository or in the offline files: the site's licence says contemporary books remain their owners'. Al-Mudih is still to be checked.
-   - Offline only with permission from the owners of the book; a message asking for it is ready. The owner does not want «إتحاف فضلاء البشر» instead: too big, and not divided by ayah.
+   - Built. The qiraat section of Al-Mawsuah al-Quraniyyah has its own tab in the word panel, with all it says on the ayah. It is read live from the official [Quranpedia API](https://api.quranpedia.net/api-docs), which is free for apps. Its text is not in this repository or in the offline files: the site's licence says contemporary books remain their owners'. Al-Mudih is still to be checked.
+   - Offline only with permission from the owners of the book; a message asking for it is ready. The open questions are in [licensing.md](licensing.md). The owner does not want «إتحاف فضلاء البشر» instead: too big, and not divided by ayah.
    - For review: three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
@@ -64,6 +64,10 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Needs a font that covers the marks of every riwayah and that we may include.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
    - Every page needs review by someone qualified before release. The printed mushafs stay available beside it.
+
+**Far future, after everything above:** in the tab of Al-Mawsuah al-Quraniyyah, find the part on the chosen word. The book goes ayah by ayah, and in each ayah by word.
+   - Tried once on all 3,534 headings: 3,312 (94%) were matched to a word of the ayah. A heading is a line that ends with a colon. Its letters are compared with the words of the ayah in Hafs, without hamzas, alifs, waws and yas (`BONE` in `apps/web/book.js`), and if the whole heading fails, its last words are tried, because some headings are run together with the line before.
+   - The other 222 are mostly misprints, or lines that are not headings. The rest of the ayah must stay visible, so that a failed match hides nothing.
 
 Prayer times, adhan, qibla and hadith are out of scope.
 
