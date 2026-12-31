@@ -1,4 +1,4 @@
-"""Puts back marks that the PDFs print away from their word, removes stray dots, and corrects misprinted vowels, misplaced
+"""Puts back marks that the PDFs print away from their word or leave out, removes stray dots, and corrects misprinted vowels, misplaced
 ayah markers and a missing word. Only what is listed in marks.json, each approved by the project owner. Every shape comes from the mushafs themselves. Anything that is not exactly as listed stops the conversion.
 """
 import difflib, json, pathlib
@@ -116,6 +116,13 @@ def fix(books):
         dot = [g for g in glyphs if g[0] == bytes.fromhex(w["shape"]) and list(g[1:3]) == w["at"]]
         assert len(dot) == 1, ("not as listed", w, dot)
         glyphs.remove(dot[0])
+    for w in LIST["add"]:
+        glyphs = books[w["book"]][w["page"] - 1][2]
+        letter = [i for i, g in enumerate(glyphs) if g[0] == bytes.fromhex(w["letter"]) and list(g[1:3]) == w["at"]]
+        used = any(g[0] == bytes.fromhex(w["shape"]) for p in books[w["book"]] for g in p[2])
+        before = glyphs[letter[0] - 1] if letter else None  # a mark is written just before its letter, at the same place
+        assert len(letter) == 1 and used and abs(before[1] - w["at"][0]) > 50, ("not as listed", w, letter)
+        glyphs.insert(letter[0], (bytes.fromhex(w["shape"]), *glyphs[letter[0]][1:]))
     for w in LIST["replace"]:
         glyphs = books[w["book"]][w["page"] - 1][2]
         at = [i for i, g in enumerate(glyphs) if g[0] == bytes.fromhex(w["shape"]) and list(g[1:3]) == w["at"]]
@@ -134,4 +141,4 @@ def fix(books):
         words(w, books)
     print(len(LIST["places"]) + len(LIST["swap"]), "ayah numbers moved back one word,", len(LIST["words"]), "words copied in")
     print(len(LIST["replace"]), "vowels corrected,", len(LIST["ayah_end"]), "ayah end moved")
-    print(len(LIST["move"]), "marks put back,", len(LIST["remove"]), "stray marks removed")
+    print(len(LIST["move"]), "marks put back,", len(LIST["remove"]), "stray marks removed,", len(LIST["add"]), "marks added")

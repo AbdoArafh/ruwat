@@ -33,6 +33,7 @@ SAME = [((40,), (270,)), ((118,), (332,)), ((135,), (419,)), ((280, 194), (383,)
         ((9,), (50,)), ((5,), (76,)), ((0,), (5,)), ((35,), (14,))]
 # Marks and letters that look the same but have several shape numbers (a dot, a fatha...). Measured: laid over each other as drawn
 # on the page they cover at least 94.5% of each other, at the same height. A few letters a little wider were added by eye.
+# A shape's number is its place by how often it is used, so a changed mushaf file can renumber shapes: check the numbers here after each.
 ALIKE = [tuple(map(tuple, p)) for p in json.load(open(pathlib.Path(__file__).with_name("alike.json")))]
 # As-Susi in 26:193: the same shapes as others, but the shadda is on another letter. All the other words whose shapes come in another
 # order were drawn and looked at: this is the only one that differs.

@@ -310,5 +310,46 @@
       "why": "It has a fatha and no imala dot, only here in this mushaf. The word is copied, with its colour, from 80:22 on the same page. Al-Nashr (2:60): Ibn Dhakwan reads شاء with imala wherever it comes",
       "approved": "project owner, December 2026"
     }
+  ],
+  "add": [
+    {
+      "book": 21,
+      "page": 3,
+      "shape": "5c4e1dbf860306e971e85d2ce4350ec2",
+      "letter": "820fd5ac288b2e08b958a858662fec85",
+      "at": [
+        11953,
+        23100
+      ],
+      "what": "The small alef of إلى in 2:14",
+      "why": "The PDF leaves it out. This mushaf has it in the other 262 places of the word, and al-Azraq, the other way of Warsh, has it here too. Copied from 2:36 in the same mushaf, where it stands at the same place over the same letter",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 21,
+      "page": 314,
+      "shape": "e12be721fb9e5c360dc27a2456deff4f",
+      "letter": "820fd5ac288b2e08b958a858662fec85",
+      "at": [
+        4092,
+        7243
+      ],
+      "what": "The small alef of إلى in 20:40",
+      "why": "The PDF leaves it out. This mushaf has it in the other 262 places of the word, and al-Azraq, the other way of Warsh, has it here too. Copied from 20:38 in the same mushaf, where it stands at the same place over the same letter",
+      "approved": "project owner, December 2026"
+    },
+    {
+      "book": 21,
+      "page": 390,
+      "shape": "142521a2c4f2d40bd8269ae4882bb494",
+      "letter": "820fd5ac288b2e08b958a858662fec85",
+      "at": [
+        17123,
+        12703
+      ],
+      "what": "The small alef of إلى in 28:38",
+      "why": "The PDF leaves it out. This mushaf has it in the other 262 places of the word, and al-Azraq, the other way of Warsh, has it here too. Copied from 40:37 in the same mushaf, where it stands at the same place over the same letter",
+      "approved": "project owner, December 2026"
+    }
   ]
 }

@@ -271,6 +271,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Four words, one for each group and one for an imam alone](pictures/groups.png)
 
+## 27. Three small alefs in Al-Asbahani
+
+- **The problem:** the owner asked why Al-Azraq and Al-Asbahani had two cards for «إلى» in 2:14. The only difference was the small alef above its last letter.
+- **What we found:** the PDF of Al-Asbahani leaves it out in 3 of the 265 places of the word: 2:14, 20:40 and 28:38. The other 262 have it, also where the word is read the same way, as in 2:36. So it is a misprint, not a reading.
+- **What was done:** with the owner's approval, each was copied from the same word in the same mushaf (2:36, 20:38 and 40:37). They are listed in `mushaf/marks.json`.
+- **What nearly went wrong:** three more marks made two shapes change numbers, 577 and 578. The list of shapes that look alike uses those numbers, so it had to follow.
+- **Checked:** in all 12,080 pages exactly these three marks were added and nothing else changed. In the table of words, exactly these three changed.
+- **Not checked:** whether other words miss a mark in the same way.
+
+![The three words before and after](pictures/small-alef.png)
+
 ## Numbers for posts
 
 | | |
@@ -290,7 +301,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted words replaced | 1 |
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
-| Words drawn alike in all 20 mushafs | 51,206 of 77,432 |
+| Words drawn alike in all 20 mushafs | 51,208 of 77,432 |
 | Recitations | 321, of which 314 can be followed ayah by ayah |
 
 ## What is not proven yet
