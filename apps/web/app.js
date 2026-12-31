@@ -250,9 +250,10 @@ const offRow=()=>!off$.ready?'':`<div class="set" id="offRow"><p>${t('off')}<sma
 const addHow=()=>t(ios?'addIos':'addMenu'),addRow=()=>`<div class="set" id="addRow"${home||S.added&&!addAsk?' hidden':''}><p>${t('add')}<small>${addAsk?t('addS'):addHow()}</small></p>${addAsk?`<button class="act" id="addGo">${t('addGo')}</button>`:''}</div>`;
 const addShow=()=>{const e=$('addRow');if(e)e.outerHTML=addRow()};
 async function install(){const a=addAsk;if(!a)return;addAsk=null;try{await a.prompt();await a.userChoice}catch{}addShow()}
-// asked once, when the reader rests on a page after turning three
-function offer(){if(S.page===wasOn)return;wasOn=S.page;turns++;clearTimeout(offerT);if(turns<3||S.offered||S.added||home)return;
-  offerT=setTimeout(()=>{if(!(addAsk||ios)||steps()||document.hidden)return;S.offered=true;save();askBox(t('add'),t('addS')+(addAsk?'':'<br><br>'+addHow()),t(addAsk?'later':'ok'),addAsk&&t('addGo'),install)},1200)}
+// asked once, when the reader rests on a page after turning three; it waits for an open panel to close
+function offer(){if(S.page===wasOn)return;wasOn=S.page;turns++;rest()}
+function rest(){clearTimeout(offerT);if(turns<3||S.offered||S.added||home||!(addAsk||ios))return;
+  offerT=setTimeout(()=>{if(steps()>+app.classList.contains('ctl')||document.hidden)return rest();S.offered=true;save();askBox(t('add'),t('addS')+(addAsk?'':'<br><br>'+addHow()),t(addAsk?'later':'ok'),addAsk&&t('addGo'),install)},1200)}
 // a question over everything, with one or two answers
 const ask=$('ask');let askYes;function askBox(title,text,no,yes,then){askYes=then;ask.dir=S.ar?'rtl':'ltr';ask.innerHTML=`<h2 id="askH">${title}</h2><p>${text}</p><div><button value="no">${no}</button>${yes?`<button class="act" value="yes" autofocus>${yes}</button>`:''}</div>`;ask.showModal()}
 ask.onclick=e=>{const b=e.target.closest('button');if(b||e.target===ask){ask.close();if(b?.value==='yes')askYes()}};
@@ -270,7 +271,7 @@ async function getAll(asked){if(getting||!navigator.serviceWorker?.controller)re
     off$.state='offDone';await c.put(root+'complete',new Response('1'));offShow();toast(t('offDone'));protect()
   }catch{if(off$.ready){off$.state='offStop';offShow()}}finally{getting=false}}
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();addAsk=e;S.added=false;addShow()});addEventListener('appinstalled',()=>{addAsk=null;S.added=true;save();addShow();protect()});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();addAsk=e;S.added=false;addShow();rest()});addEventListener('appinstalled',()=>{addAsk=null;S.added=true;save();addShow();protect()});
   navigator.serviceWorker.addEventListener('controllerchange',()=>getAll());addEventListener('online',()=>getAll());document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;getAll();navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>setTimeout(getAll,1500)).catch(()=>{});
 }
