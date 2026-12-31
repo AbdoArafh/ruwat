@@ -22,11 +22,13 @@ const reader=(b,at=0)=>{const r={at,int(){let n=0,m=1,c;do{c=b[r.at++];n+=(c&127
 // a file of blocks: how many, the length of each, then the blocks
 const blocks=u=>fetch(u).then(async r=>{if(!r.ok)throw Error(u);const b=await r.arrayBuffer(),v=new DataView(b),n=v.getUint32(0,true);let at=4+n*4;return Array.from({length:n},(_,i)=>{const l=v.getUint32(4+i*4,true);return new Uint8Array(b,(at+=l)-l,l)})});
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
-async function boot(){const [s,ix,ay]=await Promise.all([blocks('MUSHAF/shapes.bin'),json('index.json'),json('ayat.json'),restore()]);AYAT=ay;JUZ=ix.pop();INDEX=ix;const b=await unz(s[0]),r=reader(b);
+// the files of the mushaf in this version, put in by build.py: the shapes, then 8 pages in each
+const MUSHAF=/*mushaf*/[];
+async function boot(){const [s,ix,ay]=await Promise.all([blocks(MUSHAF[0]),json('index.json'),json('ayat.json'),restore()]);AYAT=ay;JUZ=ix.pop();INDEX=ix;const b=await unz(s[0]),r=reader(b);
   for(let n=r.int();n--;){const u=r.int(),adv=r.sig(),c=r.int(),ops=b.subarray(r.at,r.at+c);r.at+=c;let x=0,y=0,d='';for(const o of ops){d+=String.fromCharCode(o);for(let i={77:1,76:1,81:2,67:3,90:0}[o];i--;){x+=r.sig();y+=r.sig();d+=x+' '+y+' '}}shapes.push({u:u*2,adv,d})}
   for(let n=r.int();n--;){const size=r.int(),st=r.int();styles.push([size,st,b[r.at],b[r.at+1],b[r.at+2]]);r.at+=3}}
 const BOOKS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21];
-function load(n){return pages[n]??=(async()=>{const c=(n-1)>>3;chunks[c]??=blocks(`MUSHAF/p/${c}.bin`);const b=await unz((await chunks[c])[(n-1)&7]),r=reader(b),len=[0,1,2,3,4].map(()=>BOOKS.map(()=>r.int()));let at=r.at;const start=len.map(k=>k.map(l=>(at+=l)-l)),done={};
+function load(n){return pages[n]??=(async()=>{const c=(n-1)>>3;chunks[c]??=blocks(MUSHAF[c+1]);const b=await unz((await chunks[c])[(n-1)&7]),r=reader(b),len=[0,1,2,3,4].map(()=>BOOKS.map(()=>r.int()));let at=r.at;const start=len.map(k=>k.map(l=>(at+=l)-l)),done={};
   return book=>done[book]??=(()=>{const i=BOOKS.indexOf(book),q=k=>reader(b,start[k][i]),h=q(0);h.int();h.int();const box=[h.int(),h.int(),h.int(),h.int()],N=h.int(),X=q(2),Y=q(3),Z=q(4),L=new Int32Array(N*4);let x=0,y=0,adv=0,size=0,run=0,st=0;
     for(let j=0,o=start[1][i];j<N;j++,o+=2){const s=b[o]|b[o+1]<<8;if(!run){run=Z.int();st=Z.int()}run--;x+=Math.floor((adv*size*50+50000)/1e5)+X.sig();y+=Y.sig();adv=shapes[s].adv;size=styles[st][0];L.set([s,x,y,st],j*4)}return{box,L}})()})().catch(e=>{delete pages[n];delete chunks[(n-1)>>3];throw e})}
 const INK={white:'#141414',sepia:'#2a2116',dark:'#e6e6e4',black:'#dcdcda'};

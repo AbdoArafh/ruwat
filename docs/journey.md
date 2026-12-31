@@ -282,6 +282,13 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The three words before and after](pictures/small-alef.png)
 
+## 28. Small updates
+
+- **The problem:** adding three marks made phones that keep the whole mushaf download all 9 MB again. The files were in a folder named after the whole mushaf, so any change gave all 77 files a new address.
+- **What was done:** each file is now named after its own content, and the app carries the list of names. A file that did not change keeps its name, so the phone keeps it. Shapes and pages of two versions still cannot mix.
+- **Measured** with one page changed: 1 file of the 77 downloaded again, 0.13 MB instead of 9.19. With the app itself and the ayah list, 0.40 MB in all. Afterwards the app was reopened with no internet, and the pages were drawn.
+- **Still to do:** letter shapes are numbered by how often they are used. Three more marks made two shapes swap numbers, and that alone changed 55 of the 76 page files. Fixed numbers would end this.
+
 ## Numbers for posts
 
 | | |

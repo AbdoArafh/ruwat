@@ -12,7 +12,8 @@ assert not out.exists(), f"{out} already exists; choose a new folder"
 out.mkdir(parents=True)
 
 # The mushaf: shapes, then 8 page numbers per file, each with that page of every book.
-# The folder is named after the content, so shapes and pages of two builds can never mix.
+# Each file is named after its own content, so after a change a phone downloads only the files that changed.
+# The names go into the app, so shapes and pages of two builds can never mix.
 raw = (shared / "mushaf.bin").read_bytes()
 assert raw[:4] == b"TQM1"
 books, pages = struct.unpack_from("<HH", raw, 4)
@@ -20,15 +21,23 @@ offsets = struct.unpack_from(f"<{pages + 2}I", raw, 8 + books)
 block = lambda i: raw[offsets[i]:offsets[i + 1]]
 # A file of blocks: how many, the length of each (32 bits, little-endian), then the blocks.
 pack = lambda blocks: struct.pack(f"<{len(blocks) + 1}I", len(blocks), *map(len, blocks)) + b"".join(blocks)
-data = "mushaf-" + hashlib.sha256(raw).hexdigest()[:10]
-(out / data / "p").mkdir(parents=True)
-(out / data / "shapes.bin").write_bytes(pack([block(0)]))
+(out / "mushaf/p").mkdir(parents=True)
+names = []
+
+
+def part(name, blocks):
+    body = pack(blocks)
+    names.append(f"mushaf/{name}-{hashlib.sha256(body).hexdigest()[:10]}.bin")
+    (out / names[-1]).write_bytes(body)
+
+
+part("shapes", [block(0)])
 for c in range(0, pages, 8):
-    (out / data / "p" / f"{c // 8}.bin").write_bytes(pack([block(p + 1) for p in range(c, min(pages, c + 8))]))
+    part(f"p/{c // 8}", [block(p + 1) for p in range(c, min(pages, c + 8))])
 
 # Where every ayah ends, made by mushaf/ayat.py for exactly this mushaf file.
 ayat = json.loads((shared / "ayat.json").read_text())
-assert data == "mushaf-" + ayat["mushaf"], "shared/ayat.json belongs to another mushaf file; run mushaf/ayat.py"
+assert hashlib.sha256(raw).hexdigest()[:10] == ayat["mushaf"], "shared/ayat.json belongs to another mushaf file; run mushaf/ayat.py"
 shutil.copy(shared / "ayat.json", out / "ayat.json")
 
 # Search index, made by mushaf/search_index.py.
@@ -60,7 +69,9 @@ for f in ["names.ttf", "titles.woff2"]:
 # The app, with the shared names and texts put in.
 app = (web / "app.js").read_text()
 assert app.count("/*search.js*/") == 1
-app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("/*listen.js*/", (web / "listen.js").read_text()).replace("MUSHAF/", data + "/")
+app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("/*listen.js*/", (web / "listen.js").read_text())
+assert app.count("/*mushaf*/[]") == 1
+app = app.replace("/*mushaf*/[]", json.dumps(names, separators=(",", ":")))
 # All parts share one scope, and a second function with the same name would quietly replace the first.
 named = re.findall(r"(?:^|[;}])\s*(?:async )?function\*? (\w+)\(", app, re.M)
 assert len(named) == len(set(named)), f"used twice: {sorted(n for n in set(named) if named.count(n) > 1)}"

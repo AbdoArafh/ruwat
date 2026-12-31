@@ -53,6 +53,7 @@ Each stage is built and tested in the web app first. The Android app then follow
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
    - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.
+   - First, give every letter shape a fixed number, so that a correction changes only its own page file. Today the numbers follow how often a shape is used, and can swap.
    - Look for marks the PDFs leave out: a word that has a mark everywhere in a mushaf but in a few places. Three small alefs in Al-Asbahani were found this way, for one word only.
    - Every difference is shown to a qualified reviewer with both sources side by side. Nothing is changed automatically.
    - Every approved correction is listed with its reason and sources, as `mushaf/ayah_numbers.json` does for ayah numbers.

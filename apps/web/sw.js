@@ -1,7 +1,7 @@
 // Keeps the whole app on the phone. build.py fills in FILES: every file, its fingerprint and size.
 const FILES = {}/*FILES*/;
 const CACHE = 'mushaf', root = self.registration.scope;
-const isData = p => p.startsWith("mushaf-");
+const isData = p => p.startsWith("mushaf/");
 const key = p => root + p + '?h=' + FILES[p][0];
 const TYPE = {txt: 'text/plain; charset=utf-8', html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', woff2: 'font/woff2', png: 'image/png', webmanifest: 'application/manifest+json'};
 const reply = (p, body) => new Response(body, {headers: {'content-type': TYPE[p.split('.').pop()] || 'application/octet-stream'}});
