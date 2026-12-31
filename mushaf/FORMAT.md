@@ -80,3 +80,5 @@ The published places come from [qiraat-ayah-map](https://github.com/quran-ws/qir
 ## Pages of the qiraat book
 
 `qiraat_book.js` makes `shared/qiraat_book.json`: for each surah, `[first ayah, last ayah, volume, page, how many pages, ...]` for each heading in the qiraat section of Al-Mawsuah al-Quraniyyah. Numbers only, none of its text. The app asks the [Quranpedia API](https://api.quranpedia.net/api-docs) for those pages when the reader opens the book.
+
+`letters_proposed.json` lists corrections that wait for approval; nothing reads it yet. Each has the book, the page, the line (`y`), the word in Hafs numbering (`surah:ayah:word`), the shapes to take out (`out`) and to put in (`put`) as `[number in numbers.json, x, colour if not black]`, and the source it was checked with.

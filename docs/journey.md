@@ -350,6 +350,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Word matches:** the drawn letters of 1.47 million matched words were compared with Hafs. 445 words had different letters. Each is a real difference in reading, or a word drawn joined or in two pieces. No match was wrong.
 - **Nothing is changed yet:** the owner sees every correction beside its source first, and may refuse any.
 
+## 35. A page to approve the corrections
+
+- **What it is:** a private page that shows each word as it is now, as corrected, and beside its source. The owner approves or refuses each one, and can write a note.
+- **The list:** all 626 are in `mushaf/letters_proposed.json`, with the riwayah, the page, the word and the source. Nothing uses the file until they are approved.
+- **Mistakes on the page, found by the owner:**
+  - The letters ran into each other. They were drawn at twice their size, because sizes and positions are stored in different units.
+  - The pictures of Khalaf and Khallad cut the top off words such as جاءكم. The lines were placed from the page frame, which moves from scan to scan. Now they are placed from the ink. All 36 were cut again and looked at.
+  - The list never seemed to end. Approved words now leave it, and a bar shows how many are left.
+- **Not affected:** these were mistakes in the review page only. The mushafs and the corrections stayed the same.
+
 ## Numbers for posts
 
 | | |
