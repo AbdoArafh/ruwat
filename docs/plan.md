@@ -46,7 +46,6 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Built. The qiraat section of Al-Mawsuah al-Quraniyyah is one of the texts of an ayah, beside the tafsirs. It is read live from the official [Quranpedia API](https://api.quranpedia.net/api-docs), which is free for apps. Its text is not in this repository or in the offline files: the site's licence says contemporary books remain their owners'. Al-Mudih is still to be checked.
    - Offline only with permission from the owners of the book; a message asking for it is ready. The open questions are in [licensing.md](licensing.md). The owner does not want «إتحاف فضلاء البشر» instead: too big, and not divided by ayah.
    - Meaning, grammar and form are written for Hafs. A word drawn otherwise in the riwayah on the screen says so. To do: a source that explains such words in the other riwayat.
-   - For review: the notes on «هداي» (2:38, 20:123) and «رؤياي» (12:43) give an imala to readers whose mushafs do not draw it.
    - For review: three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
 5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
