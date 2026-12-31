@@ -324,6 +324,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Saved ayat highlighted, ayat with notes on a wavy line, and the list of reciters](pictures/kept-ayat.png)
 
+## 32. Gathering the sources for the review
+
+- **The question:** the pages come from one place, Islamweb. To find their mistakes we need sources that did not copy them.
+- **A trap:** most mushafs of the rarer riwayat on the Internet Archive are the same Islamweb files under other names. Agreeing with them would have proved nothing.
+- **Found:** a separate family of printed mushafs, usually with a second riwayah in the margin. They have the same 604 pages as ours, so each page can be put beside its own page.
+- **Better than planned:** we had counted seven riwayat with a digital text. Qunbul has one too, though only in a copy, because the King Fahd Complex no longer lists it.
+- **Books:** البدور الزاهرة and seven others, as text to search and mostly also as scans, so that a correction can point to the printed page.
+- **Kept out of the repository:** the books belong to others. Only the list of them and a script that fetches them are here.
+
 ## Numbers for posts
 
 | | |

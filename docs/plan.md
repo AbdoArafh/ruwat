@@ -53,7 +53,7 @@ Each stage is built and tested in the web app first. The Android app then follow
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
    - Built: a khatmah for each riwayah, the places read lately, notes on ayat, and a backup file that covers all of them. Not yet tried on a real phone.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
-   - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.
+   - The sources are gathered and listed in [`sources.md`](sources.md). Eight riwayat have a digital text to compare with. The others are checked by eye against printed mushafs with the same pages, and against البدور الزاهرة.
    - First, give every letter shape a fixed number, so that a correction changes only its own page file. Today the numbers follow how often a shape is used, and can swap.
    - Look for marks the PDFs leave out: a word that has a mark everywhere in a mushaf but in a few places. Three small alefs in Al-Asbahani were found this way, for one word only.
    - Every difference is shown to a qualified reviewer with both sources side by side. Nothing is changed automatically.
@@ -65,7 +65,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - For the rest, start from the closest riwayah that has a text and apply the known differences, from published datasets of the qiraat.
    - Check the result against the mushaf itself: every printed word is known, so a word whose letters are drawn differently must be a listed difference, and the other way round.
    - A text made this way is for searching only and says how it was made. Quran text shown in the app still comes only from the mushafs, or from a text approved in stage 7.
-8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps.
+8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps. The layout and the letters will probably follow the owner's favourite mushaf, to be named when stage 7 is done.
    - Needs a checked text for every riwayah; today 13 have none. Text is never made by editing Hafs.
    - Needs a font that covers the marks of every riwayah and that we may include.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
