@@ -289,6 +289,18 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Measured** with one page changed: 1 file of the 77 downloaded again, 0.13 MB instead of 9.19. With the app itself and the ayah list, 0.40 MB in all. Afterwards the app was reopened with no internet, and the pages were drawn.
 - **Still to do:** letter shapes are numbered by how often they are used. Three more marks made two shapes swap numbers, and that alone changed 55 of the 76 page files. Fixed numbers would end this.
 
+## 29. A khatmah for each riwayah
+
+- **Why one each:** the owner chose it. A reader can be in the middle of Hafs and of Warsh at once, and switching the page to compare moves neither.
+- **The plan:** choose 7 to 90 days, from the beginning or from the open page. The app divides the pages and shows today's part, with its surahs and the day you finish.
+- **What counts as read:** turning forward from a page that stayed open for eight seconds, if it is the next one. Flipping through, jumping to a surah, listening and other riwayat do not count. If it is wrong, one button says "I have read to this page".
+- **The last page of the day:** a reader often stops there without turning, so it would never count. A small button appears on that page only: "I finished today's part".
+- **A missed day** spreads the rest over the days left. After the last day the usual part goes on and the end moves, so the app never asks for a hundred pages at once.
+- **What went wrong:** on wide screens the button covered the last line of the page. There, in decorated pages and in short windows it now comes only with the bars.
+- **Tested** with a clock moved by the test, over missed days, past the last day and to the end of the Quran, in a desktop browser at seven screen sizes. Not on a real phone.
+
+![Starting a khatmah, today's part, the button on its last page, and two riwayat at once](pictures/khatmah.png)
+
 ## Numbers for posts
 
 | | |

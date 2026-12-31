@@ -69,7 +69,7 @@ for f in ["names.ttf", "titles.woff2"]:
 # The app, with the shared names and texts put in.
 app = (web / "app.js").read_text()
 assert app.count("/*search.js*/") == 1
-app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("/*listen.js*/", (web / "listen.js").read_text())
+app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("/*listen.js*/", (web / "listen.js").read_text()).replace("/*daily.js*/", (web / "daily.js").read_text())
 assert app.count("/*mushaf*/[]") == 1
 app = app.replace("/*mushaf*/[]", json.dumps(names, separators=(",", ":")))
 # All parts share one scope, and a second function with the same name would quietly replace the first.

@@ -7,7 +7,7 @@ const LOGO=/*shared:logo*/;
 const RIWAYAT=/*shared:riwayat*/,R=RIWAYAT.map(r=>[r.book,r.ar,r.arFrom]);
 const who=i=>{const r=RIWAYAT[i];return S.ar?[r.ar,'عن '+r.arFrom]:[r.en,'from '+r.enFrom]};
 const T=/*shared:strings*/;
-const S=Object.assign({riw:10,page:1,theme:'white',deco:'none',colour:true,keep:false,pick:true,left:false,ar:true,marks:[],ayat:[],texts:[],text:'',tip:true},(()=>{try{return JSON.parse(localStorage.tqm2)}catch{}})());
+const S=Object.assign({riw:10,page:1,theme:'white',deco:'none',colour:true,keep:false,pick:true,left:false,ar:true,marks:[],ayat:[],khatm:{},texts:[],text:'',tip:true},(()=>{try{return JSON.parse(localStorage.tqm2)}catch{}})());
 // The browser writes localStorage to the phone seconds later, so a sudden stop would lose the page.
 // IndexedDB is written at once. At opening, the newer of the two counts.
 const disk=new Promise(ok=>{try{const r=indexedDB.open('ruwat',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch{ok(null)}});
@@ -80,14 +80,14 @@ const settle=v=>{stopX();stopX=spring(px,0,v,x=>{px=x;place()},{k:330,c:31})};
 let stopY=()=>{};function slide(d){const to=clamp(ty+d,Math.min(0,H-READ.low-(cur().h||H)*z),0);if(Math.abs(to-ty)<1)return false;stopY();stopY=spring(ty,to,0,y=>{ty=y;place()});return true}
 function zoomTo(Z,x,y){stopZ();const a=[z,tx,ty],b=Z===1?[1,0,0]:[Z,x-(x-tx)*Z/z,y-(y-ty)*Z/z];stopZ=spring(0,1,0,p=>{z=Math.max(1,a[0]+(b[0]-a[0])*p);tx=a[1]+(b[1]-a[1])*p;ty=a[2]+(b[2]-a[2])*p;place()},{k:380,c:30,eps:.002},()=>fill(cur(),z))}
 let turns=0,wasOn=S.page;
-function show(){glow();const m=S.page,su=surah(m);$('head').children[0].textContent=su?(S.ar?'سورة '+su[0]:su[1]):'';$('head').children[1].textContent=JUZ.length?(S.ar?'الجزء '+ORD[juz(m)-1]:'Juz '+juz(m)):'';$('foot').innerHTML=(spread?[m+1,m]:[m]).map(n=>`<span style="font-size:19px">${loc(n)}</span>`).join('');offer();
+function show(){glow();const m=S.page,su=surah(m);$('head').children[0].textContent=su?(S.ar?'سورة '+su[0]:su[1]):'';$('head').children[1].textContent=JUZ.length?(S.ar?'الجزء '+ORD[juz(m)-1]:'Juz '+juz(m)):'';$('foot').innerHTML=(spread?[m+1,m]:[m]).map(n=>`<span style="font-size:19px">${loc(n)}</span>`).join('');offer();seen();
   $('title').innerHTML=`${who(shown())[0]} <small>${who(shown())[1]}</small>`;$('seek').value=m;where(m);$('bMark').innerHTML=svg(S.marks.includes(m)?'marked':'mark');$('bMark').style.color=S.marks.includes(m)?'var(--lapis)':'';
   fill(cur(),z);clearTimeout(later);later=setTimeout(()=>slots.forEach(s=>s.d&&fill(s)),mode?160:260);save();hearRiw()}
 const ORD='الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر,الحادي عشر,الثاني عشر,الثالث عشر,الرابع عشر,الخامس عشر,السادس عشر,السابع عشر,الثامن عشر,التاسع عشر,العشرون,الحادي والعشرون,الثاني والعشرون,الثالث والعشرون,الرابع والعشرون,الخامس والعشرون,السادس والعشرون,السابع والعشرون,الثامن والعشرون,التاسع والعشرون,الثلاثون'.split(',').flatMap((s,i)=>i?s:s.split(' '));
 const where=n=>{const s=surah(n)||['',''];$('where').innerHTML=S.ar?`<span>صفحة ${num(n)}، الجزء ${num(juz(n))}</span><span class="ar" style="font-size:24px">${s[0]}</span>`:`<span>Page ${n}, Juz ${juz(n)}</span><span style="font-size:22px">${s[1]}</span>`};
 const surah=n=>{let r;for(const s of INDEX)if(s[3]<=n)r=s;return r},juz=n=>JUZ.filter(p=>p<=n).length;
 function go(n){pick(null);n=clamp(n,1,604);if(spread&&n%2===0)n--;S.page=n;if(!S.keep)z=1;ty=0;if(!S.keep)tx=0;place();show()}
-function turn(d,v=0){const n=S.page+d*step(),on=READ.on&&!READ.moving;if(n<1||n>604)return settle(v);if(on)READ.moving=true;pick(null);S.page=n;for(const s of slots){s.d-=d;if(s.d<-1)s.d=1;if(s.d>1)s.d=-1}if(!S.keep){z=1;tx=0}ty=0;rz=1;px-=d*W;place();show();settle(v);if(on){READ.moving=false;seek=true;pick(startOf(book(),ayatOf(book()).first[n]))}}
+function turn(d,v=0){if(d>0)readOn();const n=S.page+d*step(),on=READ.on&&!READ.moving;if(n<1||n>604)return settle(v);if(on)READ.moving=true;pick(null);S.page=n;for(const s of slots){s.d-=d;if(s.d<-1)s.d=1;if(s.d>1)s.d=-1}if(!S.keep){z=1;tx=0}ty=0;rz=1;px-=d*W;place();show();settle(v);if(on){READ.moving=false;seek=true;pick(startOf(book(),ayatOf(book()).first[n]))}}
 
 // ---- ayat: found from the markers drawn on the page ----
 const ENDS={};
@@ -231,6 +231,7 @@ btn.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault
 /*read.js*/
 /*book.js*/
 /*listen.js*/
+/*daily.js*/
 // ---- sheets ----
 let tab='surahs';const head=k=>`<header><h2>${t(k)}</h2><button class="ic" data-x aria-label="${t('close')}">${svg('x')}</button></header>`;
 // the list of texts opens on top of the settings or the reading sheet, and closing it returns there
@@ -238,12 +239,13 @@ let trail=[],from='';const sheet_=()=>{if(READ.on)sheet('')};
 function sheet(id,on){const was=panel()?.id;if(id&&id===from)trail.pop();else if(was&&was!==id&&(on||id==='sTexts'||id==='sPic'&&READ.on))trail.push(was);else trail=[];from=trail.at(-1)||'';document.activeElement?.closest('.sheet')&&document.activeElement.blur();document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='sIndex')indexSheet();if(id==='sSet')setSheet();if(id==='sFind')findSheet();if(id==='sTexts')textSheet();if(id==='sHear')hearSheet();if(id==='sQari')qariSheet();if(id==='sGet')getSheet();id==='sRead'?readOpen():readClose()}
 app.addEventListener('click',e=>{if(e.target.closest('[data-x]'))READ.on?leaveRead():sheet(from)});
 const plain=s=>s.replace(/[\u064b-\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').normalize('NFD').replace(/[\u0300-\u036f‘’'ʿʾ-]/g,'').toLowerCase();
-function indexSheet(){$('sIndex').innerHTML=head('index').replace('<button','<button class="ic" data-find aria-label="'+t('find')+'">'+svg('find')+'</button><button')+`<div class="tabs">${['surahs','juz','marks'].map(k=>`<button data-t="${k}" class="${tab===k?'on':''}">${t(k)}</button>`).join('')}</div><div class="body" id="rows"></div>`;rowsOf();const o=document.querySelector('#rows .on');if(o)$('rows').scrollTop=o.offsetTop-$('rows').offsetTop-$('rows').clientHeight/2+30}
+function indexSheet(){form=null;$('sIndex').innerHTML=head('index').replace('<button','<button class="ic" data-find aria-label="'+t('find')+'">'+svg('find')+'</button><button')+`<div class="tabs">${['surahs','juz','marks','khatm'].map(k=>`<button data-t="${k}" class="${tab===k?'on':''}">${t(k)}</button>`).join('')}</div><div class="body" id="rows"></div>`;rowsOf();const o=document.querySelector('#rows .on');if(o)$('rows').scrollTop=o.offsetTop-$('rows').offsetTop-$('rows').clientHeight/2+30}
 function rowsOf(){const now=surah(S.page),row=(p,n,a,b,ar,on)=>`<button class="row ${on?'on':''}" data-p="${p}"><b class="no" style="font-weight:400">${n?(S.ar?'\u06dd'+num(n):n):''}</b><span>${a}${b?`<small>${b}</small>`:''}</span><i class="${/[\u0600-\u06ff]/.test(ar)?'ar':''}" style="font-style:normal">${ar}</i></button>`;let h='';
   if(tab==='surahs')h+=INDEX.map((s,i)=>[s,i]).map(([s,i])=>{const d=`${t('page')} ${loc(s[3])}${S.ar?'،':','} ${loc(s[2])} ${S.ar&&s[2]%100>2&&s[2]%100<11?'آيات':t('ayat')}`;return S.ar?row(s[3],i+1,`<i class="ar" style="font-style:normal">${s[0]}</i>`,'',`<small>${d}</small>`,s===now):row(s[3],i+1,s[1],d,s[0],s===now)}).join('');
   else if(tab==='juz')h+=JUZ.map((p,i)=>row(p,i+1,S.ar?'الجزء '+ORD[i]:'Juz '+(i+1),`${t('page')} ${loc(p)}`,surah(p)[S.ar?0:1],juz(S.page)===i+1)).join('');
+  else if(tab==='khatm')h=khatmHtml();
   else h+=S.marks.length||S.ayat.length?S.ayat.map((a,i)=>{const b=R[S.riw][0],A=ayatOf(b);let o=A.from[a.s];while(A.all[o].v<=a.v&&A.all[o+1]?.s===a.s)o++;const x=A.all[o],p=pageOf(b,o);return row(p,0,`${t('ayah')} ${loc(x.n)}`,`${t('page')} ${loc(p)}`,INDEX[a.s-1][S.ar?0:1],false).replace('data-p','data-a="'+i+'" data-p')}).join('')+S.marks.map(p=>row(p,0,`${t('page')} ${loc(p)}`,S.ar?'الجزء '+ORD[juz(p)-1]:'Juz '+juz(p),surah(p)[S.ar?0:1],p===S.page)).join(''):`<p style="color:var(--soft);font-size:21px">${t('none')}</p>`;$('rows').innerHTML=h}
-$('sIndex').onclick=e=>{const a=e.target.closest('[data-t]'),b=e.target.closest('[data-p]');if(e.target.closest('[data-find]'))return sheet('sFind');if(a){tab=a.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===a));rowsOf()}if(b){sheet('');app.classList.remove('ctl');go(+b.dataset.p);if(b.dataset.a)pick({...S.ayat[b.dataset.a]})}};
+$('sIndex').onclick=e=>{const a=e.target.closest('[data-t]'),b=e.target.closest('[data-p]');if(e.target.closest('[data-find]'))return sheet('sFind');if(tab==='khatm'&&khatmTap(e))return;if(a){tab=a.dataset.t;form=null;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===a));rowsOf()}if(b){sheet('');app.classList.remove('ctl');go(+b.dataset.p);if(b.dataset.a)pick({...S.ayat[b.dataset.a]})}};
 // ---- offline: the whole mushaf on the phone ----
 const off$={ready:false,state:'offWait',done:0},home=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;let addAsk=null,offerT,getting=false;
 const offShow=()=>{$('got').style.transform=`scaleX(${off$.done})`;$('got').hidden=off$.state!=='offRun';const e=$('offRow');if(e)e.outerHTML=offRow()};
