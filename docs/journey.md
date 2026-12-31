@@ -288,7 +288,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted words replaced | 1 |
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
-| Words drawn alike in all 20 mushafs | 51,194 of 77,432 |
+| Words drawn alike in all 20 mushafs | 51,206 of 77,432 |
 | Recitations | 321, of which 314 can be followed ayah by ayah |
 
 ## What is not proven yet
