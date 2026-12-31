@@ -1,5 +1,5 @@
 """Puts back marks that the PDFs print away from their word or leave out, removes stray dots, and corrects misprinted vowels, misplaced
-ayah markers and a missing word. Only what is listed in marks.json, each approved by the project owner. Every shape comes from the mushafs themselves. Anything that is not exactly as listed stops the conversion.
+ayah markers and a missing word. Only what is listed in marks.json and letters.json, each approved by the project owner. Every shape comes from the mushafs themselves. Anything that is not exactly as listed stops the conversion.
 """
 import difflib, json, pathlib
 
@@ -102,6 +102,42 @@ def words(w, books):
     page[out[0]:out[-1] + 1] = new
 
 
+def room(page, y, w):
+    """Makes space for a letter that joins its neighbours, or closes the space of one taken out: what follows moves, and every space of the line gives an equal share."""
+    for i, g in enumerate(page):
+        if g[2] == y:
+            share = round(sum(g[1] <= x for x in w["spaces"]) * w["width"] / len(w["spaces"]))
+            page[i] = (g[0], g[1] + share - (w["width"] if g[1] < w["after"] else 0), *g[2:])
+
+
+def letters(books):
+    """The corrections of letters.json: shapes taken out of a line and shapes put in it, by their numbers in numbers.json."""
+    folder = pathlib.Path(__file__).parent
+    name = [bytes.fromhex(k) for k, _ in json.loads((folder / "numbers.json").read_text())["shapes"]]
+    done = json.loads((folder / "letters.json").read_text(encoding="utf-8"))
+    for w in done:
+        page = books[w["book"]][w["page"] - 1][2]
+        found = lambda x, shape=None: [i for i, g in enumerate(page) if g[1] == x and g[2] == w["y"] and shape in (None, g[0])]
+        line = lambda x: min((abs(g[1] - x), i) for i, g in enumerate(page) if g[2] == w["y"])[1]
+        at = []
+        for n, x in w["out"]:
+            i = found(x, name[n])
+            assert i, ("not as listed", w)
+            at.append(i[0])
+            del page[i[0]]
+        if "room" in w:
+            room(page, w["y"], w["room"])
+        new = [(name[n], x, w["y"], page[line(x)][3], tuple(bytes.fromhex(c[0][1:])) if c else (0, 0, 0), 0) for n, x, *c in w["put"]]
+        if new:
+            # a mark is written just before its letter
+            first = min(at) if at else line(w["put"][0][1])
+            page[first:first] = new
+        if "bottom" in w:  # the page was cut above the missing mark
+            size, box, page = books[w["book"]][w["page"] - 1]
+            books[w["book"]][w["page"] - 1] = (size, (*box[:3], w["bottom"]), page)
+    print(len(done), "words corrected")
+
+
 def fix(books):
     for w in LIST["move"]:
         glyphs = books[w["book"]][w["page"] - 1][2]
@@ -139,6 +175,7 @@ def fix(books):
         swap(w, books)
     for w in LIST["words"]:
         words(w, books)
+    letters(books)
     print(len(LIST["places"]) + len(LIST["swap"]), "ayah numbers moved back one word,", len(LIST["words"]), "words copied in")
     print(len(LIST["replace"]), "vowels corrected,", len(LIST["ayah_end"]), "ayah end moved")
     print(len(LIST["move"]), "marks put back,", len(LIST["remove"]), "stray marks removed,", len(LIST["add"]), "marks added")

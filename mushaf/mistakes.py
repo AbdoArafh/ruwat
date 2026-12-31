@@ -3,14 +3,14 @@
 
     python3 mushaf/mistakes.py
 
-Run it again whenever marks.json, ayah_numbers.json or letters_proposed.json changes.
+Run it again whenever marks.json, ayah_numbers.json, letters.json or letters_proposed.json changes.
 """
 import json, pathlib
 
 root = pathlib.Path(__file__).parent.parent
 read = lambda p: json.loads((root / p).read_text(encoding="utf-8"))
 riwayat, surahs, search = read("shared/riwayat.json"), read("shared/surahs.json"), read("shared/search.json")["ayat"]
-marks, numbers, letters = read("mushaf/marks.json"), read("mushaf/ayah_numbers.json")["wrong"], read("mushaf/letters_proposed.json")
+marks, numbers, letters = read("mushaf/marks.json"), read("mushaf/ayah_numbers.json")["wrong"], read("mushaf/letters.json") + read("mushaf/letters_proposed.json")
 # two narrators can share one PDF
 books = {}
 for r in riwayat:
@@ -40,7 +40,8 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|
 | Misprinted ayah numbers | {len(printed)} | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | {len(early)} | corrected | `mushaf/marks.json` |
-| Marks and letters found in stage 7 | {len(letters)} | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
+| Marks and letters found in stage 7 | {sum("approved" in x for x in letters)} | corrected | `mushaf/letters.json` |
+| Marks and letters found in stage 7 | {sum("approved" not in x for x in letters)} | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
 
 ## How to read the lists
 
@@ -70,8 +71,10 @@ for b, l in books.items():
     if e:
         out.append("\n**Found first, corrected**\n\n| Page | Kind | What | Why |\n|---|---|---|---|")
         out += [f"| {m['page']} | {KIND[k]} | {m['what']} | {m['why']} |" for k, m in sorted(e, key=lambda x: x[1]["page"])]
-    if l:
-        out.append("\n**Found in stage 7, waiting for approval**\n\n| Page | Line | Ayah | Word | Mistake | Source |\n|---|---|---|---|---|---|")
+    for l, state in ([x for x in l if "approved" in x], "corrected"), ([x for x in l if "approved" not in x], "waiting for approval"):
+        if not l:
+            continue
+        out.append(f"\n**Found in stage 7, {state}**\n\n| Page | Line | Ayah | Word | Mistake | Source |\n|---|---|---|---|---|---|")
         for x in sorted(l, key=lambda x: (x["page"], x["line"], list(map(int, x["word"].split(":"))))):
             s, h, w = x["word"].split(":")
             out.append(f"| {x['page']} | {x['line']} | {s}:{x['ayah']}{'' if int(h) == x['ayah'] else f' (Hafs {h})'} | {w} {word(x['word'])} | {x['what']} | {x['source']} |")

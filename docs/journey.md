@@ -379,6 +379,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Broken letters in the source text:** some marks and letters of the King Fahd words fell back to the phone's own font, because the fonts were older than the text. The fonts now match it.
 - **Send for review:** a button appears once a note is written. It wakes Claude in the chat. The word shows “Being checked” until then, and changes or leaves the list by itself.
 
+## 38. The first 113 corrections are in the app
+
+- **The owner approved 113 corrections,** in al-Fatihah to an-Nisa. They moved from `letters_proposed.json` to `letters.json`, and the converter now applies them.
+- **Checked:** only those words changed. Their word matches changed too, and no others did. All 113 were drawn by the app and looked at. The two app tests that were run pass.
+- **A mark below the page:** in 4:74 of Abu al-Harith the missing kasra is on the last line, and the PDF cuts the page above it. That page is now 4 points taller. Two corrections of Khallad that still wait have the same problem and are ready for it.
+- **A hole in a word:** in 2:5 of al-Susi, taking out the extra small alef left its space inside the word. Al-Duri has the same line with the same letters and no space there, so the space went to the gaps between the words.
+- **Left:** 510 corrections wait for approval.
+
+![Four of the corrected words, before and after](pictures/first-113.png)
+
 ## Numbers for posts
 
 | | |
