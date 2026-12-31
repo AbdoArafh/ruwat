@@ -450,6 +450,19 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **What is missing:** the font has every character that the published texts of Hafs and Shubah use. For Qalun, Warsh, al-Bazzi, al-Duri and as-Susi, 19 characters are missing. Some may only be another way of writing a letter that is there.
 - Nothing in the app has changed yet.
 
+## 44. The first pages of our own mushaf
+
+- **A rule first:** the owner's favourite mushaf is an inspiration. Nothing is copied or traced from it.
+- **Tried:** pages 8 to 15 in Hafs and Shubah, with the 120 line breaks of the 1405 AH mushaf, read from a scan by eye and checked against the words. Pages 1 to 7 were left out because no word there differs between the two.
+- **Nothing jumps:** each word has one place, as wide as its widest form. Of 1,054 words, ayah numbers and signs, only 8 change when the riwayah is switched. The places of all the others were compared on three screen sizes, and none moved.
+- **Colours:** the letters that differ in Shubah are magenta, or blue where a letter is merged into the next, as in the present mushafs.
+- **Filling the lines:** at first the spaces between words reached 1.3 times the size of the letters. Now the last letters of words grow long, then joins inside words. The widest space is 0.75, in one line, and 0.45 in the rest.
+- **What went wrong:** short words such as «من» were made long, which the favourite mushaf does not do. A long tanween touched the line below. In «وميكـٰٓئيل», which the font does not know, the small alef and madda ran into the ك. All are fixed, the last by hand.
+- **Checked:** 663 different words were drawn, and none has a mark that lies on a letter or another mark. Not tried on a real phone, and not yet reviewed as a mushaf.
+- The words come from the published texts of the King Fahd Complex, which are not in this repository.
+
+![Page 15 in Hafs and in Shubah](pictures/44-own-mushaf-trial.png)
+
 ## Numbers for posts
 
 | | |
