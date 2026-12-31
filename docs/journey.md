@@ -363,8 +363,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 ## 36. Every mistake of the PDFs in one list
 
 - **The owner asked** for everything wrong in the original PDFs to be written down in detail.
-- **The list:** [838 places](pdf-mistakes.md), mushaf by mushaf, with the page, the line, the word, what is wrong and how we know. It also has what looked wrong but was right.
+- **The list:** [837 places](pdf-mistakes.md), mushaf by mushaf, with the page, the line, the word, what is wrong and how we know. It also has what looked wrong but was right.
 - **Kept in step:** `mushaf/mistakes.py` writes it from the lists the converter uses.
+
+## 37. The first notes from the review
+
+- **One of the 626 was wrong:** in Rawh 2:114 the sukun of «لهم» is printed. The PDF stores it with the next word, so the script called it missing. The owner saw it. It is off the list, and 625 are left.
+- **The others were checked for the same thing:** a script looked beside each correction for a loose mark of the same kind, and the suspects were drawn and looked at. No other case.
+- **A word that could not be found:** the page gave only the Hafs ayah number, 89, where al-Bazzi has 88. Each word now has the page, the line and the ayah number of its own mushaf.
+- **Send for review:** a button appears once a note is written. It takes the word off the list until it is answered, and the answer is shown under the note.
 
 ## Numbers for posts
 

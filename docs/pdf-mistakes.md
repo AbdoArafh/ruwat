@@ -1,12 +1,12 @@
 # Mistakes in the PDF mushafs
 
-The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 838 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
+The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 837 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
 
 | Kind | Places | In the app | List |
 |---|---|---|---|
 | Misprinted ayah numbers | 190 | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | 22 | corrected | `mushaf/marks.json` |
-| Marks and letters found in stage 7 | 626 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
+| Marks and letters found in stage 7 | 625 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
 
 ## How to read the lists
 
@@ -39,7 +39,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | [Ibn Wardan, ابن وردان](#ibn-wardan-15) | 28 | 1 | 63 | 92 |
 | [Ibn Jammaz, ابن جماز](#ibn-jammaz-16) | 28 | 1 | 63 | 92 |
 | [Ruways, رويس](#ruways-17) | 9 | 2 | 11 | 22 |
-| [Rawh, روح](#rawh-18) | 8 | 1 | 18 | 27 |
+| [Rawh, روح](#rawh-18) | 8 | 1 | 17 | 26 |
 | [Ishaq and Idris, إسحاق وإدريس](#ishaq-and-idris-19) | 0 | 0 | 12 | 12 |
 
 ## Qalun 1
@@ -1155,7 +1155,6 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
-| 18 | 7 | 2:114 | 22 لهم | Missing sukun on م | printed mushaf, page 18 |
 | 32 | 2 | 2:203 | 10 فلا | Missing fatha on ف | printed mushaf, page 32 |
 | 37 | 3 | 2:230 (Hafs 231) | 25 هزوا | Missing damma on ز | printed mushaf, page 37 |
 | 46 | 4 | 2:272 (Hafs 271) | 13 ويكفر | Missing fatha on و | printed mushaf, page 46 |
@@ -1202,6 +1201,7 @@ These looked wrong to a script. Each was drawn and looked at, and was found righ
 - Hafs 33:66, word 11. Khalaf and Ruways 76:15, word 8. Qalun 27:87, word 17. Al-Asbahani 18:57.
 - Tanween in 2:163, 5:115, 9:106, 12:53 and 53:50.
 - Abu al-Harith and al-Duri from al-Kisai 7:26: the fatha is in its place on the page. The file only stores it with the next word.
+- Rawh 2:114, word 22: the sukun is printed. The file only stores it with the next word. Found by the owner.
 - Khalaf 2:100: the word that seemed missing is at the end of the line before.
 
 ## Oddities in the files

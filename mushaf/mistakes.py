@@ -83,6 +83,7 @@ These looked wrong to a script. Each was drawn and looked at, and was found righ
 - Hafs 33:66, word 11. Khalaf and Ruways 76:15, word 8. Qalun 27:87, word 17. Al-Asbahani 18:57.
 - Tanween in 2:163, 5:115, 9:106, 12:53 and 53:50.
 - Abu al-Harith and al-Duri from al-Kisai 7:26: the fatha is in its place on the page. The file only stores it with the next word.
+- Rawh 2:114, word 22: the sukun is printed. The file only stores it with the next word. Found by the owner.
 - Khalaf 2:100: the word that seemed missing is at the end of the line before.
 
 ## Oddities in the files

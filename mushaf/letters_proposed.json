@@ -557,7 +557,6 @@
 {"book": 17, "page": 531, "y": 11438, "word": "55:2:1", "out": [], "put": [[0, 15827]], "source": "printed mushaf, page 531", "ayah": 1, "line": 6, "what": "Missing fatha on ع"},
 {"book": 17, "page": 549, "y": 13959, "word": "60:3:4", "out": [], "put": [[63, 3117]], "source": "printed mushaf, page 549", "ayah": 3, "line": 8, "what": "Missing fatha on لا"},
 {"book": 17, "page": 555, "y": 22483, "word": "63:10:13", "out": [], "put": [[14, 3430]], "source": "printed mushaf, page 555", "ayah": 10, "line": 12, "what": "Missing sukun on و"},
-{"book": 18, "page": 18, "y": 12290, "word": "2:114:22", "out": [], "put": [[14, 16755]], "source": "printed mushaf, page 18", "ayah": 114, "line": 7, "what": "Missing sukun on م"},
 {"book": 18, "page": 32, "y": 3894, "word": "2:203:10", "out": [], "put": [[4, 15364]], "source": "printed mushaf, page 32", "ayah": 203, "line": 2, "what": "Missing fatha on ف"},
 {"book": 18, "page": 37, "y": 5330, "word": "2:231:25", "out": [], "put": [[133, 3507]], "source": "printed mushaf, page 37", "ayah": 230, "line": 3, "what": "Missing damma on ز"},
 {"book": 18, "page": 46, "y": 7323, "word": "2:271:13", "out": [], "put": [[2, 12079]], "source": "printed mushaf, page 46", "ayah": 272, "line": 4, "what": "Missing fatha on و"},
