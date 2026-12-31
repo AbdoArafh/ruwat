@@ -208,6 +208,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The book under the notes before, and in its own tab](pictures/book-tab.png)
 
+## 22. The book goes to the ayah, and a word says when it differs
+
+- **The book's place:** Al-Mawsuah al-Quraniyyah speaks of ayat, so its tab moved from the word to the ayah, beside the tafsirs. It is added from the list of texts, which has a new group for the readings, and still nothing is asked for until its tab is open.
+- **Word or ayah:** the button that said "Ayah" or "Word" is now two arrows: opening, for the whole ayah, and closing, for a word. A tap on the chosen word also opens to its ayah, with no button.
+- **Meanings follow Hafs:** the owner noticed that meaning, grammar and form are written for Hafs only. In 2:10, for example, Qalun reads one word with a shadda that Hafs does not have, and its meaning changes from lying to denying. Where the mushaf draws a word otherwise than Hafs, a line above the explanation now says so: 2,169 words of 77,432 in Qalun, 9,804 in Warsh. This goes by the drawing, so it also counts words whose meaning is the same.
+- **Checked:** 13 new checks and all the earlier ones, in a desktop browser at phone sizes.
+
+![The labelled button before, the arrows, and the line on a word that differs from Hafs](pictures/word-ayah.png)
+
 ## Numbers for posts
 
 | | |

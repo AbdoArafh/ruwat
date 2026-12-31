@@ -2,10 +2,12 @@
 // shared/texts.json lists the texts. Each is cut in pieces of about 90 KB, so the ayah on the screen comes first
 // and the rest follows behind it. Nothing is downloaded until the reader chooses it.
 let TX=[],txWait=null,txStop='';const HAVE={},PIECES=new Map(),BUSY=new Map();
-const textsReady=()=>txWait??=json('texts.json').then(async l=>{TX=l;for(const b of l)HAVE[b.id]=new Set();S.texts=S.texts.filter(bookT);await survey()}).catch(e=>{txWait=null;throw e});
+const textsReady=()=>txWait??=json('texts.json').then(async l=>{TX=[...l,LIVE];for(const b of TX)HAVE[b.id]=new Set();S.texts=S.texts.filter(bookT);await survey()}).catch(e=>{txWait=null;throw e});
 const bookT=id=>TX.find(b=>b.id===id),urlT=(b,i)=>new URL(`texts/${b.id}-${b.key}/${i}.bin`,location.href).href,boxT=()=>self.caches?caches.open('texts').catch(()=>null):Promise.resolve(null);
-const chosenT=()=>grouped().flatMap(([,l])=>l).filter(b=>S.texts.includes(b.id)),grouped=()=>(S.ar?['ar','en']:['en','ar']).map(l=>[l,TX.filter(b=>b.lang===l)]);
-const sizeT=b=>b.pieces.reduce((n,p)=>n+p[1],0),doneT=b=>b.pieces.reduce((n,p,i)=>n+(HAVE[b.id].has(i)?p[1]:0),0)/sizeT(b),fullT=b=>HAVE[b.id].size===b.pieces.length;
+const chosenT=()=>grouped().flatMap(([,l])=>l).filter(b=>S.texts.includes(b.id)),grouped=()=>(S.ar?['ar','qiraat','en']:['en','ar','qiraat']).map(l=>[l,TX.filter(b=>b.lang===l)]);
+// a book that is read live: nothing of it is kept, see book.js
+const LIVE={id:'abyari',lang:'qiraat',live:true,ar:'الأبياري',en:'Al-Abyari',byAr:'الموسوعة القرآنية، إبراهيم الأبياري',byEn:'Al-Mawsuah al-Quraniyyah, Ibrahim al-Abyari',pieces:[]};
+const sizeT=b=>b.pieces.reduce((n,p)=>n+p[1],0),doneT=b=>b.pieces.reduce((n,p,i)=>n+(HAVE[b.id].has(i)?p[1]:0),0)/(sizeT(b)||1),fullT=b=>HAVE[b.id].size===b.pieces.length;
 const mb=n=>{const x=(Math.max(n,5e4)/1e6).toFixed(1);return S.ar?`${num(x).replace('.','٫')} م.ب`:`${x} MB`};
 // what is on the phone already; an older version of a text is removed
 async function survey(){const c=await boxT();if(!c)return;const at=new Map(TX.flatMap(b=>b.pieces.map((_,i)=>[urlT(b,i),[b.id,i]])));for(const r of await c.keys()){const x=at.get(r.url);if(x&&S.texts.includes(x[0]))HAVE[x[0]].add(x[1]);else c.delete(r)}}
@@ -23,10 +25,10 @@ async function dropT(id){S.texts=S.texts.filter(i=>i!==id);if(S.text===id)S.text
 {const again=()=>{if(S.texts.length&&document.visibilityState==='visible')textsReady().then(pump).catch(()=>{})};addEventListener('online',again);document.addEventListener('visibilitychange',again);setTimeout(again,3000)}
 
 // ---- the list of texts: in its own screen, and in the reading sheet while nothing is chosen ----
-const rowT=b=>{const on=S.texts.includes(b.id),full=on&&fullT(b),n=Math.floor(doneT(b)*100),name=b[S.ar?'ar':'en'],say=full?t('onDevice'):on?`${txStop?t(txStop):t('offRun1')} ${loc(n)}%`:'';
-  return`<div class="set tb" data-b="${b.id}"><p>${name}<small>${b[S.ar?'byAr':'byEn']}</small><small class="st">${say||mb(sizeT(b))}</small></p>${on?`<button class="ic" data-del="${b.id}" aria-label="${t('delete')} ${name}">${svg(full?'trash':'x')}</button>`:`<button class="ic" data-get="${b.id}" aria-label="${t('offGet')} ${name}">${svg('get')}</button>`}<i style="transform:scaleX(${on&&!full?doneT(b):0})"></i></div>`};
+const rowT=b=>{const on=S.texts.includes(b.id),full=on&&fullT(b),n=Math.floor(doneT(b)*100),name=b[S.ar?'ar':'en'],say=b.live?t('live'):full?t('onDevice'):on?`${txStop?t(txStop):t('offRun1')} ${loc(n)}%`:'';
+  return`<div class="set tb" data-b="${b.id}"><p>${name}<small>${b[S.ar?'byAr':'byEn']}</small><small class="st">${say||mb(sizeT(b))}</small></p>${on?`<button class="ic" data-del="${b.id}" aria-label="${t('delete')} ${name}">${svg(full?'trash':'x')}</button>`:`<button class="ic" data-get="${b.id}" aria-label="${t(b.live?'addText':'offGet')} ${name}">${svg(b.live?'plus':'get')}</button>`}<i style="transform:scaleX(${on&&!full?doneT(b):0})"></i></div>`};
 const wordRow=()=>`<h3 class="grp">${t('in_word')}</h3>${rowT(bookT('words'))}`;
-const restT=l=>TX.filter(b=>!S.texts.includes(b.id)&&(!l||b.lang===l));
+const restT=l=>TX.filter(b=>!b.live&&!S.texts.includes(b.id)&&(!l||b.lang===l));
 const headT=l=>{const rest=restT(l);return`<div class="grp all" data-g="${l}"><h3>${t('in_'+l)}</h3>${rest.length?`<small>${mb(rest.reduce((n,b)=>n+sizeT(b),0))}</small><button class="ic" data-all="${l}" aria-label="${t('allGet')}: ${t('in_'+l)}">${svg('get')}</button>`:''}</div>`};
 const listT=()=>grouped().map(([l,x])=>headT(l)+x.map(rowT).join('')).join('')+wordRow()+`<p class="say">${t('hafsNote')}</p>`;
 const allT=()=>{const rest=restT();return`<div class="set tb1" id="txAll"><p>${t('allTexts')}<small>${rest.length?mb(rest.reduce((n,b)=>n+sizeT(b),0)):t('allChosen')}</small></p>${rest.length?`<button class="ic" data-all="" aria-label="${t('allGet')}">${svg('get')}</button>`:''}</div>`};
@@ -37,13 +39,13 @@ const textRow=()=>`<button class="set go" id="txRow"><p>${t('texts')}<small>${S.
 app.addEventListener('click',e=>{const g=e.target.closest('[data-get]'),d=e.target.closest('[data-del]');if(g){const b=g.dataset.get;if(g.closest('#sRead')&&b!=='words')S.text=b;takeT([b]);if(READ.on)readAll(1)}else if(d)dropT(d.dataset.del);else{const a=e.target.closest('.sheet [data-all]');if(a&&TX.length&&!a.closest('#sFind'))askAll(a.dataset.all)}});
 // one tap would start about 20 MB, so this one asks first
 function askAll(g){const l=restT(g);askBox(t(g?'askAll_'+g:'askAll'),t('askAllS').replace('#',loc(l.length)).replace('#',mb(l.reduce((n,b)=>n+sizeT(b),0))),t('cancel'),t('offGet'),()=>takeT(chosenLast(g)))}
-const chosenLast=g=>g?TX.filter(b=>b.lang===g).map(b=>b.id):[...grouped().flatMap(([,l])=>l).map(b=>b.id),'words'];
+const chosenLast=g=>g?TX.filter(b=>b.lang===g&&!b.live).map(b=>b.id):[...grouped().flatMap(([,l])=>l).filter(b=>!b.live).map(b=>b.id),'words'];
 
 // ---- the reading sheet ----
 // From the bottom, so the page and its ayah stay in sight. On a wide screen it stands beside the ayah instead.
 // READ.low is how much of the page it covers from below; the page may be scrolled that much further.
 const READ={on:false,o:0,low:0,x:0,y:0,full:false,side:false},rd=$('sRead');let stopR=()=>{},stopLow=()=>{},stopP=()=>{},paneX=0;
-rd.innerHTML=`<div class="grab"><header><h2 id="rdName" aria-live="polite"></h2><button class="to" id="rdTo"></button><button class="ic" id="rdKeep"></button><button class="ic" id="rdShare"></button><button class="ic" data-x></button></header></div><div id="rdBody"><div class="rtabs" id="rdTabs"></div><div class="rd" id="rdView">${'<div class="pane"></div>'.repeat(3)}</div></div>`;
+rd.innerHTML=`<div class="grab"><header><h2 id="rdName" aria-live="polite"></h2><button class="ic" id="rdTo"></button><button class="ic" id="rdKeep"></button><button class="ic" id="rdShare"></button><button class="ic" data-x></button></header></div><div id="rdBody"><div class="rtabs" id="rdTabs"></div><div class="rd" id="rdView">${'<div class="pane"></div>'.repeat(3)}</div></div>`;
 let panes=[...rd.querySelectorAll('.pane')];const view=$('rdView'); // the ayah before, this one, the one after
 $('rdShare').innerHTML=svg('share');rd.querySelector('[data-x]').innerHTML=svg('x');
 // the places of an ayah of this mushaf in the Hafs count, which the texts follow
@@ -54,9 +56,11 @@ const escT=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 function textHtml(s,b){const notes=[],n=i=>b.lang==='ar'?num(i):i;let h=escT(s).replace(/\u0001([^\u0002]*)\u0002/g,(_,x)=>`\u0001${notes.push(x)}\u0002`);
   if(b.lang==='ar')h=h.replace(/\{([^{}\n]*)\}/g,'<q>﴿$1﴾</q>');h=h.replace(/\u0003([^\u0004]*)\u0004/g,'<b>$1</b>').replace(/\s*\u0001(\d+)\u0002/g,(_,i)=>`<button class="fn" aria-expanded="false" aria-label="${t('note')} ${n(i)}">${n(i)}</button><span class="note" hidden>${notes[i-1].trim().replace(/\n/g,'<br>')}</span>`);
   return h.split('\n').map(p=>`<p>${p}</p>`).join('')}
-async function textOf(b,o){const at=hafsOf(book(),o),parts=[];for(const h of at.h){const i=pieceAt(b,h),list=await pieceT(b,i),k=h-b.pieces[i][0];let a=k,z=k;while(list[a]===null)a--;while(list[z+1]===null)z++;if(parts.at(-1)?.a!==a+b.pieces[i][0])parts.push({a:a+b.pieces[i][0],n:z-a+1,s:list[a]})}
-  const d=b.lang==='ar'?num:String,by=b[b.lang==='ar'?'byAr':'byEn'];
-  return`<div class="tx" lang="${b.lang}" dir="${b.lang==='ar'?'rtl':'ltr'}">`+parts.map(p=>{const v=p.a-HF[at.s]+1,label=p.n>1?`${T[b.lang].ayatOf} ${d(v)}–${d(v+p.n-1)}`:parts.length>1?`${T[b.lang].ayah} ${d(v)}`:'';return(label?`<p class="lab">${label}</p>`:'')+(p.s?textHtml(p.s,b):`<p class="lab">${T[b.lang].noTafsir}</p>`)}).join('')+`<p class="by">${by}${b.version?`<br><a href="${b.url}" target="_blank" rel="noopener">QuranEnc.com</a> ${b.version}`:b.id==='muyassar'||b.id.startsWith('mukhtasar')?'':`<br>${T[b.lang].from}`}</p></div>`}
+// the readings of an ayah: [place, [how, narrators]..., narrators the source leaves out]
+const waysHtml=l=>l.map(([w,ways,miss])=>`<h4>${escT(w)}</h4>`+ways.map(([how,who])=>`<p><b>${escT(who)}</b><br>${escT(how).replace(/\d+/g,n=>num(n))}</p>`).join('')+(miss?`<p class="lab">لم يذكر المصدر هنا: ${escT(miss)}</p>`:'')).join('');
+async function textOf(b,o){const at=hafsOf(book(),o),parts=[];if(b.live)return bookTab(at.h);const lg=b.lang==='en'?'en':'ar';for(const h of at.h){const i=pieceAt(b,h),list=await pieceT(b,i),k=h-b.pieces[i][0];let a=k,z=k;while(list[a]===null)a--;while(list[z+1]===null)z++;if(parts.at(-1)?.a!==a+b.pieces[i][0])parts.push({a:a+b.pieces[i][0],n:z-a+1,s:list[a]})}
+  const d=lg==='ar'?num:String,by=b[lg==='ar'?'byAr':'byEn'];
+  return`<div class="tx" lang="${lg}" dir="${lg==='ar'?'rtl':'ltr'}">`+parts.map(p=>{const v=p.a-HF[at.s]+1,label=p.n>1?`${T[lg].ayatOf} ${d(v)}–${d(v+p.n-1)}`:parts.length>1?`${T[lg].ayah} ${d(v)}`:'';return(label?`<p class="lab">${label}</p>`:'')+(Array.isArray(p.s)?waysHtml(p.s):p.s?textHtml(p.s,b):`<p class="lab">${T[lg][b.lang==='qiraat'?'noWays':'noTafsir']}</p>`)}).join('')+`<p class="by">${by}${b.version?`<br><a href="${b.url}" target="_blank" rel="noopener">${b.site||'QuranEnc.com'}</a> ${b.version}`:b.id==='muyassar'||b.id.startsWith('mukhtasar')?'':`<br>${T[lg].from}`}</p></div>`}
 // puts an ayah in a pane; a slow download says so instead of leaving it empty
 async function fillPane(p,o){p.wkey='';const b=bookT(S.text),all=ayatOf(book()).all,key=[S.text,b&&S.texts.includes(b.id),book(),o,S.ar].join();if(p.key===key)return;p.key=key;p.scrollTop=0;
   if(o<0||o>=all.length){p.innerHTML='';return}
@@ -71,7 +75,7 @@ let swapN=0;const GLIDE='cubic-bezier(.2,.75,.25,1)';
 function swap(el,change,dir=0){const n=++swapN;if(calm.matches||!el.animate)return change();const x=d=>`translateX(${d*22}px)`,out=el.animate([{},{opacity:0,transform:x(-dir)}],{duration:120,easing:'ease-in',fill:'forwards'});
   out.finished.then(async()=>{if(n===swapN)await Promise.race([change(),new Promise(r=>setTimeout(r,260))]);out.cancel();if(n===swapN)el.animate([{opacity:0,transform:x(dir)},{}],{duration:340,easing:GLIDE})}).catch(()=>{})}
 function placePanes(){panes.forEach((p,i)=>{p.style.transform=`translateX(${(1-i)*view.clientWidth+paneX}px)`;p.inert=i!==1})}
-function readName(){const word=wordy();$('rdTo').textContent=t(word?'ayah':'word');rd.classList.toggle('word',word);const b=book(),o=READ.o,a=ayatOf(b).all[o],h=hafsOf(b,o),same=h.from===a.n&&h.to===a.n;$('rdName').innerHTML=nameOf(b,o)+(same?'':` <small>${t('inHafs')} ${loc(h.from)}${h.to>h.from?'–'+loc(h.to):''}</small>`)}
+function readName(){const word=wordy();wider($('rdTo'),word);rd.classList.toggle('word',word);const b=book(),o=READ.o,a=ayatOf(b).all[o],h=hafsOf(b,o),same=h.from===a.n&&h.to===a.n;$('rdName').innerHTML=nameOf(b,o)+(same?'':` <small>${t('inHafs')} ${loc(h.from)}${h.to>h.from?'–'+loc(h.to):''}</small>`)}
 function readAll(dir){readTabs();if(wordy())return readWord(dir);const fillAll=()=>{const main=fillPane(panes[1],READ.o);fillPane(panes[0],READ.o-1);fillPane(panes[2],READ.o+1);return main};placePanes();dir===undefined?fillAll():swap(view,fillAll,dir)}
 async function readWord(dir){const at=SEL,b=book(),ws=await hereW(b);if(SEL!==at||book()!==b||!READ.on)return;if(!ws.length){panes.forEach((p,i)=>{p.key='';p.wkey='';p.innerHTML=i===1?`<p class="say">${t('w_here')}</p>`:''});READ.near=null;return}
   const w={...at.w,b,o:ws[0].o,i:ws[0].i};READ.o=w.o;readName();const near=around(w),fillAll=()=>{near.then(n=>{if(READ.near===n&&wordy()){fillWord(panes[0],n[0]);fillWord(panes[2],n[2])}});return fillWord(panes[1],w)};placePanes();return dir===undefined?fillAll():swap(view,fillAll,dir)}

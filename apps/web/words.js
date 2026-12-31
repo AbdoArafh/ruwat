@@ -33,7 +33,8 @@ async function nextWord({b,o,i},d){let l=await realOf(b,o);if(l[i+d])return refO
 
 async function stepWord(d){const at=SEL,b=book(),here=(await hereW())[0];if(!here)return;const w=await nextWord({b,o:here.o,i:here.i},d);if(!w||SEL!==at)return;const n=(await realOf(b,w.o))[w.i].n;if(n<S.page||n>=S.page+step())go(n);seek=true;pickWord(w)}
 
-// from the word to its ayah and back
+// from the word to its ayah and back: by a tap on the chosen word, or by the button, whose arrows open or close
+const wider=(e,word)=>{e.innerHTML=svg(word?'wide':'narrow');e.title=t(word?'toAyah':'toWord');e.setAttribute('aria-label',e.title)};
 async function turnTo(ay){if(!SEL||wordy()===!ay)return;if(ay)return pick({...SEL,ay:true});const at=SEL,b=book();let w=SEL.w;if(w&&!(await hereW(b,w)).length)w=null;w??=await refOf(b,selAyah(),0);if(SEL===at&&book()===b)pick({...startOf(b,w.b===b?w.o:selAyah()),w})}
 
 // ---- drawing a word: cut from the page, pause signs left out ----
@@ -42,15 +43,17 @@ function drawWord(c,ws,size,wide=1e9,middle){const L=[];let x=0;for(const w of w
   const box=[e[0]-40,Math.min(e[1]-40,-1150),e[2]+40,Math.max(e[3]+40,620)],s=Math.min(size/1770,wide/(box[2]-box[0])),q=Math.min(3,devicePixelRatio||1),w=(box[2]-box[0])*s,h=(box[3]-box[1])*s;c.width=Math.ceil(w*q);c.height=Math.ceil(h*q);c.style.width=w+'px';c.style.height=h+'px';paint(c.getContext('2d'),{box,L},s*q,0,0,S.theme)}
 
 // ---- the word in the reading sheet ----
-const WT=['means','irab','sarf','qiraat','abyari'];let wt='means';
+const WT=['means','irab','sarf','qiraat'];let wt='means';
 const wordTabs=()=>WT.map(k=>`<button role="tab" data-wt="${k}">${t('w_'+k)}</button>`).join('')+'<i></i>';
 const AR=i=>RIWAYAT[i].ar+(RIWAYAT.filter(r=>r.ar===RIWAYAT[i].ar).length>1?` عن ${RIWAYAT[i].arFrom}`:'');
 // what the source says about the readings: lines of @readers/how, for stopping on the word and for joining it
 const readHtml=(say,note)=>`<div class="tx" lang="ar" dir="rtl">`+(say?say.split('\n').flatMap(l=>l[0]==='#'?[`<h4>${escT(l.slice(1))}</h4>`]:l.split('@').filter(x=>x.trim()).map(x=>{const[who,...how]=x.split('/');return how.length?`<p><b>${escT(who.trim())}</b><br>${escT(how.join('/').trim())}</p>`:`<p>${escT(x)}</p>`})).join(''):`<p>${'لا خلاف بين القراء في هذا الموضع'}</p>`)+(note?`<h4>التوجيه</h4>${textHtml(note,{lang:'ar'})}`:'')+`<p class="by">${T.ar.from}</p></div>`;
-async function wordHtml(w){const b=bookT('words');if(w.h<0)return`<p class="say">${t('w_none')}</p>`;if(wt==='abyari')return bookTab(w.h);const q=wt==='qiraat';
+async function wordHtml(w){const b=bookT('words');if(w.h<0)return`<p class="say">${t('w_none')}</p>`;const q=wt==='qiraat';
   if(!TX.length)await textsReady();if(!S.texts.includes('words'))return`<p class="say">${t('w_get')}</p>${rowT(bookT('words'))}`;
   const n=pieceAt(bookT('words'),w.h),c=await pieceT(bookT('words'),n),at=k=>c[k][w.h-bookT('words').pieces[n][0]][w.k];
-  if(q)return readHtml(at(4),at(5));const root=at(3);return`<div class="tx" lang="ar" dir="rtl">${wt==='sarf'&&root?`<p class="root"><span>الجذر</span> <b>${escT(root)}</b></p>`:''}${textHtml(at(WT.indexOf(wt)),{lang:'ar'})}<p class="by">${T.ar.from}</p></div>`}
+  if(q)return readHtml(at(4),at(5));await wordsReady();const root=at(3);return(notHafs(w)?`<p class="hf">${t('w_hafs')}</p>`:'')+`<div class="tx" lang="ar" dir="rtl">${wt==='sarf'&&root?`<p class="root"><span>الجذر</span> <b>${escT(root)}</b></p>`:''}${textHtml(at(WT.indexOf(wt)),{lang:'ar'})}<p class="by">${T.ar.from}</p></div>`}
+// the meaning, grammar and form are written for Hafs; true if the mushaf on the screen draws the word otherwise
+const notHafs=w=>{const k=WD.kinds[WD.word[WD.at[w.h]+w.k]],c=k[WD.books.indexOf(book())];return c==='.'||c!==k[WD.books.indexOf(10)]};
 // how the riwayat draw the word, one tile for each drawing; a tap opens that mushaf at this word
 async function wordTiles(e,w){await wordsReady();if(w.h<0)return;const kind=WD.kinds[WD.word[WD.at[w.h]+w.k]],by=new Map(),none=[];R.forEach(([b],i)=>{const c=kind[WD.books.indexOf(b)];if(c==='.')none.push(i);else by.has(c)?by.get(c).push(i):by.set(c,[i])});
   if(by.size===1&&!none.length){e.innerHTML='<p class="say">تُرسم هكذا في جميع الروايات</p>';return}

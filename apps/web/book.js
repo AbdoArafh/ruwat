@@ -19,7 +19,7 @@ function headsOf(text,ayat,last=1){const b=ayat.map(BONE),out=[];
 // what the text says on one ayah; the pages may begin in another ayah, so nearby beginnings are tried
 function onAyah(text,s,ayat,a){const x=partOf(text,s);for(const last of[a-3,1,a]){const h=headsOf(x,ayat,Math.max(1,last)),l=h.flatMap((m,i)=>m.f<=a&&a<=m.l?[x.slice(m.at,h[i+1]?.at).replace(/^[\d\s،,]+- */,'').trim()]:[]);if(l.length)return l}return[]}
 // ---- end of the shared part ----
-// It has its own tab in the word panel, with all it says on the ayah, and is asked for only when that tab is open.
+// It is one of the texts of an ayah, beside the tafsirs, and is asked for only when it is open.
 const BK={index:null,got:new Map()};
 const bookIndex=()=>BK.index??=json('qiraat_book.json').catch(e=>{BK.index=null;throw e});
 function bookPages(book,v,p,n){const k=[v,p,n].join();let job=BK.got.get(k);if(!job){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
@@ -31,5 +31,5 @@ async function bookSays(h){const s=surahOfHafs(h),a=h-HF[s]+1,[x,ix]=await Promi
   if(!say.length)throw Error('not there');return{say,v:rows[0][2],p:rows[0][3],url:`https://quranpedia.net/book/${x.book}/${rows[0][2]}/${rows[0][3]}`}}
 // The book quotes the whole ayah before the first word. The ayah is already on the page, so it is left out here.
 const justWord=(l,i,all)=>{if(i)return[l];const m=l.match(/^(?:\([^)]*\)|.*[\u064b-\u0652]\S*)\s+([^\u064b-\u0652]+:)\s*$/);if(m)return[m[1]];return/^\([^)]*\)\s*$|[\u064b-\u0652]\S*\s*$/.test(l)&&/:\s*$/.test(all[1]||'')?[]:[l]};
-const bookHtml=({say,v,p,url})=>say.map(t=>t.replace(/ +(?=\d{1,2}- *\D)/g,'\n').split('\n').filter(l=>l.trim()).flatMap(justWord).map(l=>{l=escT(l.trim()).replace(/\d+/g,n=>num(n));if(/^و?قر[ئى][^ ]{0,3}:$/.test(l))return`<p class="rq">${l}</p>`;return/:$/.test(l)?`<h4>${l.slice(0,-1)}</h4>`:`<p>${l}</p>`}).join('')).join('')+`<p class="by">الموسوعة القرآنية، إبراهيم الأبياري، ج ${num(v)}، ص ${num(p)}<br>يذكر الكتاب القراءات المتواترة والشاذة<br><a href="${url}" target="_blank" rel="noopener">quranpedia.net</a></p>`;
-async function bookTab(h){const d=await bookSays(h);return d?`<div class="tx bk" lang="ar" dir="rtl">${bookHtml(d)}</div>`:`<p class="say">${T.ar.bookNone}</p>`}
+const bookHtml=({say,v,p,url})=>say.map(t=>t.replace(/ +(?=\d{1,2}- *\D)/g,'\n').split('\n').filter(l=>l.trim()).flatMap(justWord).map(l=>{l=escT(l.trim()).replace(/\d+/g,n=>num(n));if(/^و?قر[ئى][^ ]{0,3}:$/.test(l))return`<p class="rq">${l}</p>`;return/:$/.test(l)&&l.length<46?`<h4>${l.slice(0,-1)}</h4>`:`<p>${l}</p>`}).join('')).join('')+`<p class="by">الموسوعة القرآنية، إبراهيم الأبياري، ج ${num(v)}، ص ${num(p)}<br>يذكر الكتاب القراءات المتواترة والشاذة<br><a href="${url}" target="_blank" rel="noopener">quranpedia.net</a></p>`;
+async function bookTab(h){const l=(await Promise.all(h.map(bookSays))).filter(Boolean);return l.length?`<div class="tx bk" lang="ar" dir="rtl">${l.map(bookHtml).join('')}</div>`:`<div class="tx" lang="ar" dir="rtl"><p class="lab">${T.ar.bookNone}</p></div>`}
