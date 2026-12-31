@@ -496,6 +496,14 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Three lines of page 14, before and after](pictures/47-word-places.png)
 
+## 48. A trial with the calligrapher's own letters
+
+- **The owner's decision:** stop reshaping the open font, and copy the first edition (1405 AH) itself.
+- **A better scan:** ours had 759 by 1,100 dots for a whole page, and its letters came out wobbly. Another copy online has 1,654 by 2,782 and is clean black on white. Its editor moved the words slightly apart and drew other ayah frames.
+- **Made:** pages 8 to 15 traced into sharp shapes. For Shubah, the 8 words that differ were put together only from strokes on the same eight pages: a hamza from one word, two dots from another.
+- **Checked:** every page against its scan. Over about 450,000 dots of ink on each page, at most 3 are more than one dot away. No added mark touches another. Not tried on a real phone, and the 8 words still need the owner's review.
+- **Kept private:** the pages, the scan and the shapes are not in this repository, nor in the app, until the rights of the 1405 AH edition are settled.
+
 ## Numbers for posts
 
 | | |
