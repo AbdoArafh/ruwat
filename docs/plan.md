@@ -48,8 +48,8 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Meaning, grammar and form are written for Hafs. A word drawn otherwise in the riwayah on the screen says so. To do: a source that explains such words in the other riwayat.
    - For review: in Qalun's mushaf, the last letter of «الكافرين» in 2:34 has no fatha, the only such place there.
    - For review: three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
-5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist. Built, with 320 recitations of all the riwayat. To check on a phone: playing with the screen locked. To do: smaller recordings, for slow internet.
-   - To add: Ash-Shu'ara and part of An-Naml in Ruways, read by Sheikh Abdul Fattah Al-Marsafi (died 1409 AH). Known only from [YouTube](https://www.youtube.com/watch?v=1BDmqJCn0Ro) so far. It needs the audio file, a place to host it, and ayah timings.
+5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist. Built, with 321 recitations of all the riwayat. To check on a phone: playing with the screen locked.
+   - Added: Ash-Shu'ara and An-Naml 1 to 14 in Ruways, read by Sheikh Abdul Fattah Al-Marsafi (died 1409 AH), the first recitation we host ourselves.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
    - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.
@@ -73,6 +73,8 @@ Each stage is built and tested in the web app first. The Android app then follow
    - The other 222 are mostly misprints, or lines that are not headings. The rest of the ayah must stay visible, so that a failed match hides nothing.
 
 **Far future, after everything above:** for riwayat that have published recordings but no ayah timings, make the timings with free, open models, check them, and publish them for everyone.
+
+**Later stage, smaller recordings for slow internet:** the 320 recitations take about 406 GB. Opus at 24 kbps makes a 128 kbps recording about four times smaller, and stays close to the original by PESQ, a standard measure of speech quality (4.28 of 4.64 for Al-Husary in Qalun). At seven times smaller the loss is plain. The copies need a host: GitHub recommends under 5 GB for a repository, and browsers cannot keep files from its releases. Hugging Face and Cloudflare R2 are the candidates.
 
 **After the far future:** build the web app with Vite, with real modules instead of parts joined into one file.
 

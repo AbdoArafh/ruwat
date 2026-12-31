@@ -83,6 +83,8 @@ worker = (web / "sw.js").read_text()
 assert worker.count("{}/*FILES*/") == 1
 (out / "sw.js").write_text(worker.replace("{}/*FILES*/", json.dumps(files, separators=(",", ":"))))
 shutil.copy(web / "_headers", out / "_headers")
+# Recitations that are nowhere else to be found. Also outside the offline list: listen.js keeps the chosen ones.
+shutil.copytree(shared / "recitations", out / "recitations")
 for b in texts:
     shutil.copytree(shared / "texts" / b["id"], out / "texts" / f"{b['id']}-{b['key']}")
 print(f"{len(files)} files, {sum(s for _, s in files.values()) / 1e6:.1f} MB in {out}")

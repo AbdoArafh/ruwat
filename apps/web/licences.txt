@@ -12,6 +12,8 @@ Noor International Center (Saheeh International); Rowwad Translation Center;
 Muhammad Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan.
 
 Recitations: played from Quranpedia.net and mp3quran.net, listed by the Quranpedia API. They belong to their reciters and publishers.
+Ayah times of the recitation of Al-Marsafi: made with quran-fastconformer-ctc-ar by mrmuminov, CC BY 4.0,
+https://huggingface.co/mrmuminov/quran-fastconformer-ctc-ar.
 
 ----------------------------------------
 

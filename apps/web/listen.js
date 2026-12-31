@@ -10,11 +10,10 @@ const recT=id=>QARI.find(q=>q.id===+id),qName=q=>q[S.ar?'ar':'en'],qariOf=i=>QAR
 // the one the reader chose for this riwayah; before that, Al-Husary where he recorded it
 const chosenQ=i=>{const l=qariOf(i);return l.find(q=>q.id===S.qari[i])||l.find(q=>q.id===(i===10?35:0)||i!==10&&q.files==='ayah'&&/الحصري/.test(q.ar))||l[0]};
 const has=(q,s)=>!q.only||q.only.includes(s),timed=(q,s)=>q.files==='ayah'||q.still!==true&&!q.still?.includes(s);
-const d3=n=>String(n).padStart(3,0),urlS=(q,s,n)=>q.url.replace('{s}',d3(s)).replace('{a}',n===undefined?'':d3(n)),timesUrl=q=>`https://api.quranpedia.net/v2/recitations/${q.id}/surahs`;
+const d3=n=>String(n).padStart(3,0),urlS=(q,s,n)=>new URL(q.url.replace('{s}',d3(s)).replace('{a}',n===undefined?'':d3(n)),location.href).href,timesUrl=q=>q.times?new URL(q.times,location.href).href:`https://api.quranpedia.net/v2/recitations/${q.id}/surahs`;
 // the ayat of a surah as the recording counts them: [{n, v}], v where it ends
 function unitsOf(q,s){if(!timed(q,s))return[{n:0,v:INDEX[s-1][2]}];const c=q.count||{},A=ayatOf(c[s]??c.all??R[q.r][0]),from=A.from[s],out=[];for(let o=from;A.all[o]?.s===s;o++)out.push(A.all[o]);
-  // al-Fatihah is recorded from the basmala, which some mushafs do not count
-  return out}
+  return q.upto?.[s]?out.slice(0,q.upto[s]):out}
 const gone=(q,s,n)=>!!q.gone?.[s]?.includes(n);
 // the file with the basmala before a surah
 const openS=(q,s)=>s===1||s===9||q.files!=='ayah'?'':q.r===10?urlS(q,1,1):!q.bare?.includes(s)?urlS(q,s,0):gone(q,1,1)?'':urlS(q,1,1);
@@ -32,8 +31,8 @@ const filesOf=(q,s)=>q.files==='surah'?[urlS(q,s)]:[...new Set([openS(q,s),...un
 let pumpingS=null,stopS='';const PART={};
 const jobS=()=>{for(const id in S.sounds){const q=recT(id);for(const s of S.sounds[id])if(q&&!GOT[id].has(s))return[q,s]}};
 function pumpS(){if(pumpingS||!self.caches||!QARI.length)return;stopS='';pumpingS=(async()=>{for(let j;!stopS&&(j=jobS());){const[q,s]=j;try{const c=await boxS(),list=filesOf(q,s),k=q.id+'/'+s,wanted=()=>wants(q).includes(s);let n=0,bytes=0;PART[k]=0;
-      const work=async()=>{while(list.length&&wanted()&&!stopS){const u=list.shift();if(!await c.match(u)){const r=await fetch(u);if(r.status===404&&q.files==='ayah')continue;if(!r.ok)throw Error(u);const all=+r.headers.get('content-length')||sizeS(q,s),read=r.body.getReader(),parts=[];let l=0;for(let x;!(x=await read.read()).done;){if(!wanted()){read.cancel();return}parts.push(x.value);l+=x.value.length;if(q.files==='surah'){PART[k]=Math.min(.99,l/all);showS()}}
-            if(!l||r.headers.get('content-length')&&l<all)throw Error(u);bytes+=l;try{await c.put(u,new Response(new Blob(parts,{type:'audio/mpeg'})))}catch{stopS='offFull';return}}
+      const work=async()=>{while(list.length&&wanted()&&!stopS){const u=list.shift();if(!await c.match(u)){const r=await fetch(u);if(r.status===404&&q.files==='ayah')continue;if(!r.ok)throw Error(u);const all=+r.headers.get('content-length')||sizeS(q,s),read=r.body.getReader(),parts=[],type=r.headers.get('content-type')||'audio/mpeg';let l=0;for(let x;!(x=await read.read()).done;){if(!wanted()){read.cancel();return}parts.push(x.value);l+=x.value.length;if(q.files==='surah'){PART[k]=Math.min(.99,l/all);showS()}}
+            if(!l||r.headers.get('content-length')&&l<all)throw Error(u);bytes+=l;try{await c.put(u,new Response(new Blob(parts,{type})))}catch{stopS='offFull';return}}
           if(q.files==='ayah'){PART[k]=++n/(n+list.length);showS()}}};
       if(q.files==='surah'&&timed(q,s)&&!await c.match(timesUrl(q))){const r=await fetch(timesUrl(q));if(r.ok)await c.put(timesUrl(q),r)}
       await Promise.all(q.files==='surah'?[work()]:[work(),work(),work(),work()]);if(stopS)break;
@@ -63,7 +62,7 @@ function stretch(at){const h=S.hear,A=ayatOf(book()),all=A.all;if(h.what==='on')
 async function hear(at,{part=true,play=true}={}){wake();const run=++HEAR.run;HEAR.busy=true;HEAR.go=play;await qariReady().catch(()=>{});if(run!==HEAR.run)return;if(!QARI.length){HEAR.busy=false;return toast(t('fail1'))}
   const q=chosenQ(S.riw);HEAR.q=q;HEAR.riw=S.riw;if(part){[HEAR.from,HEAR.to]=stretch(at);HEAR.round=0;if(HEAR.from&&S.hear.what==='part')at=HEAR.from}
   if(!has(q,at.s)){HEAR.busy=false;HEAR.on||hearOn(false);return toast(t('noSurah'))}
-  const units=unitsOf(q,at.s);let i=units.findIndex(u=>u.v>at.v+1e-6);i=Math.max(0,i);HEAR.done=0;if(part&&at.v&&!timed(q,at.s))toast(t('noTimes'));await play_(run,at.s,units,i,at.v===0,play)}
+  const units=unitsOf(q,at.s);let i=units.findIndex(u=>u.v>at.v+1e-6);if(i<0&&q.upto?.[at.s]){HEAR.busy=false;HEAR.on||hearOn(false);return toast(t('noSurah'))}i=Math.max(0,i);HEAR.done=0;if(part&&at.v&&!timed(q,at.s))toast(t('noTimes'));await play_(run,at.s,units,i,at.v===0,play)}
 async function play_(run,s,units,i,opening,play=true){const q=HEAR.q,old=mine();while(gone(q,s,units[i]?.n)&&i<units.length-1)i++;Object.assign(HEAR,{s,units,i,go:play,busy:true,passed:false,bare:false});hearOn(true);
   let segs=null;if(q.files==='surah'&&timed(q,s))try{segs=await timesOf(q,s)}catch{segs=[]}if(run!==HEAR.run)return;HEAR.segs=segs;
   const first=opening&&openS(q,s),u=q.files==='ayah'?first||urlS(q,s,units[i].n):urlS(q,s);HEAR.bare=!!first;

@@ -34,7 +34,7 @@ Six tafsirs in Arabic and one in English come from the [Tafsir Center for Qurani
 
 ## Recitations
 
-The recitations are listed by the [Quranpedia API](https://api.quranpedia.net/api-docs) and played from its site and from [mp3quran.net](https://mp3quran.net). None are in this repository. [`mushaf/reciters.py`](mushaf/reciters.py) makes the list, checks how each recording counts the ayat, and notes the few missing ones.
+The recitations are listed by the [Quranpedia API](https://api.quranpedia.net/api-docs) and played from its site and from [mp3quran.net](https://mp3quran.net). One is in this repository: Ash-Shu'ara and the opening of An-Naml by Sheikh Abdul Fattah Al-Marsafi, found nowhere else but on [YouTube](https://www.youtube.com/watch?v=1BDmqJCn0Ro). Its ayah times were made with [quran-fastconformer-ctc-ar](https://huggingface.co/mrmuminov/quran-fastconformer-ctc-ar) (CC BY 4.0). [`mushaf/reciters.py`](mushaf/reciters.py) makes the list, checks how each recording counts the ayat, and notes the few missing ones.
 
 ## Licence
 

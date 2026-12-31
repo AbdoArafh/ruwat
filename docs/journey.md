@@ -249,6 +249,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The player, its settings, the reciters and the download question](pictures/listening.png)
 
+## 25. A rare recitation, with times of our own
+
+- **Wanted:** Ash-Shu'ara by Sheikh Abdul Fattah Al-Marsafi, author of *Hidayat al-Qari*, may Allah have mercy on him. No list of recitations has it. The only copy found is [a video](https://www.youtube.com/watch?v=1BDmqJCn0Ro) of 58 minutes. At its end he says that it is Ash-Shu'ara and the opening of An-Naml in the reading of Ya'qub, and gives his name.
+- **No times existed,** so we made them. [quran-fastconformer-ctc-ar](https://huggingface.co/mrmuminov/quran-fastconformer-ctc-ar), a free speech model trained on recitations, writes the letters it hears with the time of each. Those were lined up with the known letters of the surah. Only the times are used, never the text it wrote.
+- **Checked three ways:** the recording was cut at different places three times, and 228 of 240 boundaries agreed within half a second; the rest were looked at one by one. Then every ayah was cut out by its times and heard again by itself.
+- **What that caught:** he reads 112 and 113 twice, and 88 twice, the first time in one breath with 87. The app follows him back. He also joins the two surahs without a pause.
+- **The count:** Ruways' mushaf has 226 ayat in Ash-Shu'ara, not 227. The times follow it.
+- **Size:** 50 MB became 16 MB, in Opus at 32 kbps. By PESQ, a standard measure of speech quality, it scores 4.33 of 4.64 on average against the original, and 4.15 in the weakest of three samples.
+
 ## Numbers for posts
 
 | | |
@@ -269,7 +278,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
 | Words drawn alike in all 20 mushafs | 51,194 of 77,432 |
-| Recitations | 320, of which 313 can be followed ayah by ayah |
+| Recitations | 321, of which 314 can be followed ayah by ayah |
 
 ## What is not proven yet
 

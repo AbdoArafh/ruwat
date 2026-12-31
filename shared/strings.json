@@ -171,7 +171,7 @@
     "askSound": "# surahs, # in all. You can keep reading meanwhile.",
     "askDrop": "Delete every surah of this reciter from this device?",
     "soundFull": "This needs #, and only # is free on this device.",
-    "noSurah": "This reciter has no recording of this surah. Choose another.",
+    "noSurah": "This reciter has no recording of this place. Choose another.",
     "noTimes": "This recording plays from the start of the surah",
     "soundFrom": "The recitations are played from Quranpedia.net and mp3quran.net. A few recordings lack an ayah, and it is passed over.",
     "take": "Recording"
@@ -349,7 +349,7 @@
     "askSound": "عدد السور #، وحجمها #. يمكنك متابعة القراءة أثناء التنزيل.",
     "askDrop": "حذف كل سور هذا القارئ من هذا الجهاز؟",
     "soundFull": "يحتاج هذا إلى #، والمتاح على هذا الجهاز #.",
-    "noSurah": "لا تلاوة لهذا القارئ في هذه السورة. اختر قارئًا آخر.",
+    "noSurah": "لا تلاوة لهذا القارئ في هذا الموضع. اختر قارئًا آخر.",
     "noTimes": "تبدأ هذه التلاوة من أول السورة",
     "soundFrom": "تُشغَّل التلاوات من Quranpedia.net وmp3quran.net. وقليل منها تنقصه آية، فيتجاوزها.",
     "take": "تسجيل"

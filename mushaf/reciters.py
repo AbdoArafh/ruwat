@@ -18,6 +18,8 @@ Output, one row for each recording:
   only        the surahs it has, when some are missing
   gone        {surah: [ayat without a file]}
   still       [surahs without the times of the ayat], or true for none at all
+  times       where its times are, if not in the API
+  upto        {surah: the last ayah it has}
   bare        [surahs without a file for the basmalah]
 """
 import collections, json, math, pathlib, re, sqlite3, subprocess, sys
@@ -204,6 +206,8 @@ def build():
         for k in ("count", "gone", "bare"):
             if not r.get(k):
                 r.pop(k, None)
+    # those we host ourselves, in shared/recitations
+    out += json.loads((pathlib.Path(__file__).parent / "our_recitations.json").read_text())
     order = {"murattal": 0, "muallim": 1, "mujawwad": 2}
     out.sort(key=lambda r: (r["r"], r.get("still") is True, "only" in r, order[r["style"]], r["files"] != "ayah", r["ar"]))
     (here / "reciters.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in out) + "\n]\n")
