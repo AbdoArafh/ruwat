@@ -1,13 +1,13 @@
 # Mistakes in the PDF mushafs
 
-The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 900 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
+The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 903 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
 
 | Kind | Places | In the app | List |
 |---|---|---|---|
 | Misprinted ayah numbers | 190 | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | 23 | corrected | `mushaf/marks.json` |
 | Marks and letters found in stage 7 | 113 | corrected | `mushaf/letters.json` |
-| Marks and letters found in stage 7 | 574 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
+| Marks and letters found in stage 7 | 577 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
 
 ## How to read the lists
 
@@ -22,11 +22,11 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Mushaf | Ayah numbers | Found first | Stage 7 | All |
 |---|---|---|---|---|
-| [Qalun, قالون](#qalun-1) | 5 | 0 | 37 | 42 |
+| [Qalun, قالون](#qalun-1) | 5 | 0 | 38 | 43 |
 | [Warsh, ورش](#warsh-2) | 82 | 0 | 28 | 110 |
 | [Al-Asbahani, الأصبهاني](#al-asbahani-21) | 6 | 3 | 38 | 47 |
-| [Al-Bazzi, البزي](#al-bazzi-3) | 5 | 0 | 69 | 74 |
-| [Qunbul, قنبل](#qunbul-4) | 6 | 1 | 107 | 114 |
+| [Al-Bazzi, البزي](#al-bazzi-3) | 5 | 0 | 70 | 75 |
+| [Qunbul, قنبل](#qunbul-4) | 6 | 1 | 108 | 115 |
 | [Al-Duri (from Abu Amr), الدوري](#al-duri-from-abu-amr-5) | 5 | 1 | 53 | 59 |
 | [Al-Susi, السوسي](#al-susi-6) | 6 | 1 | 56 | 63 |
 | [Hisham, هشام](#hisham-7) | 1 | 0 | 8 | 9 |
@@ -79,11 +79,12 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 142 | 6 | 6:114 (Hafs 113) | 1 ولتصغى | Missing small alef on ي | King Fahd text |
 | 171 | 2 | 7:160 | 8 موسى | Missing small alef on ي | King Fahd text |
 | 174 | 11 | 7:186 | 7 ويذرهم | Missing fatha on و | King Fahd text |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 190 | 2 | 9:22 | 6 عنده | Extra madda on ه | King Fahd text |
 | 267 | 8 | 16:1 | 1 أتى | Missing small alef on ي | King Fahd text |
 | 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | Extra fatha printed inside the hamza | King Fahd text |
 | 307 | 12 | 19:35 (Hafs 36) | 1 وإن | Missing fatha on و | King Fahd text |
 | 312 | 14 | 20:11 (Hafs 12) | 9 طوى | Missing fatha on و | King Fahd text |
 | 345 | 10 | 23:53 (Hafs 52) | 1 وإن | Missing fatha on و | King Fahd text |
@@ -214,8 +215,8 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 188 | 12 | 9:12 | 11 أئمة | Missing fatha on ا | King Fahd text |
 | 194 | 10 | 9:45 | 2 يستأذنك | Missing fatha on ت | King Fahd text |
 | 224 | 8 | 11:24 | 9 مثلا | Printed tanween fath (staggered) on لا; should be tanween fath (stacked) on لا | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 296 | 3 | 18:21 | 22 ربهم | Missing damma on ه | King Fahd text |
 | 300 | 8 | 18:56 (Hafs 57) | 16 قلوبهم | Printed damma on ه; should be kasra on ه | King Fahd text |
 | 308 | 3 | 19:41 | 8 نبيا | Printed tanween fath (staggered) on ي; should be tanween fath (stacked) on ي | King Fahd text |
@@ -348,7 +349,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 173 | 13 | 7:177 | 2 مثلا | Missing fatha on ث | King Fahd text |
 | 174 | 12 | 7:186 | 7 ويذرهم | Missing fatha on و | King Fahd text |
 | 175 | 5 | 7:189 | 15 حملا | Printed tanween fath (staggered) on لا; should be tanween fath (stacked) on لا | King Fahd text |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 190 | 2 | 9:22 | 6 عنده | Extra madda on ه | King Fahd text |
 | 199 | 1 | 9:74 (Hafs 73) | 1 ياأيها | Extra madda on ي | King Fahd text |
 | 221 | 14 | 11:5 | 13 يسرون | Missing fatha on ن | King Fahd text |
@@ -358,8 +359,9 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 265 | 1 | 15:52 | 3 عليه | Printed damma on ه and small waw on ه; should be kasra on ه and small ya on ه | King Fahd text |
 | 267 | 8 | 16:1 | 1 أتى | Missing small alef on ي | King Fahd text |
 | 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 291 | 14 | 17:95 | 10 عليهم | Printed damma on ه; should be kasra on ه | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | Extra fatha printed inside the hamza | King Fahd text |
 | 298 | 10 | 18:41 (Hafs 42) | 5 كفيه | Printed damma on ه and small waw on ه; should be kasra on ه and small ya on ه | King Fahd text |
 | 304 | 6 | 18:98 (Hafs 102) | 14 نزلا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | King Fahd text |
 | 307 | 12 | 19:35 (Hafs 36) | 1 وإن | Missing fatha on و | King Fahd text |
@@ -462,7 +464,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 174 | 12 | 7:186 | 7 ويذرهم | Missing fatha on و | King Fahd text |
 | 175 | 5 | 7:189 | 15 حملا | Printed tanween fath (staggered) on لا; should be tanween fath (stacked) on لا | King Fahd text |
 | 176 | 11 | 7:204 | 2 قرئ | Missing fatha on ي | King Fahd text |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 190 | 2 | 9:22 | 6 عنده | Extra madda on ه | King Fahd text |
 | 198 | 3 | 9:69 | 21 وخضتم | Missing sukun on ض | King Fahd text |
 | 199 | 1 | 9:74 (Hafs 73) | 1 ياأيها | Extra madda on ي | King Fahd text |
@@ -478,8 +480,9 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي | King Fahd text |
 | 289 | 2 | 17:67 | 15 أعرضتم | Missing sukun on ض | King Fahd text |
 | 289 | 9 | 17:71 | 5 بإمامهم | Missing kasra on م | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 292 | 4 | 17:98 | 3 بأنهم | Extra kasra on ه | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | Extra fatha printed inside the hamza | King Fahd text |
 | 295 | 3 | 18:16 | 19 مرفقا | Extra kasra on ف | King Fahd text |
 | 302 | 5 | 18:76 (Hafs 77) | 23 عليه | Extra shadda on ع | King Fahd text |
 | 304 | 6 | 18:98 (Hafs 102) | 14 نزلا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | King Fahd text |
@@ -581,7 +584,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 145 | 8 | 6:135 | 14 الدار | Missing shadda on د | King Fahd text |
 | 146 | 2 | 6:138 | 14 ظهورها | Printed fatha on ظ; should be damma on ظ | King Fahd text |
 | 174 | 11 | 7:185 (Hafs 186) | 7 ويذرهم | Missing fatha on و | King Fahd text |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 181 | 12 | 8:39 (Hafs 38) | 15 سنة | Printed fatha on س; should be damma on س | King Fahd text |
 | 203 | 1 | 9:101 (Hafs 100) | 5 والأنصار | Printed taqlil circle on ص; should be imala dot on ص | King Fahd text |
 | 218 | 3 | 10:81 | 7 به | Missing small ya on ه | King Fahd text |
@@ -592,8 +595,8 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 267 | 8 | 16:1 | 1 أتى | Missing small alef on ي. The King Fahd text also has a madda, left out because this mushaf is بالقصر | King Fahd text |
 | 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي. The King Fahd text also has a madda, left out because this mushaf is بالقصر | King Fahd text |
 | 280 | 15 | 16:118 | 9 قبل | Missing damma on ل | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 307 | 12 | 19:35 (Hafs 36) | 1 وإن | Missing fatha on و | King Fahd text |
 | 345 | 10 | 23:53 (Hafs 52) | 1 وإن | Missing fatha on و | King Fahd text |
 | 349 | 8 | 23:113 (Hafs 112) | 3 لبثتم | Extra sukun on ث | King Fahd text |
@@ -663,15 +666,15 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 145 | 8 | 6:135 | 14 الدار | Missing shadda on د | King Fahd text |
 | 146 | 2 | 6:138 | 14 ظهورها | Printed fatha on ظ; should be damma on ظ | King Fahd text |
 | 174 | 12 | 7:185 (Hafs 186) | 7 ويذرهم | Missing fatha on و | King Fahd text |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 190 | 2 | 9:23 (Hafs 22) | 6 عنده | Extra madda on ه | King Fahd text |
 | 218 | 3 | 10:81 | 7 به | Missing small ya on ه | King Fahd text |
 | 221 | 10 | 11:3 | 10 إلى | Extra madda on ى, which this mushaf does not print elsewhere before a hamza in the next word | King Fahd text |
 | 225 | 14 | 11:37 | 1 واصنع | Missing kasra on ع | King Fahd text |
 | 245 | 11 | 12:84 | 4 ياأسفى | Missing fatha on ف | King Fahd text |
 | 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 307 | 12 | 19:35 (Hafs 36) | 1 وإن | Missing fatha on و | King Fahd text |
 | 345 | 10 | 23:53 (Hafs 52) | 1 وإن | Missing fatha on و | King Fahd text |
 | 349 | 12 | 23:117 (Hafs 116) | 5 لا | Missing fatha on لا | King Fahd text |
@@ -725,10 +728,10 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 277 | 7 | 16:90 | 16 تذكرون | Missing fatha on ن | printed mushaf, page 277 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 310 | 4 | 19:66 (Hafs 67) | 9 يك | Extra damma on ي | printed mushaf, page 310 |
 | 494 | 2 | 43:61 (Hafs 62) | 2 يصدنكم | Missing damma on م | printed mushaf, page 494 |
 | 599 | 12 | 100:2 | 1 فالموريات | Missing kasra on ت | printed mushaf, page 599 |
@@ -760,12 +763,12 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 224 | 14 | 11:28 | 11 رحمة | Missing tanween fath (staggered) on ة | printed mushaf, page 224 |
 | 226 | 13 | 11:44 | 14 وقيل | Missing fatha on و | printed mushaf, page 226 |
 | 229 | 6 | 11:65 (Hafs 66) | 2 جاء | Printed fatha on ج; should be imala dot on ج | printed mushaf, page 229 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 310 | 4 | 19:66 (Hafs 67) | 9 يك | Extra damma on ي | printed mushaf, page 310 |
 | 371 | 5 | 26:92 | 1 وقيل | Missing fatha on و | printed mushaf, page 371 |
 | 458 | 9 | 39:3 | 24 فيه | Missing kasra on ه | printed mushaf, page 458 |
@@ -788,9 +791,9 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 335 | 15 | 22:30 | 19 الرجس | Missing fatha on س | King Fahd text |
 | 343 | 5 | 23:21 | 6 نسقيكم | Missing shadda on ن | King Fahd text |
 | 402 | 8 | 29:49 | 3 آيات | Extra fatha on ي | King Fahd text |
@@ -817,10 +820,10 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 204 | 12 | 9:111 | 11 يقاتلون | Missing fatha on ن | King Fahd text |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text |
 | 317 | 1 | 20:77 | 1 ولقد | Missing sukun on د | King Fahd text |
 | 335 | 15 | 22:30 | 19 الرجس | Missing fatha on س | King Fahd text |
 | 427 | 6 | 33:67 | 8 السبيلا | Extra fatha on لا | King Fahd text |
@@ -892,14 +895,14 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|---|---|
 | 155 | 14 | 7:43 | 25 جاءت | Missing imala dot on ج | printed mushaf, page 155 |
 | 179 | 6 | 8:19 | 21 وأن | Missing fatha on و | printed mushaf, page 179 |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 196 | 14 | 9:61 | 16 ورحمة | Printed tanween kasr (stacked) on ة; should be tanween kasr (staggered) on ة | printed mushaf, page 196 |
 | 205 | 15 | 9:117 | 26 رءوف | Missing fatha on ر | printed mushaf, page 205 |
 | 214 | 14 | 10:52 | 8 هل | Extra sukun on ل | printed mushaf, page 214 |
 | 249 | 10 | 13:4 | 16 ونفضل | Missing fatha on و | printed mushaf, page 249 |
 | 278 | 5 | 16:96 | 8 ولنجزين | Missing fatha on ل | printed mushaf, page 278 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 404 | 12 | 30:4 | 1 في | Missing kasra on ف | printed mushaf, page 404 |
 | 432 | 12 | 34:37 | 22 الغرفات | Printed damma on ر; should be sukun on ر | printed mushaf, page 432 |
 | 444 | 6 | 36:62 | 4 جبلا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | printed mushaf, page 444 |
@@ -932,11 +935,11 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 146 | 14 | 6:142 | 8 الله | Extra fatha on له | printed mushaf, page 146 |
 | 146 | 15 | 6:142 | 9 ولا | Missing fatha on لا | printed mushaf, page 146 |
 | 164 | 8 | 7:113 | 4 قالوا | Missing sukun on ا | printed mushaf, page 164 |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 189 | 11 | 9:19 | 1 أجعلتم | Printed sukun on ت and kasra on م and damma on س; should be sukun on م and damma on ت and kasra on س | printed mushaf, page 189 |
 | 282 | 3 | 17:1 | 11 الأقصى | Missing fatha on ص | printed mushaf, page 282 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 323 | 1 | 21:11 | 4 قرية | Printed tanween kasr (stacked) on ة; should be tanween kasr (staggered) on ة | printed mushaf, page 323 |
 | 341 | 3 | 22:73 | 20 يسلبهم | Missing damma on م | printed mushaf, page 341 |
 | 427 | 6 | 33:67 | 8 السبيلا | Extra fatha on لا | King Fahd text of another riwayah |
@@ -966,10 +969,10 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 282 | 3 | 17:1 | 11 الأقصى | Missing fatha on ص | printed mushaf, page 282 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 323 | 1 | 21:11 | 4 قرية | Printed tanween kasr (stacked) on ة; should be tanween kasr (staggered) on ة | printed mushaf, page 323 |
 | 427 | 6 | 33:67 | 8 السبيلا | Extra fatha on لا | King Fahd text of another riwayah |
 | 496 | 10 | 44:13 | 5 جاءهم | Missing fatha on ج | printed mushaf, page 496 |
@@ -1057,7 +1060,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 171 | 10 | 7:162 | 5 قولا | Missing sukun on و | printed mushaf, page 171 |
 | 173 | 13 | 7:177 | 2 مثلا | Missing fatha on ث | printed mushaf, page 173 |
 | 174 | 11 | 7:186 | 7 ويذرهم | Missing fatha on و | printed mushaf, page 174 |
-| 179 | 11 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 11 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 203 | 8 | 9:103 (Hafs 102) | 17 رحيم | Printed tanween damm (stacked) on م; should be tanween damm (staggered) on م | printed mushaf, page 203 |
 | 204 | 15 | 9:112 (Hafs 111) | 32 بايعتم | Missing sukun on ع | printed mushaf, page 204 |
 | 224 | 8 | 11:24 | 9 مثلا | Printed tanween fath (staggered) on لا; should be tanween fath (stacked) on لا | printed mushaf, page 224 |
@@ -1069,7 +1072,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي | printed mushaf, page 273 |
 | 289 | 2 | 17:67 | 15 أعرضتم | Missing sukun on ض | printed mushaf, page 289 |
 | 289 | 9 | 17:71 | 5 بإمامهم | Missing kasra on م | printed mushaf, page 289 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 304 | 6 | 18:98 (Hafs 102) | 14 نزلا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | printed mushaf, page 304 |
 | 307 | 12 | 19:35 (Hafs 36) | 1 وإن | Missing fatha on و | printed mushaf, page 307 |
 | 322 | 10 | 21:7 | 5 رجالا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | printed mushaf, page 322 |
@@ -1176,7 +1179,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 171 | 10 | 7:162 | 5 قولا | Missing sukun on و | printed mushaf, page 171 |
 | 173 | 13 | 7:177 | 2 مثلا | Missing fatha on ث | printed mushaf, page 173 |
 | 174 | 11 | 7:186 | 7 ويذرهم | Missing fatha on و | printed mushaf, page 174 |
-| 179 | 11 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 11 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 203 | 8 | 9:103 (Hafs 102) | 17 رحيم | Printed tanween damm (stacked) on م; should be tanween damm (staggered) on م | printed mushaf, page 203 |
 | 204 | 15 | 9:112 (Hafs 111) | 32 بايعتم | Missing sukun on ع | printed mushaf, page 204 |
 | 224 | 8 | 11:24 | 9 مثلا | Printed tanween fath (staggered) on لا; should be tanween fath (stacked) on لا | printed mushaf, page 224 |
@@ -1188,7 +1191,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 273 | 9 | 16:61 | 13 إلى | Missing small alef on ي | printed mushaf, page 273 |
 | 289 | 2 | 17:67 | 15 أعرضتم | Missing sukun on ض | printed mushaf, page 289 |
 | 289 | 9 | 17:71 | 5 بإمامهم | Missing kasra on م | printed mushaf, page 289 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 304 | 6 | 18:98 (Hafs 102) | 14 نزلا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | printed mushaf, page 304 |
 | 307 | 12 | 19:35 (Hafs 36) | 1 وإن | Missing fatha on و | printed mushaf, page 307 |
 | 322 | 10 | 21:7 | 5 رجالا | Printed tanween fath (stacked) on لا; should be tanween fath (staggered) on لا | printed mushaf, page 322 |
@@ -1252,10 +1255,10 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 225 | 5 | 11:31 | 10 ولا | Missing fatha on و | printed mushaf, page 225 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 427 | 6 | 33:67 | 8 السبيلا | Extra fatha on لا | King Fahd text of another riwayah |
 | 435 | 14 | 35:12 (Hafs 11) | 22 معمر | Extra fatha on ر | printed mushaf, page 435 |
 | 435 | 15 | 35:12 (Hafs 11) | 23 ولا | Missing fatha on لا | printed mushaf, page 435 |
@@ -1302,10 +1305,10 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | Page | Line | Ayah | Word | Mistake | Source |
 |---|---|---|---|---|---|
 | 120 | 10 | 5:78 (Hafs 75) | 9 من | Two words in the wrong order (written من قبله) | printed mushaf, page 120 |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 225 | 5 | 11:31 | 10 ولا | Missing fatha on و | printed mushaf, page 225 |
-| 289 | 14 | 17:75 | 2 لأذقناك | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 289 | 14 | 17:75 | 2 لأذقناك | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 304 | 6 | 18:103 (Hafs 102) | 13 للكافرين | Extra shadda on ل | printed mushaf, page 304 |
 | 345 | 2 | 23:44 | 8 أمة | Printed fatha on ا; should be damma on ا | printed mushaf, page 345 |
 | 358 | 14 | 24:61 | 69 طيبة | Extra fatha on ة | printed mushaf, page 358 |
@@ -1339,9 +1342,9 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 104 | 13 | 4:170 | 4 جاءكم | Extra fatha on ج | printed mushaf, page 104 |
 | 119 | 11 | 5:68 | 30 الكافرين | Missing small alef on ك | printed mushaf, page 119 |
 | 155 | 14 | 7:43 | 25 جاءت | Missing imala dot on ج | printed mushaf, page 155 |
-| 179 | 10 | 8:23 | 6 لأسمعهم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 179 | 10 | 8:23 | 6 لأسمعهم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 282 | 3 | 17:1 | 11 الأقصى | Missing fatha on ص | printed mushaf, page 282 |
-| 292 | 8 | 17:100 | 9 لأمسكتم | Missing fatha on the hamza of لأ | King Fahd text of another riwayah |
+| 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 311 | 13 | 19:92 | 6 ولدا | Printed tanween fath (staggered) on د; should be tanween fath (stacked) on د | printed mushaf, page 311 |
 | 321 | 15 | 20:135 | 11 اهتدى | Printed fatha on د; should be small alef on ي and imala dot on د | printed mushaf, page 321 |
 | 323 | 1 | 21:11 | 4 قرية | Printed tanween kasr (stacked) on ة; should be tanween kasr (staggered) on ة | printed mushaf, page 323 |
