@@ -1273,6 +1273,15 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 434 | 14 | 35:3 | 21 تؤفكون | Missing fatha on ن | printed mushaf, page 434 |
 | 593 | 1 | 88:23 | 4 وكفر | Missing fatha on و | printed mushaf, page 592 |
 
+## Not mistakes: marks moved to match
+
+The PDF is right here. The owner asked for the mark to stand where the other mushafs have it.
+
+| Mushaf | Page | Line | Ayah | Change |
+|---|---|---|---|---|
+| Hisham | 27 | 1 | 2:176 | The kasra of ب stands where the other mushafs have it |
+| Ibn Dhakwan | 27 | 1 | 2:176 | The kasra of ب stands where the other mushafs have it |
+
 ## Looked at and left as printed
 
 These looked wrong to a script. Each was drawn and looked at, and was found right, so nothing changes:

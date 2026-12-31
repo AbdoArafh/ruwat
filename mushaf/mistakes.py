@@ -11,6 +11,8 @@ root = pathlib.Path(__file__).parent.parent
 read = lambda p: json.loads((root / p).read_text(encoding="utf-8"))
 riwayat, surahs, search = read("shared/riwayat.json"), read("shared/surahs.json"), read("shared/search.json")["ayat"]
 marks, numbers, letters = read("mushaf/marks.json"), read("mushaf/ayah_numbers.json")["wrong"], read("mushaf/letters.json") + read("mushaf/letters_proposed.json")
+# marks moved only to look like the other mushafs are not mistakes: they are listed apart and not counted
+moved, letters = [x for x in letters if x.get("placement")], [x for x in letters if not x.get("placement")]
 # two narrators can share one PDF
 books = {}
 for r in riwayat:
@@ -80,6 +82,14 @@ for b, l in books.items():
         for x in sorted(l, key=lambda x: (x["page"], x["line"], list(map(int, x["word"].split(":"))))):
             s, h, w = x["word"].split(":")
             out.append(f"| {x['page']} | {x['line']} | {s}:{x['ayah']}{'' if int(h) == x['ayah'] else f' (Hafs {h})'} | {w} {word(x['word'])} | {x['what']} | {x['source']} |")
+out.append("""
+## Not mistakes: marks moved to match
+
+The PDF is right here. The owner asked for the mark to stand where the other mushafs have it.
+
+| Mushaf | Page | Line | Ayah | Change |
+|---|---|---|---|---|""")
+out += [f"| {title[x['book']]} | {x['page']} | {x['line']} | {x['word'].split(':')[0]}:{x['ayah']} | {x['what']} |" for x in moved]
 out.append("""
 ## Looked at and left as printed
 

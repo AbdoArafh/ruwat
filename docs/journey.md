@@ -435,8 +435,9 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **The owner approved all ten.** They are in `mushaf/letters.json` with the reason for each, and in the list of [mistakes in the PDFs](pdf-mistakes.md), which now has 916 places.
 - **What they are:** «المغرب» without its و in 2:177, in Hisham and Ibn Dhakwan. A wrong first letter in 20:133 of Khallad and 30:11 of Rawh, and ن for ي in 48:10 of Ruways. The small alef missing in five words of al-Asbahani: 12:99, 13:19, 20:38, 20:73 and 40:34.
 - **Why stage 7 missed them:** these six mushafs have no published text that every word could be compared with. Reading the letters of every word made that comparison possible.
+- **The kasra of the same word:** Hisham and Ibn Dhakwan print it a little to the left under the ب. That is not a mistake, but the app took the word for a different one. The owner asked to put it where the other mushafs have it. It is listed apart and not counted as a mistake.
 - **Room for the و:** its line was already full, so about 6 points are taken evenly from the spaces between the words. The ends of the line stay in place.
-- **Checked:** the new file was compared with the old one on all 604 pages of the twenty mushafs. Only these ten places changed. The nine pages were also compared with the PDFs, and the lines were drawn and looked at. The app tests that were run pass. It has not been tried on a real phone.
+- **Checked:** the new file was compared with the old one on all 604 pages of the twenty mushafs. Only these ten places and the two kasras changed. The nine pages were also compared with the PDFs, and the lines were drawn and looked at. The app tests that were run pass. It has not been tried on a real phone.
 
 ![Three of the lines, before and after](pictures/42-ten-misprints.png)
 
@@ -459,7 +460,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted words replaced | 1 |
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
-| Words drawn alike in all 20 mushafs | 51,271 of 77,432 |
+| Words drawn alike in all 20 mushafs | 51,272 of 77,432 |
 | Marks and letters corrected in stages 7 and 7.5 | 703 |
 | Riwayat that search covers | all, from 7 published texts and 13 read from the pages |
 | Recitations | 321, of which 314 can be followed ayah by ayah |
