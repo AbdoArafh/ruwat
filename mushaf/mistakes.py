@@ -32,6 +32,9 @@ early = [(kind, m) for kind, l in marks.items() for m in l]
 printed = [(w["surah"], w["ayah"], w["printed"], *at) for w in numbers for at in w["at"]]
 total = len(early) + len(printed) + len(letters)
 
+waiting = sum("approved" not in x for x in letters)
+waiting = f"| Marks and letters found in stage 7 | {waiting} | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |\n" if waiting else ""
+
 out = [f"""# Mistakes in the PDF mushafs
 
 The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: {total:,} places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
@@ -41,8 +44,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | Misprinted ayah numbers | {len(printed)} | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | {len(early)} | corrected | `mushaf/marks.json` |
 | Marks and letters found in stage 7 | {sum("approved" in x for x in letters)} | corrected | `mushaf/letters.json` |
-| Marks and letters found in stage 7 | {sum("approved" not in x for x in letters)} | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
-
+{waiting}
 ## How to read the lists
 
 - **Page and line** are those of the PDF. A line is counted from the top, without surah headings.

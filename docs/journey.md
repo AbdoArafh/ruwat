@@ -400,7 +400,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **A fatha inside a hamza:** the owner looked closely at 8:23 and saw that the hamza's fatha is not missing. The mark printed over «لأ» holds a shadda and two fathas, and the second one lands inside the hamza. So the mark is replaced with the one al-Asbahani's mushaf uses for the same letters, and the fatha goes above the hamza. This changed 47 of the 67, and added three in 17:100, where the fatha is printed twice: once above the hamza and once inside it.
 - **A ya that joins badly:** in 16:96 of Khallad the owner saw a ya with the wrong drawing. It is the shape made to stand before ه, and here it stands before ج. Of its 10,206 uses, 4 are not before ه: this one, 2:98 of Khallad, and 5:107 of Ruways and Rawh. All four now use the usual ya. Rare letter joins were then looked for in all the mushafs, and no other wrong shape was found among those looked at.
 - **Letters that did not meet well:** in 22:49 of Qunbul the new م was put in the space of the narrower م it replaced, so its joining line ran into the ك. The owner saw it. It now stands at its usual width. Then every corrected letter, the live ones too, was measured against the usual width of its shape, or looked at where the shape is too rare to measure. Two more had a hairline gap, 6:114 of al-Asbahani and 5:107 of Ruways, and both are closed.
-- **Now:** 580 corrections wait for approval.
+- **Then:** 580 corrections waited for approval.
+
+## 40. Every correction is approved and in the app
+
+- **The owner went through all 398 cards** and approved the 580 corrections on them. With the first 113 that makes 693, in all twenty mushafs. None is waiting.
+- **Two questions on the way:** «جزاء» in 39:34 is written with ؤا in Warsh, al-Asbahani and the two narrators of Abu Ja'far, and with ء in the others. The first mushafs differed in this word, and Abu Dawud calls both good, so nothing changed. In 92:15 of al-Susi the owner thought of taqlil. It is there only when stopping; joined with «الذي» it is a plain fatha. The end of that word was still red, the colour of taqlil, there and in 87:11 and 92:17. It is black now, like the King Fahd text.
+- **Marks printed twice:** the PDFs print some marks two or three times in the same place, to look bolder. Taking out one copy left the others. This was so in 10 words, one of them (2:223 of Qunbul) already live, with both the wrong fatha and the right damma. All copies are out, and the converter now stops if one is left.
+- **Letters with no room:** in 6 places the small ya or waw, or the wider م, ran into the next word. The review cards show a word alone, so they could not show it. It was seen because the app read the two words as one. The line now gives the letter its room from the spaces between the words.
+- **Checked:** only the listed words changed in the mushafs. The changed pages were drawn again and compared with the PDFs, every added letter was measured against its neighbours, and all 580 words were drawn by the app and looked at. The word matches changed only for these words and three neighbours that used to be read together with them. The two app tests that were run pass. It has not been tried on a real phone.
+
+![Four of the corrected words, before and after](pictures/all-693.png)
 
 ## Numbers for posts
 
@@ -421,7 +431,8 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Misprinted words replaced | 1 |
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
-| Words drawn alike in all 20 mushafs | 51,208 of 77,432 |
+| Words drawn alike in all 20 mushafs | 51,270 of 77,432 |
+| Marks and letters corrected in stage 7 | 693 |
 | Recitations | 321, of which 314 can be followed ayah by ayah |
 
 ## What is not proven yet

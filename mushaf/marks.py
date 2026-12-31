@@ -125,6 +125,8 @@ def letters(books):
             assert i, ("not as listed", w)
             at.append(i[0])
             del page[i[0]]
+        # some marks are printed twice in the same place, to look bolder: each copy has its own entry
+        assert not any(found(x, name[n]) for n, x in w["out"]), ("a copy is left", w)
         if "room" in w:
             room(page, w["y"], w["room"])
         new = [(name[n], x, w["y"], page[line(x)][3], tuple(bytes.fromhex(c[0][1:])) if c else (0, 0, 0), 0) for n, x, *c in w["put"]]

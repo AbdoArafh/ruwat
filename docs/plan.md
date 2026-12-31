@@ -58,6 +58,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Look for marks the PDFs leave out: a word that has a mark everywhere in a mushaf but in a few places. Three small alefs in Al-Asbahani were found this way, for one word only.
    - Every difference is shown to a qualified reviewer with both sources side by side. Nothing is changed automatically.
    - Every approved correction is listed with its reason and sources, as `mushaf/ayah_numbers.json` does for ayah numbers.
+   - Built: 693 corrections, all approved by the owner and in the app. Mistakes that most mushafs share can remain in the twelve without a digital text, in words that the other eight read differently.
    - This comes before our own layout, which builds on it. The word matches and qiraat notes of 4.5 are reviewed here too.
 
    **7.5. Text for every riwayah,** so that search covers all twenty. Seven have a published text; thirteen are searched in the Hafs text today.
