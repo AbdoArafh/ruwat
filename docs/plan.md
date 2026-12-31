@@ -48,7 +48,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Meaning, grammar and form are written for Hafs. A word drawn otherwise in the riwayah on the screen says so. To do: a source that explains such words in the other riwayat.
    - For review: in Qalun's mushaf, the last letter of «الكافرين» in 2:34 has no fatha, the only such place there.
    - For review: three notes on «يشاءون» speak of stopping on it as if the hamza were its last letter.
-5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist. Built, with 322 recitations of all the riwayat. To check on a phone: the files of mp3quran.net, and playing with the screen locked.
+5. **Listen:** play from an ayah, repeat, download. Ayah by ayah only where reliable timings exist. Built, with 320 recitations of all the riwayat. To check on a phone: the files of mp3quran.net, and playing with the screen locked.
 6. **Daily use:** khatmah plan, reading history, notes, backup to a file.
 7. **Review the mushafs against credible sources:** compare every page with published mushafs and texts, such as those of the King Fahd Complex, riwayah by riwayah: words, marks, stops, ayah ends and numbers.
    - Seven riwayat have a published digital text to compare with. The other thirteen need printed mushafs or scholarly references, checked by eye.

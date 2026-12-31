@@ -165,6 +165,8 @@ def build():
         # the times follow the count of the printed mushaf of that riwayah in the API, which is not always ours
         usual = {"qalun": 2, "duri_an_abu_amr": 1, "susi": 1}.get(name, RIW[r["r"]]["book"])
         every, still, count, spans = sorted(x["surahs"] + (x["surahs_audio_only"] or [])), list(x["surahs_audio_only"] or []), {}, 0
+        if not every:
+            continue  # a name without any recording
         if x["surahs"]:
             for t in json.loads((folder / f"times{x['id']}.json").read_text())["data"]:
                 s, long = t["surah"], {}
