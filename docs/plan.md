@@ -65,10 +65,11 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Built: the letters of the thirteen are read from their own mushaf pages, by `mushaf/page_letters.py`. See the [journey](journey.md). It also found ten more misprints, now corrected.
    - This text is for searching only. Quran text shown in the app still comes only from the mushafs, or from a text approved in stage 7.
 8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps. The layout and the letters will probably follow the owner's favourite mushaf: the first Madinah mushaf of the King Fahd Complex, in the handwriting of Uthman Taha (1405 AH, [scan](https://archive.org/details/mushaf_madinah_tercetak)). The owner loves its letters, layout, care and colours.
-   - The Complex holds the rights, so its letters need a permission or a clear licence before anything of them is used.
+   - The Complex holds the rights to that mushaf, so nothing is copied from it.
+   - Font to use: [DigitalKhatt Old Madina](https://github.com/DigitalKhatt/oldmadinafont), drawn after the old Madinah mushaf, under the SIL Open Font License 1.1, which lets us include it and change it. Tried on one page of Hafs. It lacks 19 of the characters that the published texts of Qalun, Warsh, al-Bazzi, al-Duri and as-Susi use; some of those must be drawn.
    - Needs a checked text for every riwayah; the texts of stage 7.5 hold letters for searching, not all marks, so 13 still need one. Text is never made by editing Hafs.
-   - Needs a font that covers the marks of every riwayah and that we may include.
    - The fatha over «أ» should sit a little higher than in the PDFs, as the owner asked in the review.
+   - Measured: against Hafs, the PDFs put 59 to 125 words on another page and 4,153 to 16,615 words on another line, depending on the mushaf. One fixed layout removes all of that.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
    - Every page needs review by someone qualified before release. The printed mushafs stay available beside it.
 

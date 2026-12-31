@@ -441,6 +441,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Three of the lines, before and after](pictures/42-ten-misprints.png)
 
+## 43. Our own mushaf begins: how much the pages jump, and an open font
+
+- **How much moves today:** the page and line of every word were read in all twenty mushafs and compared with Hafs, for about 77,400 words. Only 59 to 125 words sit on another page. But 4,153 (Shubah) to 16,615 (al-Asbahani) sit on another line, nearly always the next one. That is what jumps when the riwayah is switched, and what one fixed layout will stop.
+- **The letters:** the owner loves the first Madinah mushaf, but its rights belong to the King Fahd Complex. The [DigitalKhatt](https://github.com/DigitalKhatt/oldmadinafont) project has drawn an open font after the old Madinah mushaf. Its licence, the SIL Open Font License 1.1, allows including it and changing it.
+- **Tried:** page 24 of Hafs, with the line breaks of the 1405 AH mushaf, set next to the scan. The letters are very close, and all 15 lines fit. The font can also stretch its letters to fill a line, as a calligrapher does.
+- **What went wrong:** the published digital text of Hafs follows a newer edition. Its line breaks and some of its stop signs differ from the 1405 AH mushaf, so the breaks of this page were moved by hand.
+- **What is missing:** the font has every character that the published texts of Hafs and Shubah use. For Qalun, Warsh, al-Bazzi, al-Duri and as-Susi, 19 characters are missing. Some may only be another way of writing a letter that is there.
+- Nothing in the app has changed yet.
+
 ## Numbers for posts
 
 | | |
