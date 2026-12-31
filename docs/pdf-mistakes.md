@@ -1,12 +1,12 @@
 # Mistakes in the PDF mushafs
 
-The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 838 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
+The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 836 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
 
 | Kind | Places | In the app | List |
 |---|---|---|---|
 | Misprinted ayah numbers | 190 | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | 23 | corrected | `mushaf/marks.json` |
-| Marks and letters found in stage 7 | 625 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
+| Marks and letters found in stage 7 | 623 | **not yet**, waiting for the owner's approval | `mushaf/letters_proposed.json` |
 
 ## How to read the lists
 
@@ -29,7 +29,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | [Al-Duri (from Abu Amr), الدوري](#al-duri-from-abu-amr-5) | 5 | 1 | 46 | 52 |
 | [Al-Susi, السوسي](#al-susi-6) | 6 | 1 | 51 | 58 |
 | [Hisham, هشام](#hisham-7) | 1 | 0 | 5 | 6 |
-| [Ibn Dhakwan, ابن ذكوان](#ibn-dhakwan-8) | 1 | 1 | 13 | 15 |
+| [Ibn Dhakwan, ابن ذكوان](#ibn-dhakwan-8) | 1 | 1 | 11 | 13 |
 | [Shubah, شعبة](#shubah-9) | 0 | 2 | 11 | 13 |
 | [Hafs, حفص](#hafs-10) | 0 | 1 | 6 | 7 |
 | [Khalaf, خلف](#khalaf-11) | 0 | 2 | 16 | 18 |
@@ -687,7 +687,6 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 |---|---|---|---|---|---|
 | 3 | 9 | 2:12 (Hafs 13) | 2 قيل | Missing fatha on ل | printed mushaf, page 3 |
 | 72 | 2 | 3:167 | 4 وقيل | Missing fatha on و | printed mushaf, page 72 |
-| 74 | 9 | 3:184 | 10 والزبر | Missing fatha on و | printed mushaf, page 74 |
 | 224 | 14 | 11:28 | 11 رحمة | Missing tanween fath (staggered) on ة | printed mushaf, page 224 |
 | 226 | 13 | 11:44 | 14 وقيل | Missing fatha on و | printed mushaf, page 226 |
 | 229 | 6 | 11:65 (Hafs 66) | 2 جاء | Printed fatha on ج; should be imala dot on ج | printed mushaf, page 229 |
@@ -695,7 +694,6 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 371 | 5 | 26:92 | 1 وقيل | Missing fatha on و | printed mushaf, page 371 |
 | 458 | 9 | 39:3 | 24 فيه | Missing kasra on ه | printed mushaf, page 458 |
 | 521 | 5 | 51:15 | 5 وعيون | Missing fatha on و | printed mushaf, page 521 |
-| 541 | 4 | 57:25 (Hafs 26) | 4 وإبراهيم | Missing fatha on و | printed mushaf, page 541 |
 | 545 | 6 | 58:22 | 48 حزب | Missing fatha on ب | printed mushaf, page 545 |
 | 600 | 9 | 101:8 (Hafs 11) | 2 حامية | The word is in two pieces, in the wrong order | printed mushaf, page 600 |
 
@@ -1202,6 +1200,7 @@ These looked wrong to a script. Each was drawn and looked at, and was found righ
 - Hafs 33:66, word 11. Khalaf and Ruways 76:15, word 8. Qalun 27:87, word 17. Al-Asbahani 18:57.
 - Tanween in 2:163, 5:115, 9:106, 12:53 and 53:50.
 - Abu al-Harith and al-Duri from al-Kisai 7:26: the fatha is in its place on the page. The file only stores it with the next word.
+- Ibn Dhakwan 3:184, word 10, and 57:26, word 4: the fatha of the waw is printed, as a shape used nowhere else. The first was found by the owner.
 - Khalaf 2:100: the word that seemed missing is at the end of the line before.
 
 ## Oddities in the files
