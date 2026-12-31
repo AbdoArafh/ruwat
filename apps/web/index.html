@@ -17,7 +17,7 @@ html,body{height:100%}
 body{margin:0;overflow:hidden;overscroll-behavior:none;font:400 20px/1.2 Ui,Signs,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
-#app{--paper:#fdfdfb;--clear:#fdfdfb00;--ink:#141414;--soft:#6c6e70;--line:#14141420;--desk:#e4e5e4;--lapis:#1d4f91;--on:#fff;position:absolute;inset:0;background:var(--paper);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;color-scheme:light}
+#app{--paper:#fdfdfb;--clear:#fdfdfb00;--ink:#141414;--soft:#6c6e70;--line:#14141420;--desk:#e4e5e4;--lapis:#1d4f91;--on:#fff;position:absolute;inset:0;background:var(--paper);color:var(--ink);overflow:hidden;overflow:clip;user-select:none;-webkit-user-select:none;color-scheme:light}
 #app.sepia{--paper:#f4e9d2;--clear:#f4e9d200;--ink:#2a2116;--soft:#7a6a50;--line:#2a211626;--desk:#dccfb3}
 #app.dark{--paper:#1a1b1d;--clear:#1a1b1d00;--ink:#e6e6e4;--soft:#9a9c9f;--line:#ffffff20;--desk:#0e0f10;--lapis:#8db4ec;--on:#10151c;color-scheme:dark}
 #app.black{--paper:#000;--clear:#0000;--ink:#dcdcda;--soft:#8f9194;--line:#ffffff26;--desk:#17181a;--lapis:#8db4ec;--on:#10151c;color-scheme:dark}
@@ -38,6 +38,14 @@ svg{fill:currentColor;pointer-events:none;display:block}
 .strip{position:absolute;left:20px;right:20px;height:30px;display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:17px;pointer-events:none;transition:opacity .15s}
 #foot{bottom:2px;justify-content:center;gap:60px}#head{top:2px}
 #foot .no{font-size:23px;color:var(--ink)}
+#app:not(.hearing) #bot{padding-inline-end:76px}.hearing #bPlay{display:none}#bPlay{position:absolute;inset-inline-end:14px;top:15px;color:var(--lapis);border:1px solid var(--line);border-radius:50%}
+/* the player */
+#hear{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;margin:auto;height:58px;z-index:3;display:flex;align-items:center;padding:0 4px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #0000001f;transform:translateY(90px);visibility:hidden;transition:transform .5s var(--glide),bottom .5s var(--glide),visibility .5s}.hearing #hear{transform:none;visibility:visible;transition:transform .5s var(--glide),bottom .5s var(--glide)}.hearing.ctl #hear{bottom:90px}.short #hear{height:48px;bottom:6px}.open #hear,.reading #hear,.stepping #hear{transform:translateY(90px)}
+#hear .ic{width:42px}#hear .ic svg{width:20px}#hPrev svg,#hNext svg{width:18px!important}#app:not(.en) #hPrev svg,#app:not(.en) #hNext svg{transform:scaleX(-1)}#hPlay{color:var(--lapis)}#hName{flex:1;min-width:0;height:56px;padding-inline:4px;text-align:start;line-height:1.1}#hName b,#hName small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#hName b{font-weight:400;font-size:21px}#hName small{margin-top:3px;font-size:17px;color:var(--soft)}#hear.wait #hPlay svg{animation:wait 1s infinite alternate}@keyframes wait{to{opacity:.3}}
+#app.hearing #pick{bottom:84px}#app.hearing.ctl #pick,#app.hearing.up #pick{bottom:160px}.hearing #tip,.hearing #foot{display:none}.along #ay{opacity:0!important;visibility:hidden!important}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.pills button{min-width:46px;height:42px;padding:0 14px;font-size:20px;color:var(--soft);border:1px solid var(--line);border-radius:12px;transition:background .25s,color .25s}.pills [aria-checked=true]{color:var(--lapis);border-color:color-mix(in srgb,var(--lapis) 50%,#0000);background:color-mix(in srgb,var(--lapis) 10%,#0000)}
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:4px 0 12px;font-size:20px}.part b{font-weight:400;font-size:22px}.part label{display:flex;align-items:center;gap:8px;color:var(--soft)}.part select{height:42px;min-width:70px;padding:0 10px;font:400 20px Ui,Signs,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.qr>button:first-child{flex:1;padding:8px 0;display:flex;align-items:center;gap:12px;min-height:70px;text-align:start}.qr>button svg{width:20px;flex:none}.qr.on p{color:var(--lapis)}.sheet h2 small{font-size:18px;font-weight:400;color:var(--soft)}.fld.mini{flex:none;margin:2px 20px 10px;box-shadow:none}.fld.mini input{flex:1;min-width:0;height:50px;border:0;background:none;color:var(--ink);font:400 21px Ui,Signs,sans-serif;outline:0}.fld.mini input::placeholder{color:var(--soft);opacity:1}#hear button:active,#bPlay:active{color:var(--lapis)}
 .short .strip,.deco .strip{display:none}.zoomed .strip,.ctl .strip,.tight #foot{opacity:0}
 
 .bar{position:absolute;left:0;right:0;z-index:3;background:var(--paper);display:flex;align-items:center;transition:transform .55s var(--glide),visibility .55s}
@@ -115,11 +123,12 @@ input[type=range]::-moz-range-thumb{width:5px;height:26px;background:var(--lapis
 <div id="pages" aria-label="Mushaf page"></div>
 <div class="strip" id="head"><span></span><span></span></div><div class="strip" id="foot"></div>
 <div class="bar" id="top"><button class="ic" id="bIndex"></button><button class="ic" id="bFind"></button><button id="title"></button><button class="ic" id="bMark"></button><button class="ic" id="bSet"></button><i id="got" hidden></i></div>
-<div class="bar" id="bot"><div id="where"></div><input id="seek" type="range" min="1" max="604" aria-label="Page"></div>
-<div id="ay" role="toolbar"><button class="ic" id="ayRead"></button><button class="ic" id="ayTo"></button><button class="ic" id="ayKeep"></button><button class="ic" id="ayShare"></button></div>
+<div class="bar" id="bot"><div id="where"></div><input id="seek" type="range" min="1" max="604" aria-label="Page"><button class="ic" id="bPlay"></button></div>
+<div id="ay" role="toolbar"><button class="ic" id="ayPlay"></button><button class="ic" id="ayRead"></button><button class="ic" id="ayTo"></button><button class="ic" id="ayKeep"></button><button class="ic" id="ayShare"></button></div>
+<div id="hear" role="toolbar"></div>
 <div id="step"><button class="ic" id="stP"></button><span id="stN"></span><button class="ic" id="stN2"></button><button class="ic" id="stL"></button><button class="ic" id="stX"></button></div>
 <p id="tip"></p><div id="veil"></div><div id="list" aria-hidden="true"></div><button id="pick"></button>
-<section class="sheet" id="sIndex"></section><section class="sheet" id="sFind"></section><section class="sheet" id="sSet"></section><section class="sheet" id="sPic"></section><section class="sheet" id="sRead"></section><section class="sheet" id="sTexts"></section>
+<section class="sheet" id="sIndex"></section><section class="sheet" id="sFind"></section><section class="sheet" id="sSet"></section><section class="sheet" id="sPic"></section><section class="sheet" id="sRead"></section><section class="sheet" id="sTexts"></section><section class="sheet" id="sHear"></section><section class="sheet" id="sQari"></section><section class="sheet" id="sGet"></section>
 <dialog id="ask" aria-labelledby="askH"></dialog>
 <div id="toast" role="status"></div>
 </div>

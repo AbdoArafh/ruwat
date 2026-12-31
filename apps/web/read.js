@@ -89,7 +89,7 @@ const readPut=v=>{READ.x=v;const w=rd.offsetWidth;if(READ.side)rd.style.transfor
 function readPlace(v=0){readSize();const to=readGoal();READ.to=to;stopR();if(READ.side)view.style.marginBottom='';stopR=spring(READ.x,to,v,readPut,{k:230,c:30},()=>placePanes());setLow(READ.side?0:Math.min(half(),H-10))}
 function setLow(to){stopLow();if(to>=READ.low){READ.low=to;return}stopLow=spring(READ.low,to,0,x=>{READ.low=x;place()},{k:230,c:30})}
 function readOpen(){if(READ.on||!SEL)return;delete SEL.e;READ.on=true;READ.word=wordy();READ.near=null;READ.full=false;READ.o=selAyah();app.classList.add('reading');rd.classList.add('on');const w=readSize();READ.x=READ.side?(readGoal()===0?-w-8:W+8):0;readPut(READ.x);panes.forEach(p=>p.key='');readName();readPlace();seek=true;glow();textsReady().then(()=>{if(READ.on){readAll();pump()}}).catch(()=>{panes[1].innerHTML=`<p class="say">${t('fail1')} <button data-again>${t('again')}</button></p>`})}
-function readClose(){if(!READ.on)return;READ.on=false;app.classList.remove('reading');stopR();const w=rd.offsetWidth;READ.to=0;stopR=spring(READ.x,READ.side?(READ.x<W/4?-w-8:W+8):-8,0,readPut,{k:230,c:30});setLow(0)}
+function readClose(){if(!READ.on)return;READ.on=false;app.classList.remove('reading');stopR();const w=rd.offsetWidth;READ.to=0;stopR=spring(READ.x,READ.side?(READ.x<W/4?-w-8:W+8):-8,0,readPut,{k:230,c:30});setLow(lowBar())}
 function readResize(){if(!READ.on)return;const was=READ.side;readSize();if(was!==READ.side){READ.x=0;view.style.marginBottom=''}READ.x=readGoal();readPlace();readPut(READ.x);placePanes();readTabs()}
 
 // is there one more on that side?

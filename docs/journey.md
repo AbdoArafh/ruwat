@@ -230,6 +230,21 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Two boxes with the same drawing before, one after](pictures/same-drawing.png)
 
+## 24. Listening
+
+- **Wanted:** play from any ayah, repeat, and keep a surah or the whole Quran on the phone, with screens like those of the tafsirs. As many reciters as possible.
+- **Where the recitations are:** the Quranpedia API lists them for every riwayah, with files on its own site and on mp3quran.net. There are 322 in the app: 239 of Hafs and 83 of the others. Every one of the 20 narrators, and the second way of Warsh, has at least one recorded ayah by ayah. 313 can be followed ayah by ayah; the other 9 play whole surahs.
+- **Problem:** a recording does not always count the ayat as the mushaf does. Playing "ayah 5" from the number alone would light the wrong ayah.
+- **Chosen:** `mushaf/reciters.py` finds the count of each surah from the number of its files, and between two ways with the same number, from the lengths: a longer ayah takes longer to read. It looked at every ayah file of the 32 recitations outside Hafs that have them, 206,317 addresses. Nearly all follow the mushaf. All of them count al-Fatihah from the basmala, and al-Mulk has 31 ayat in the Warsh recordings.
+- **Gaps:** 18 of those 32 recitations lack an ayah or a few. They are listed, and the player passes over them. The screen says so.
+- **Whole-surah files** are followed by published times. A reciter often goes back and repeats, so an ayah is over only after its last time.
+- **The page follows the voice,** unless the reader has turned to another page or chosen an ayah. Tapping the name in the player goes back. Changing the riwayah goes on from the same ayah with a reciter of the new one.
+- **Went wrong:** a missing file that was made ready early gave its error before its turn, and the player stopped there. Now it is asked for again at its turn, and passed over.
+- **Downloads:** by surah or all together, after a question that gives the size. Sizes are measured for the files outside Hafs, and "about" for the rest.
+- **Tested:** real recordings of Qalun, Warsh and al-Asbahani, and short made sounds for everything else, in a desktop browser at phone, half-screen and wide sizes. **Not tested:** the real files of mp3quran.net, which hold all of Hafs and most whole surahs, because the building machine could not reach that site; and playing with the phone locked.
+
+![The player, its settings, the reciters and the download question](pictures/listening.png)
+
 ## Numbers for posts
 
 | | |
@@ -250,8 +265,10 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
 | Words drawn alike in all 20 mushafs | 51,194 of 77,432 |
+| Recitations | 322, of which 313 can be followed ayah by ayah |
 
 ## What is not proven yet
 
 - Automatic tests run in a desktop browser at phone sizes, not on real phones.
+- The recordings on mp3quran.net have not been played by a test yet.
 - The full review against published mushafs is stage 7 of the [plan](plan.md).

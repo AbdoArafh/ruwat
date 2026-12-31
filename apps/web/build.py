@@ -50,6 +50,9 @@ texts = json.loads((shared / "texts.json").read_text())
 # Which printed page of the qiraat book has which ayah, made by mushaf/qiraat_book.js. The book itself is read live.
 shutil.copy(shared / "qiraat_book.json", out / "qiraat_book.json")
 
+# The recordings of every riwayah, made by mushaf/reciters.py. The sound itself comes from where it is published.
+shutil.copy(shared / "reciters.json", out / "reciters.json")
+
 # The names font goes out exactly as it came: its licence does not allow changing it.
 for f in ["names.ttf", "titles.woff2"]:
     shutil.copy(shared / f, out / f)
@@ -57,7 +60,7 @@ for f in ["names.ttf", "titles.woff2"]:
 # The app, with the shared names and texts put in.
 app = (web / "app.js").read_text()
 assert app.count("/*search.js*/") == 1
-app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("MUSHAF/", data + "/")
+app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("/*listen.js*/", (web / "listen.js").read_text()).replace("MUSHAF/", data + "/")
 for name in ["strings", "riwayat"]:
     mark = f"/*shared:{name}*/"
     assert app.count(mark) == 1

@@ -11,6 +11,8 @@ English translations: QuranEnc.com, unchanged, with their version numbers shown 
 Noor International Center (Saheeh International); Rowwad Translation Center;
 Muhammad Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan.
 
+Recitations: played from Quranpedia.net and mp3quran.net, listed by the Quranpedia API. They belong to their reciters and publishers.
+
 ----------------------------------------
 
 Phosphor Icons, https://phosphoricons.com

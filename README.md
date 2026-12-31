@@ -32,6 +32,10 @@ Found a mistake in a page? Please open an issue with the riwayah and the page nu
 
 Six tafsirs in Arabic and one in English come from the [Tafsir Center for Quranic Studies](https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three English translations come from [QuranEnc.com](https://quranenc.com), with their version numbers. [`mushaf/texts.py`](mushaf/texts.py) cuts them into small files and changes no word: it only takes out web page codes and empty lines, and marks the footnotes. The ends of four passages of Al-Baghawi, cut off in that database, come from [tafsir_api](https://github.com/spa5k/tafsir_api). The meaning, grammar and qiraat notes of each word are from the Tafsir Center too. Found a mistake in a translation? Please report it to QuranEnc.com too.
 
+## Recitations
+
+The recitations are listed by the [Quranpedia API](https://api.quranpedia.net/api-docs) and played from its site and from [mp3quran.net](https://mp3quran.net). None are in this repository. [`mushaf/reciters.py`](mushaf/reciters.py) makes the list, checks how each recording counts the ayat, and notes the few missing ones.
+
 ## Licence
 
 The code is under [GPL-3.0](LICENSE): use it, change it and share it, but versions you release must stay open too. The bundled font and icons keep their own licences, listed in [`licences.txt`](apps/web/licences.txt). The mushaf pages and the King Fahd Complex font are not covered.
