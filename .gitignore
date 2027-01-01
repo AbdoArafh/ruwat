@@ -28,3 +28,4 @@ out/
 node_modules/
 __pycache__/
 .venv/
+font/sheet.png

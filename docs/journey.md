@@ -534,6 +534,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Not checked:** the other 547 pages by eye.
 - **Next, the owner's decision:** our own font, drawn by us, not built on any other font. Each letter form is drawn once, and pages keep only which form stands where. That should also make the mushaf smaller than the 67 MB of the trial, where every page carries its own shapes.
 
+## 52. Our own font: the pen and the first letters
+
+- **Problem:** the owner wants a font that is ours, not one built on another font.
+- **Chosen:** a reed pen in code. A letter is stored as the path of the pen, its width and its angle, measured in dots as calligraphers do, and the program works out the ink. No other font or scan is used. A correction is a move of the pen, and a wider form of a letter will be the same letter with a longer path.
+- **What went wrong:** the first nib was a plain rectangle. It left hard corners at the foot of every bowl, and the letters were too heavy. A nib worn round at its corners, 14% narrower, that turns as the bowl rises, fixed both.
+- **Now:** 19 letters standing alone, from 218 pen positions in all. They are a first draft.
+- **Size:** the 604 pages of Hafs hold about 650,000 strokes. If each page keeps only which stroke and where, in about four bytes, that is an estimated 2.6 MB. The trial of all riwayat is 67 MB. Not built yet.
+- **Checked:** by eye only, on one sheet. No joined letters, marks or words yet.
+
+![The first 19 letters of our font](pictures/52-pen.png)
+
 ## Numbers for posts
 
 | | |
