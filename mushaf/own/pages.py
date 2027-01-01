@@ -9,6 +9,7 @@ _,XM,PICK,_=pickle.load(open('cm.pkl','rb'));META=pickle.load(open('meta.pkl','r
 for b in(7,9,11):PICK[b].pop(33534)
 PICK[18][58579]=PICK[17][58579];PICK[11][1684]=PICK[9][1684];PICK[7].pop(71013);PICK[21][33738]=PICK[2][33738];PICK[21][33739]=PICK[2][33739]
 for b in(1,2,15):PICK[b][71301]=PICK[6][71301]     # a kasra was lost
+for b in(7,11):DP[b].pop(71013)   # the pause sign of 60:10, missing in the PDFs, approved by the owner
 BOOKS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21];S=33.2;Q=4;BLACK=(0,0,0)
 SMALL=pickle.load(open('src.pkl','rb'));WORD={};MARK=collections.defaultdict(list);SIGN=collections.defaultdict(list);REC={}
 for p,v in sorted(META.items()):
