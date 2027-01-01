@@ -4,6 +4,7 @@
 *.ttf
 *.otf
 !shared/mushaf.bin
+!shared/ours.bin
 !shared/names.ttf
 !shared/texts/**/*.bin
 

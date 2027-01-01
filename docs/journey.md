@@ -650,6 +650,22 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The credits, in Arabic and English](pictures/59-credits.png)
 
+## 60. Our own mushaf in the app
+
+- **Problem:** the printed pages are good, but they are not ours, and each riwayah divides its lines its own way. The owner wanted a mushaf written in our own hand, as a second choice beside the printed one.
+- **How it is written:** the pen learned the movements of a handwritten mushaf, that of the calligrapher Uthman Taha, then wrote every page again with its own pen and proportions. Every word of all 604 pages has its own shape, as in handwriting. The words stand where they stand in his pages. It is based on his handwriting, and the credits say so.
+- **Went wrong, and mended:**
+  - Five words were missing from the first version.
+  - 263 words had a mark under the wrong name.
+  - Where ink touches in the print, a fatha could be taken for part of a letter, half of a double damma was lost, or a dot went astray. The 275 doubtful words left at the end were looked at one by one, and 293 pages were written again.
+- **In the app:** settings have "Mushaf hand", printed or ours, and two thicknesses. Medium is the light pen with a thin line around it, so it needs no second download. The printed pages stay the default, and ours is downloaded only when chosen.
+- **Simple trick:** to the app, a word of ours is one big letter on the same kind of page. So choosing a word, tafsir, search, recitation and decorations use the code they already had.
+- **Found on the way:** our pages turn at another ayah than the printed ones in a few places, mostly in the last surahs, so each has its own list.
+- **Checked:** all 6,236 ayat have the same number of words as the printed Hafs, in the right order on every line, and every piece was compared with the ink it was written from. That last check found about 45 more words to mend: a doubled damma, a hamza and damma under each other's names, a final letter replaced by a dot, and the number of the first ayah of al-Baqarah on the wrong side. Tried in a desktop browser: phone, half and wide screens, dark page, decorations, choosing a word and an ayah, and opening it offline.
+- **Not done:** the other riwayat, and a review of every page by someone qualified. It is marked as a trial in settings. Not tried on a real phone.
+
+![Page 300 in our own hand](pictures/60-our-hand.png)
+
 ## Numbers for posts
 
 | | |
@@ -657,6 +673,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Riwayat | 20 names of narrators, plus a second way of Warsh, in 20 mushafs |
 | PDFs | about 95 MB |
 | Mushaf file | about 9 MB |
+| Our own mushaf | 604 pages in Hafs, 23 MB |
 | Different letter drawings | 994 |
 | Letters placed on pages | about 12.6 million |
 | Misprinted ayah numbers corrected | 190 |

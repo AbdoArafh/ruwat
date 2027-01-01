@@ -55,6 +55,7 @@ Everything it needs is in this repository:
 | File in `shared/` | What it is |
 |---|---|
 | `mushaf.bin` | All the mushafs, made by [`mushaf/convert.py`](../../mushaf/FORMAT.md) from the Islamweb PDFs |
+| `ours.bin` | Our own mushaf, in Hafs for now. See [the format](../../mushaf/FORMAT.md) |
 | `surahs.json` | Surah names, number of ayat and first page, then the first page of each juz. From [quran-text](https://github.com/quran-ws/quran-text) |
 | `names.ttf` | The King Fahd Complex font Uthmanic Hafs, unchanged |
 | `titles.woff2` | Surah names in calligraphy, one drawing each, from [quran.com](https://github.com/quran/quran.com-frontend-next) |
@@ -66,7 +67,7 @@ Everything it needs is in this repository:
 - `sw.js` carries a list of every file with its fingerprint. A file is saved only if its fingerprint matches, so a wifi login page or a broken download can never become a mushaf page.
 - After opening, `app.js` downloads whatever is missing, nearest pages first, and continues after an interruption. On mobile data or with data saver on, it waits for the reader to tap Download in settings.
 - Files live in Cache Storage. Settings, bookmarks and the last page are saved at every change, in localStorage and in IndexedDB. Browsers write localStorage to the phone seconds later, so only IndexedDB keeps the page when the app is stopped suddenly. The app asks the browser for persistent storage once everything is downloaded.
-- The pages are stored exactly as compressed in `mushaf.bin`, 8 to a file, and unpacked when opened. The whole app takes about 9.6 MB.
+- The pages are stored exactly as compressed in `mushaf.bin`, 8 to a file, and unpacked when opened. The whole app takes about 10.5 MB. Our own mushaf, `ours.bin`, is downloaded only by readers who choose it, page by page or all at once.
 - The app looks for a new version whenever it is opened or comes back to the front. It downloads only the files that changed, and once complete it takes over by itself and reopens on the same page.
 - `_headers` is for Cloudflare Pages and [`vercel.json`](../../vercel.json) for Vercel. Both ask browsers to check for new versions and search engines not to list the site.
 - Vercel builds and serves the site on every push, with no settings of its own. The Root Directory must be the base of this repository.

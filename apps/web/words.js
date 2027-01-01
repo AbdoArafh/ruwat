@@ -6,10 +6,10 @@ let WD=null,wdWait=null;const wordsReady=()=>wdWait??=blocks('words.bin').then(a
 setTimeout(()=>wordsReady().catch(()=>{}),2500);
 const wordy=()=>!!SEL?.w&&!SEL.ay;
 // The words of an ayah: not its number, nor the signs that stand between words (star of a quarter, sajdah)
-const ALONE=new Set([264,87,528]),isWord=w=>!w.L.some((v,i)=>i%4===0&&v===AYAT.marker)&&!(w.L.length===4&&ALONE.has(w.L[0])),REAL=new Map();
-function realOf(b,o){const k=b+'.'+o;let p=REAL.get(k);if(!p){p=linesOf(b,o,o).then(l=>l.flatMap(l=>wordsOf(l).filter(isWord).map(w=>({...w,n:l.n,y:l.y})))).then(l=>l.map(w=>({...w,first:l.findIndex(x=>x.n===w.n)})));p.catch(()=>REAL.delete(k));REAL.set(k,p);if(REAL.size>240)REAL.delete(REAL.keys().next().value)}return p}
+const ALONE=new Set([264,87,528]),isWord=w=>!w.L.some((v,i)=>i%4===0&&isEnd(v))&&!(w.L.length===4&&ALONE.has(w.L[0])),REAL=new Map();
+function realOf(b,o,print){const k=b+'.'+o+(ourHand(b)&&!print?'o':'');let p=REAL.get(k);if(!p){p=linesOf(b,o,o,print).then(l=>l.flatMap(l=>wordsOf(l).filter(isWord).map(w=>({...w,n:l.n,y:l.y})))).then(l=>l.map(w=>({...w,first:l.findIndex(x=>x.n===w.n)})));p.catch(()=>REAL.delete(k));REAL.set(k,p);if(REAL.size>240)REAL.delete(REAL.keys().next().value)}return p}
 // the same words on a page as it stands on the screen: [{o,l,x0,x1,mark}]
-function wordsOn(g){return g.p.wo??=ayatOn(g).list.flatMap(a=>a.parts.flatMap(([l,x1,x2])=>wordsOf({L:letters(g,l,x1,x2)}).map(w=>({o:a.o,l,x0:w.x0,x1:w.x1,mark:w.L.some((v,i)=>i%4===0&&v===AYAT.marker),real:isWord(w)}))))}
+function wordsOn(g){return g.p.wo??=ayatOn(g).list.flatMap(a=>a.parts.flatMap(([l,x1,x2])=>wordsOf({L:letters(g,l,x1,x2)}).map(w=>({o:a.o,l,x0:w.x0,x1:w.x1,mark:w.L.some((v,i)=>i%4===0&&isEnd(v)),real:isWord(w)}))))}
 // the ayat around `o` that begin and end at the same places in this mushaf and in Hafs
 function groupOf(b,o){const A=ayatOf(b).all,s=A[o].s;let a=o,z=o;while(a&&A[a-1].s===s&&A[a-1].v%1)a--;while(A[z].v%1&&A[z+1]?.s===s)z++;const from=A[a].n>1?A[a-1].v:0;hafsOf(b,o);return{o:Array.from({length:z-a+1},(_,i)=>a+i),h:Array.from({length:A[z].v-from},(_,i)=>HF[s]+from+i)}}
 const sumOf=l=>l.reduce((n,x)=>n+x,0);
@@ -18,8 +18,8 @@ async function hafsWord(b,o,i){await wordsReady();const g=groupOf(b,o);let at=i;
   const list=WD.other[b]?.[g.h[0]];if(list)at=list.findIndex(l=>l.includes(at));else if(at>=sumOf(g.h.map(h=>WD.count[h])))at=-1;if(at<0)return{h:-1,k:0};for(const h of g.h){if(at<WD.count[h])return{h,k:at};at-=WD.count[h]}}
 const surahOfHafs=h=>{let s=114;while(HF[s]>h)s--;return s};
 // a word of Hafs -> its pieces in a mushaf: [{o,i,n,L,x0,x1,y}], empty when it is not there
-async function wordIn(b,{h,k}){if(h<0)return[];await wordsReady();if(!HF.length)hafsOf(b,0);const s=surahOfHafs(h),v=h-HF[s],A=ayatOf(b);let o=A.from[s];while(A.all[o].v<=v&&A.all[o+1]?.s===s)o++;const g=groupOf(b,o);let at=k;for(const x of g.h){if(x===h)break;at+=WD.count[x]}
-  const all=(await Promise.all(g.o.map(async x=>(await realOf(b,x)).map((w,i)=>({...w,o:x,i}))))).flat(),list=WD.other[b]?.[g.h[0]];return(list?list[at]:[at]).map(i=>all[i]).filter(Boolean)}
+async function wordIn(b,{h,k},print){if(h<0)return[];await wordsReady();if(!HF.length)hafsOf(b,0);const s=surahOfHafs(h),v=h-HF[s],A=ayatOf(b);let o=A.from[s];while(A.all[o].v<=v&&A.all[o+1]?.s===s)o++;const g=groupOf(b,o);let at=k;for(const x of g.h){if(x===h)break;at+=WD.count[x]}
+  const all=(await Promise.all(g.o.map(async x=>(await realOf(b,x,print)).map((w,i)=>({...w,o:x,i}))))).flat(),list=WD.other[b]?.[g.h[0]];return(list?list[at]:[at]).map(i=>all[i]).filter(Boolean)}
 const refOf=async(b,o,i)=>({b,o,i,...await hafsWord(b,o,i)});
 // where the chosen word is in the mushaf on the screen
 const hereW=async(b=book(),w=SEL.w)=>w.b===b?(await realOf(b,w.o)).map((x,i)=>({...x,o:w.o,i})).filter((x,i)=>i===w.i):wordIn(b,w);
@@ -66,7 +66,7 @@ const notHafs=w=>{const k=WD.kinds[WD.word[WD.at[w.h]+w.k]],c=k[WD.books.indexOf
 async function wordTiles(e,w){await wordsReady();if(w.h<0)return;const kind=WD.kinds[WD.word[WD.at[w.h]+w.k]],by=new Map(),none=[];R.forEach(([b],i)=>{const c=kind[WD.books.indexOf(b)];if(c==='.')none.push(i);else by.has(c)?by.get(c).push(i):by.set(c,[i])});
   if(by.size===1&&!none.length){e.innerHTML='<p class="say">تُرسم هكذا في جميع الروايات</p>';return}
   const mine=l=>l.some(i=>R[i][0]===w.b),sets=[...by.values()].sort((a,b)=>mine(b)-mine(a)||b.length-a.length),most=sets.reduce((a,b)=>b.length>a.length?b:a,[]);
-  const tiles=await Promise.all(sets.map(async l=>{const i=l.find(i=>i===shown())??l.find(i=>R[i][0]===w.b)??l[0],x=document.createElement('button'),c=document.createElement('canvas'),p=document.createElement('span');x.className='tile'+(mine(l)?' on':'');x.dataset.r=i;p.textContent=l===most&&l.length>9?'باقي الروايات':together(l);x.append(c,p);const ws=await wordIn(R[i][0],w);if(ws.length)drawWord(c,ws,58,Math.min(300,view.clientWidth-64));return x}));
+  const tiles=await Promise.all(sets.map(async l=>{const i=l.find(i=>i===shown())??l.find(i=>R[i][0]===w.b)??l[0],x=document.createElement('button'),c=document.createElement('canvas'),p=document.createElement('span');x.className='tile'+(mine(l)?' on':'');x.dataset.r=i;p.textContent=l===most&&l.length>9?'باقي الروايات':together(l);x.append(c,p);const ws=await wordIn(R[i][0],w,true);if(ws.length)drawWord(c,ws,58,Math.min(300,view.clientWidth-64));return x}));
   e.replaceChildren(...tiles);if(none.length){const p=document.createElement('p');p.className='say';p.textContent='لا يقابلها موضع واحد في: '+together(none);e.append(p)}}
 async function fillWord(p,w){const key=w?['w',w.b,w.o,w.i,wt,S.texts.includes('words'),S.ar,S.theme,shown(),view.clientWidth].join():'w-';if(p.key===key)return;const same=p.wkey&&w&&p.wkey===[w.b,w.o,w.i,S.theme].join();p.key=key;p.scrollTop=0;if(!w){p.wkey='';p.innerHTML='';return}
   if(!same){p.innerHTML='<div class="wd"><canvas></canvas></div><div class="wc"></div>';p.wkey=[w.b,w.o,w.i,S.theme].join();const l=await realOf(w.b,w.o);if(p.key!==key)return;drawWord(p.querySelector('canvas'),[l[w.i]],78,view.clientWidth-40)}
