@@ -66,7 +66,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - This text is for searching only. Quran text shown in the app still comes only from the mushafs, or from a text approved in stage 7.
 8. **Our own mushaf (final stage):** one layout, easy on the eye, for all riwayat. The same words sit on the same lines and in the same places, so switching changes only what is really different and nothing jumps. The layout and the letters will probably follow the owner's favourite mushaf: the first Madinah mushaf of the King Fahd Complex, in the handwriting of Uthman Taha (1405 AH, [scan](https://archive.org/details/mushaf_madinah_tercetak)). The owner loves its letters, layout, care and colours.
    - The owner first wanted that mushaf as an inspiration only, then chose to copy its first edition (1405 AH). The copy is a private trial: its pages, scans and shapes stay out of this repository and the app until the rights are settled. All 604 pages are done for all 20 riwayat. The programs are in the branch `own-mushaf`.
-   - Font to use: [DigitalKhatt Old Madina](https://github.com/DigitalKhatt/oldmadinafont), drawn after the old Madinah mushaf, under the SIL Open Font License 1.1, which lets us include it and change it. Tried on one page of Hafs. It lacks 19 of the characters that the published texts of Qalun, Warsh, al-Bazzi, al-Duri and as-Susi use; some of those must be drawn.
+   - Letters: our own font, drawn by us and not built on any other font, as the owner decided. Every letter form is drawn once, and the pages keep only which form stands where, so the files get smaller and a correction is made in one place. Letters can be replaced one at a time in the trial, and only letters drawn by us go into the public app. The trials on pages 8 to 15 used [DigitalKhatt Old Madina](https://github.com/DigitalKhatt/oldmadinafont) (SIL Open Font License 1.1).
    - Needs a checked text for every riwayah; the texts of stage 7.5 hold letters for searching, not all marks, so 13 still need one. Text is never made by editing Hafs.
    - The fatha over «أ» should sit a little higher than in the PDFs, as the owner asked in the review.
    - Measured: against Hafs, the PDFs put 59 to 125 words on another page and 4,153 to 16,615 words on another line, depending on the mushaf. One fixed layout removes all of that.
@@ -75,7 +75,7 @@ Each stage is built and tested in the web app first. The Android app then follow
    - Sources stay apart from the pages we make. The Complex is credited, and our pages are never presented as issued or approved by it.
    - Where nothing was measured, lines are filled as in the favourite mushaf: long last letters, the wide ك, then many small steps, following the rules of the font.
    - Letters that differ keep the colours of the present mushafs: magenta, and blue for a letter merged into the next one.
-   - Next: more variants, letter by letter, as was done for the ك: count what the calligrapher does, describe it in words, use what the font has, and draw only what is missing. Then riwayat whose words or ayat are divided otherwise.
+   - Next: more variants, letter by letter, as was done for the ك: count what the calligrapher does, describe it in words, and draw it. Then riwayat whose words or ayat are divided otherwise.
    - Ayah numbers differ between riwayat, so lines must leave room for markers that come and go.
    - Every page needs review by someone qualified before release. The printed mushafs stay available beside it.
 
@@ -93,10 +93,9 @@ Each stage is built and tested in the web app first. The Android app then follow
 **Later stage, smaller recordings for slow internet:** the 320 recitations take about 406 GB. Opus at 24 kbps makes a 128 kbps recording about four times smaller, and stays close to the original by PESQ, a standard measure of speech quality (4.28 of 4.64 for Al-Husary in Qalun). At seven times smaller the loss is plain. The copies need a host: GitHub recommends under 5 GB for a repository, and browsers cannot keep files from its releases. Hugging Face and Cloudflare R2 are the candidates.
 
 **Later stage, our font for everyone:** export the letters of our own mushaf as an ordinary font file and share it freely, so that anyone can use it. We may use it in our other app too.
-- It is built on DigitalKhatt Old Madina, whose licence (SIL Open Font License 1.1) asks that every changed version keeps the same licence and the copyright notice. The font may be bundled with an app under any licence, but not sold by itself.
-- Give it a name of its own, and say what was changed.
+- It is our own drawing, so the licence is ours to choose: an open one that lets apps bundle it.
+- Give it a name of its own.
 - The rules that our pages follow in code, such as which letters grow long, must move into the font where they can, so that it also works outside our app.
-- Before sharing, ask the makers of the original font how its letters were drawn.
 
 **After the far future:** build the web app with Vite, with real modules instead of parts joined into one file.
 

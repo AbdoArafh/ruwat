@@ -523,6 +523,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Not checked:** the other pages by eye, and real phones. Lines with many long words are squeezed: 742 in all, 231 of them by more than 5%, and the worst by 13%. A few basmalas sit slightly off the print.
 - **Kept private:** the pages are in a private test copy of the app. Only the programs are on GitHub, in the branch `own-mushaf`, without the letters, scans or places.
 
+## 51. The trial, put right
+
+- **Seen:** signs of one word lay on the next word in about 1,800 of the 105,310 changed lines. The width of a word did not count a hamza or small letter at its end, nor the small red و after «هم» and «كم».
+- **Now:** both count, and a sign moves the next word a little when it must. A script that compares every pair of neighbours on every line finds 47 lines where something still touches, and 10 in Hafs, most of them where ayah frames stand as close in print.
+- **Squeezed lines:** spaces close first, and a full line may grow a little into the margin. Lines squeezed by more than 5% went from 231 to 19, and the worst from 13% to 8%.
+- **Basmalas:** each of the 111 was fitted to its own print. Four of them took the drawing of a neighbouring page, since their own was poor in the source.
+- **Seen by the owner on a phone:** on the decorated first two pages the text was tiny. The trial stores a word with its place inside its shape, and the rule that sizes these pages read every line as much too wide. It now measures the ink itself, and the text fills the window.
+- **Checked:** by script, every page of all 20 riwayat again: ayah counts, ayah ends, words. By eye, 32 more pages, each in a different place, 57 in all. The trial opens on the owner's phone, and in a test that blocks outside requests.
+- **Not checked:** the other 547 pages by eye.
+- **Next, the owner's decision:** our own font, drawn by us, not built on any other font. Each letter form is drawn once, and pages keep only which form stands where. That should also make the mushaf smaller than the 67 MB of the trial, where every page carries its own shapes.
+
 ## Numbers for posts
 
 | | |
