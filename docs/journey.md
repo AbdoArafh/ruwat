@@ -531,7 +531,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Basmalas:** each of the 111 was fitted to its own print. Four of them took the drawing of a neighbouring page, since their own was poor in the source.
 - **Seen by the owner on a phone:** on the decorated first two pages the text was tiny. The trial stores a word with its place inside its shape, and the rule that sizes these pages read every line as much too wide. It now measures the ink itself, and the text fills the window.
 - **Checked:** by script, every page of all 20 riwayat again: ayah counts, ayah ends, words. By eye, 32 more pages, each in a different place, 57 in all. The trial opens on the owner's phone, and in a test that blocks outside requests.
-- **Not checked:** the other 547 pages by eye.
+- **Not checked then:** the other 547 pages by eye. They were looked at in §53.
 - **Next, the owner's decision:** our own font, drawn by us, not built on any other font. Each letter form is drawn once, and pages keep only which form stands where. That should also make the mushaf smaller than the 67 MB of the trial, where every page carries its own shapes.
 
 ## 52. Our own font: the pen and the first letters
@@ -544,6 +544,19 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Checked:** by eye only, on one sheet. No joined letters, marks or words yet.
 
 ![The first 19 letters of our font](pictures/52-pen.png)
+
+## 53. Every page looked at, and the letters that lay on each other
+
+- **Problem:** the trial of section 51 had passed its tests, but only 57 of the 604 pages had been looked at by eye.
+- **Tried:** all 604 pages were looked at, 18 to a sheet, each page in one riwayah, the riwayat taking turns. At that size a large fault shows and a tiny one can hide.
+- **What went wrong:** some words had letters pushed onto each other. The earlier test compared only neighbouring words, so it never saw this. A new test compares every word with itself, in all 20 riwayat.
+  - The step that closes a gap after a dropped hamza trusted the names given to the letters. Where two letters had each other's name, it pulled one over the other.
+  - In 4 words the old letters stayed under the new ones.
+  - Some letters are drawn as two pieces in the print. In 6 words one piece was left behind, so a ل or an alif was missing.
+  - Our app's own pages draw a few signs twice on one spot. 18 words had taken both.
+- **Chosen:** a gap closes only as far as nothing touches, and the two pieces of a letter travel together. Dots of letters that did not move went back to their place in the print, and a pause sign that sat on a vowel was lifted above it (279 places).
+- **Measured:** drawn words with a large overlap went from 155 to 7. The 7 are signs touching a letter or another sign. All 20 riwayat still pass the count of ayat and words.
+- **Not checked:** each page was seen in one riwayah only, before these fixes. After them, about 40 of the repaired words and 3 whole pages were looked at, and the rest was left to the tests. Not yet tried on a phone.
 
 ## Numbers for posts
 
