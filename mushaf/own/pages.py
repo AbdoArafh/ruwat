@@ -17,6 +17,7 @@ for p,v in sorted(META.items()):
             if len(h)==1 and n[h[0]]==len(r['box']) and r['sc']>.8:SIGN[h[0]].append(r)
         elif r['k']=='ayah' and last is not None:
             r['of']=last
+            if (p,r['i'])==(552,176):r['digits']=[6,7]   # the number 14, one digit had been missed
             if last in ENDS[10] and r['box'] and r['digits']:r['num']=ENDS[10][last][1];MARK[r['num']].append(r)
 size=lambda r:(max(b[2] for b in r['box'])-min(b[0] for b in r['box']),max(b[3] for b in r['box'])-min(b[1] for b in r['box']))
 for k,l in SIGN.items():
@@ -35,6 +36,15 @@ def pl(p):return pickle.load(open(f'pl/{p}.pkl','rb'))
 def xf(p,i,j):
     d=pl(p)[i];c=d['cs'][j];m=d['m'];return c['c'],lambda x:(x*m[0]*3+m[2]+c['d'][0])/3,lambda y:(y*m[1]*3+m[3]+c['d'][1])/3
 STY=[];
+def solid(a):
+    """an outline as a shape; where it crosses itself no part of it is lost"""
+    P=Polygon(a)
+    if P.is_valid:return P
+    o=[]
+    for f in shapely.ops.polygonize(shapely.unary_union(shapely.LineString(np.r_[a,a[:1]]))):
+        x,y=f.representative_point().coords[0];b=np.roll(a,-1,0);up=(a[:,1]<=y)&(b[:,1]>y);dn=(a[:,1]>y)&(b[:,1]<=y);k=(b[:,0]-a[:,0])*(y-a[:,1])-(x-a[:,0])*(b[:,1]-a[:,1])
+        if (up&(k>0)).sum()-(dn&(k<0)).sum():o.append(f)
+    return shapely.unary_union(o) if o else P.buffer(0)
 def sty(c):
     c=tuple(c)
     if c not in STY:STY.append(c)
@@ -67,7 +77,7 @@ class Page:
         def make():
             C,fx,fy=xf(p,i,j)
             if cut is None:return [[(o,[(fx(a)*f,fy(b)) for a,b in q]) for o,q in c] for c in C]
-            F=[lab.flat(c) for c in C];R=[Polygon(np.stack([fx(q[:,0]),fy(q[:,1])],1)).buffer(0) for q in F];G=R[0]
+            F=[lab.flat(c) for c in C];R=[solid(np.stack([fx(q[:,0]),fy(q[:,1])],1)) for q in F];G=R[0]
             for h in R[1:]:G=G.difference(h)
             a,b=cut;G=G.intersection(sbox(max(a,-1e4),-1e4,min(b,1e4),1e4));o=[]
             for g in getattr(G,'geoms',[G]):
@@ -99,7 +109,7 @@ class Page:
                     n,x,y=s.dot(t[0],t[1],t[2]);tgt+=[n,round((t[3]*f+x)*S),round((t[4]+y-base)*S),sty(t[5])];continue
                 if isinstance(t[5],list):
                     b=REC[t[0],t[1]]['box'][t[2]];cuts=[];at=-1e9
-                    for a,z,c in sorted(t[5],key=lambda e:e[:2]):
+                    for a,z,c in sorted(t[5],key=lambda e:tuple(e[:2])):
                         a=a-t[3] if c is None or any(e[2] is None and e[1]==a for e in t[5]) else narrow(t,a-t[3],b);z=z-t[3] if c is None or any(e[2] is None and e[0]==z for e in t[5]) else narrow(t,z-t[3],b)
                         if a>at and a>b[0]+.3:cuts.append((at,a,BLACK))
                         if z>b[0] and a<b[2]:cuts.append((a,z,c))
@@ -128,9 +138,10 @@ import comp2ink,stitch as ST_
 def edge(z):b=REC[z[0],z[1]]['box'][z[2]];lo,hi=ST_.seen(z);return max(b[0]+z[3],lo),min(b[2]+z[3],hi)
 def body(z):
     """the ink of a stroke as a polygon, where it stands"""
-    C,fx,fy=xf(*z[:3]);R=[Polygon(np.stack([fx(q[:,0])+z[3],fy(q[:,1])+z[4]],1)).buffer(0) for q in map(lab.flat,C)];G=R[0]
+    C,fx,fy=xf(*z[:3]);R=[solid(np.stack([fx(q[:,0])+z[3],fy(q[:,1])+z[4]],1)) for q in map(lab.flat,C)];G=R[0]
     for h in R[1:]:G=G.difference(h)
     lo,hi=edge(z);return G.intersection(sbox(lo,-1e4,hi,1e4))
+import fix;fix.setup(globals());LOG=[]
 # nameless leftovers of two words whose letters were all borrowed again, so they stood twice
 LEFT={(164,142,4),(164,142,5),(164,142,6),(164,142,7),(418,133,8),(418,133,10),(581,70,6),(479,138,9),(532,83,10),(120,111,8)}
 # a letter drawn as a piece of its own goes along with the letters it joins
@@ -143,11 +154,26 @@ def close(k):
     C=[list(z) for z in COMP[k][0]];XP=XM[k][1][0]
     C=[z for i,z in enumerate(C) if not twice(z,C[:i]) and tuple(z[:3]) not in LEFT]
     if k==4783:C=[z for z in C if z[:2]!=[360,95]]+[[366,97,8,0.,0.,0,('P',2,0)],[366,97,9,0.,0.,0,('M',2,0)]];C[-1][5]=C[-2][5]=C[0][5]
+    C=[z for z in C if z[:3]!=[481,109,1]];fix.names(k,C,LOG);C=fix.hamza(k,C,LOG)
+    fix.alif(k,C,LOG);fix.colours(k,C,LOG);fix.inside(k,C,LOG);fix.two(k,C,LOG)
+    if k==23579:
+        for z in C:
+            if z[:3]==[4,72,7]:z[3]=z[4]=0.
     # dots of a letter that has not moved stay where the print has them
     still={tuple(z[:2]) for z in C if isinstance(z[0],int) and z[6][0]=='P' and z[3]==0 and z[4]==0}
     for z in C:
         if isinstance(z[0],int) and z[6][0]=='M' and tuple(z[:2]) in still and 1<abs(z[4])<10 and abs(z[3])<4 and len(z[6])>2 and XM[k][1][1]:
             if min(XM[k][1][1],key=lambda x:min(abs(x[1]-z[6][2]),abs(x[1]+x[3]/2-z[6][2])))[0] in('D1','D2','DT'):ST_.move(z,-z[3]);z[4]=0.;REP['dots']+=1
+    # a tanwin drawn as two pieces of which only one has a name: the other goes along
+    for z in list(C):
+        if isinstance(z[0],int) and z[6][0]=='M' and len(z[6])>2 and any(m[0]=='DT' and abs(m[1]-z[6][2])<1 for m in XM[k][1][1]):
+            R=REC[z[0],z[1]];a=R['box'][z[2]]
+            for s,l in enumerate(R['lab']):
+                b=R['box'][s]
+                if (l is None and 4<b[2]-b[0]<16 or l is not None and a[2]-a[0]<13 and 6<b[2]-b[0]<13 and 6<b[3]-b[1]<13 and abs(a[1]-b[1])<3.5 and 2.5<abs(a[0]-b[0])<8) and max(a[0]-b[2],b[0]-a[2])<2 and max(a[1]-b[3],b[1]-a[3])<2 :
+                    Y=[y for y in C if y[:3]==[z[0],z[1],s]]
+                    if not Y:C.append([z[0],z[1],s,*z[3:]]);REP['tanwin']+=1
+                    elif 4<b[2]-b[0]<13 and 6<b[3]-b[1]<13 and Y[0][3:6]!=z[3:6]:Y[0][3:6]=z[3:6];REP['tanwin colour']+=1
     for p,i,s in WITH:
         B=REC[p,i]['box'];J=[z for z in C if z[:2]==[p,i] and z[6][0]=='P' and min(B[z[2]][2],B[s][2])-max(B[z[2]][0],B[s][0])>-2 and edge(z)[0]<B[z[2]][0]+z[3]+2]
         if not J or any(z[:3]==[p,i,s] for z in C):continue
@@ -158,7 +184,7 @@ def close(k):
     for j in range(1,len(XP)):
         e=lambda j:[edge(z) for z in C if isinstance(z[0],int) and z[6][:2]==('P',j)]
         a,b=e(j-1),e(j)
-        if not a or not b:continue
+        if not a or not b or any(tuple(z[:3]) in fix.SWAP for z in C) and any(m[0]=='HZ' for m in XM[k][1][1]):continue
         gap=min(x[0] for x in a)-max(x[1] for x in b);m=(XP[j-1][0]-XP[j][1])*.0236;ex=gap-m
         if gap>4 and ex>3:
             # never over another stroke: a letter that stands between may carry a wrong name
@@ -176,7 +202,11 @@ def close(k):
             REP['closed']+=1
             for z in C:
                 if z[6][1]>=j:ST_.move(z,go)
-    return C
+    for z in C:
+        z[3]=float(z[3]);z[4]=float(z[4])
+        if isinstance(z[0],int) and isinstance(z[5],list):
+            c=sorted((float(a),float(b),x and tuple(x)) for a,b,x in z[5]);z[5]=c if any(b-a>.3 for a,b,_ in c) else BLACK
+    return fix.last(k,C,LOG)
 REP=collections.Counter()
 def own(r,tag=None):return [[r['p'],r['i'],j,0.,0.,BLACK] for j in r.get('part',range(len(r['box'])))]
 FW=17.4
