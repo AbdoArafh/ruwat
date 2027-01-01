@@ -1,7 +1,7 @@
 """Outline groups of the 1405 page -> words, pause signs, ayah markers."""
 import hashlib,pickle,json,math,collections,sys,numpy as np
 from multiprocessing import Pool
-B_='../'
+B_='..'
 from seg2 import H,E,K,PS,SU,STAR,SAJ,SUN,items
 def groups(p):
     out=[]

@@ -1,7 +1,7 @@
 """Puts the pages of every riwayah together: his lines, with the composed words in them and the ayah numbers of that riwayah."""
 import pickle,collections,sys,json,os,zlib,struct,functools,numpy as np,cv2
 from multiprocessing import Pool
-import lab,put2,shapely
+import lab,put2,shapely,shapely.affinity
 from shapely.geometry import Polygon,box as sbox
 from shapely.ops import unary_union
 _,XM,PICK,_=pickle.load(open('cm.pkl','rb'));META=pickle.load(open('meta.pkl','rb'));COMP=pickle.load(open('comp.pkl','rb'));ENDS=pickle.load(open('ayends.pkl','rb'));hP,DP=pickle.load(open('pauses.pkl','rb'));HEAD=pickle.load(open('headpos.pkl','rb'));TIT=dict(pickle.load(open('titles.pkl','rb')))
@@ -126,18 +126,56 @@ def narrow(t,x,b):
     return x if x<b[0]+1 or x>b[2]-1 else round(thin(t[0],t[1],t[2],round(x,2)),2)
 import comp2ink,stitch as ST_
 def edge(z):b=REC[z[0],z[1]]['box'][z[2]];lo,hi=ST_.seen(z);return max(b[0]+z[3],lo),min(b[2]+z[3],hi)
+def body(z):
+    """the ink of a stroke as a polygon, where it stands"""
+    C,fx,fy=xf(*z[:3]);R=[Polygon(np.stack([fx(q[:,0])+z[3],fy(q[:,1])+z[4]],1)).buffer(0) for q in map(lab.flat,C)];G=R[0]
+    for h in R[1:]:G=G.difference(h)
+    lo,hi=edge(z);return G.intersection(sbox(lo,-1e4,hi,1e4))
+# nameless leftovers of two words whose letters were all borrowed again, so they stood twice
+LEFT={(164,142,4),(164,142,5),(164,142,6),(164,142,7),(418,133,8),(418,133,10),(581,70,6),(479,138,9),(532,83,10),(120,111,8)}
+# a letter drawn as a piece of its own goes along with the letters it joins
+WITH={(293,19,10),(362,57,9),(402,4,3),(521,60,7),(572,148,4),(581,136,6)}
+def twice(z,before):
+    """our app's page draws a few signs twice on one spot; once is enough"""
+    return isinstance(z[0],int) and z[6][0]=='M' and len(z[6])>2 and any(o[:3]==z[:3] and o[6][0]=='M' and len(o[6])>2 and abs(o[6][2]-z[6][2])<20 and abs(o[4]-z[4])<1.5 for o in before)
 def close(k):
     """where a letter is gone, such as a hamza, what follows it moves up"""
     C=[list(z) for z in COMP[k][0]];XP=XM[k][1][0]
+    C=[z for i,z in enumerate(C) if not twice(z,C[:i]) and tuple(z[:3]) not in LEFT]
+    if k==4783:C=[z for z in C if z[:2]!=[360,95]]+[[366,97,8,0.,0.,0,('P',2,0)],[366,97,9,0.,0.,0,('M',2,0)]];C[-1][5]=C[-2][5]=C[0][5]
+    # dots of a letter that has not moved stay where the print has them
+    still={tuple(z[:2]) for z in C if isinstance(z[0],int) and z[6][0]=='P' and z[3]==0 and z[4]==0}
+    for z in C:
+        if isinstance(z[0],int) and z[6][0]=='M' and tuple(z[:2]) in still and 1<abs(z[4])<10 and abs(z[3])<4 and len(z[6])>2 and XM[k][1][1]:
+            if min(XM[k][1][1],key=lambda x:min(abs(x[1]-z[6][2]),abs(x[1]+x[3]/2-z[6][2])))[0] in('D1','D2','DT'):ST_.move(z,-z[3]);z[4]=0.;REP['dots']+=1
+    for p,i,s in WITH:
+        B=REC[p,i]['box'];J=[z for z in C if z[:2]==[p,i] and z[6][0]=='P' and min(B[z[2]][2],B[s][2])-max(B[z[2]][0],B[s][0])>-2 and edge(z)[0]<B[z[2]][0]+z[3]+2]
+        if not J or any(z[:3]==[p,i,s] for z in C):continue
+        z=J[0];c=min(z[5],key=lambda c:c[0])[2] if isinstance(z[5],list) else z[5];C.append([p,i,s,*z[3:5],c,z[6]]);REP['piece']+=1
+        if s==3:
+            for t in C:
+                if t[:2]==[p,i]:ST_.move(t,-8)
     for j in range(1,len(XP)):
         e=lambda j:[edge(z) for z in C if isinstance(z[0],int) and z[6][:2]==('P',j)]
         a,b=e(j-1),e(j)
         if not a or not b:continue
         gap=min(x[0] for x in a)-max(x[1] for x in b);m=(XP[j-1][0]-XP[j][1])*.0236;ex=gap-m
         if gap>4 and ex>3:
+            # never over another stroke: a letter that stands between may carry a wrong name
+            go=min(ex-1,gap-3);A=[z for z in C if isinstance(z[0],int) and z[6][1]<j];B_=[z for z in C if isinstance(z[0],int) and z[6][1]>=j]
+            FA=[(edge(z),body(z)) for z in A];FB=[(edge(z),body(z)) for z in B_]
+            def hit(d):
+                n=0
+                for ea,pa in FA:
+                    for eb,pb in FB:
+                        if eb[1]+d>ea[0] and eb[0]+d<ea[1]:n+=pa.intersection(shapely.affinity.translate(pb,d,0)).area
+                return n
+            base=hit(0)
+            while go>0 and hit(go)>base+1.5:go-=1
+            if go<=0:REP['not closed']+=1;continue
             REP['closed']+=1
             for z in C:
-                if z[6][1]>=j:ST_.move(z,min(ex-1,gap-3))
+                if z[6][1]>=j:ST_.move(z,go)
     return C
 REP=collections.Counter()
 def own(r,tag=None):return [[r['p'],r['i'],j,0.,0.,BLACK] for j in r.get('part',range(len(r['box'])))]
@@ -205,6 +243,11 @@ def build(p):
                         # signs the app has in both: his own stay
                     if u['ps'] and u['L']!=t['L'] and d is None or (u['ps'] and d is not None and d==hP[w] and u['L']!=t['L']):
                         for z in u['ps']:z[3]+=u['L']-t['L']
+                    if u['ps'] and u['key'][0]=='c':
+                        up=comp2ink.lift(list(u['s']),u['ps'],pl)
+                        if 1<up<16:
+                            rep['pauses']+=1
+                            for z in u['ps']:z[4]-=up
                     new.append(u)
                     if w in E and (n_+1>=len(items) or items[n_+1]['k']!='n') and not (n_+2<len(items) and items[n_+1]['k']=='star' and items[n_+2]['k']=='n') and not nextline(b,w,l):
                         new.append(dict(k='n',num=E[w][1],r=None,code=-1,key=('n',E[w][1],None),L=0,R=2*FW*SF,ins=True));chg=True;rep['new ends']+=1

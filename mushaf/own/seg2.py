@@ -2,7 +2,7 @@
 import sys,pickle,json,math,collections,os,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-B_='../'
+B_='..'
 H=pickle.load(open(B_+'kq/hafs.pkl','rb'));E=pickle.load(open(B_+'kq/ends.pkl','rb'))
 K=json.load(open(B_+'qtext/data/mushaf/hafs.json'));PS=K['page_starts']+[len(K['words'])];SU=set(K['surah_starts']);RUB=set(K['rubu_al_hizb_starts'])
 STAR={x[0] for x in K['marks'] if K['mark_types'][x[1]]['sign']=='۞'};SAJ={x[0] for x in K['marks'] if K['mark_types'][x[1]]['kind']=='sajdah'}
