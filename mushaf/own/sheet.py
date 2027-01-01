@@ -12,6 +12,7 @@ def pts(p,i,j):
     return o
 def shape_(k,w,h,x,y):
     a=np.linspace(0,2*np.pi,40);e=lambda s:np.stack([x+w/2*s*np.cos(a),y+h/2*s*np.sin(a)],1)
+    if k=='DS':return [np.array([[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]])]
     if k=='DI':return [np.array([[x,y-h/2],[x+w/2,y],[x,y+h/2],[x-w/2,y]])]
     return [e(1),e(.62)[::-1]] if k in('RG','SN','SK2') else [e(1)]
 def fillp(im,polys,col,x0,y0,s):

@@ -21,7 +21,8 @@ Run from a work folder that holds the data and a link named `repo` to this repos
 | Pause signs, ayah ends | `pauses.py`, `ends.py` |
 | Pages of all riwayat | `pages.py` |
 | Words and signs that touch, on every line | `clash.py`, then `cl2.py` to see them |
-| Repairs found by looking, used by `pages.py` | `fix.py`, after `ab2.py` and `meem.py` |
+| Repairs found by looking, used by `pages.py` | `fix.py`, after `ab2.py`, `meem.py` and `dash.py` |
 | Checks: names of letters, missing signs, signs on signs, hooks of a tanwin, digits of ayah numbers | `ht.py`, `lost.py`, `w3.py`, `mk.py`, `touch.py`, `hooks.py`, `dig.py` |
+| Checks against the app's own page, word by word: signs, lone alifs, order, size and names of letters, lost pieces | `check_*.py` |
 | Can the places of words be predicted? | `predict.py` |
-| Trial app and its tests | `mkapp.py`, `shot.js`, `owntest.js`, `tap.js`, `frame.js`, `fill.py`, `many.py` |
+| Trial app and its tests | `mkapp.py`, `shot.js`, `owntest.js`, `tap.js`, `frame.js`, `phone.js`, `fill.py`, `many.py` |

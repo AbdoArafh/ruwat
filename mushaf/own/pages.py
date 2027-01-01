@@ -5,6 +5,10 @@ import lab,put2,shapely,shapely.affinity
 from shapely.geometry import Polygon,box as sbox
 from shapely.ops import unary_union
 _,XM,PICK,_=pickle.load(open('cm.pkl','rb'));META=pickle.load(open('meta.pkl','rb'));COMP=pickle.load(open('comp.pkl','rb'));ENDS=pickle.load(open('ayends.pkl','rb'));hP,DP=pickle.load(open('pauses.pkl','rb'));HEAD=pickle.load(open('headpos.pkl','rb'));TIT=dict(pickle.load(open('titles.pkl','rb')))
+# Words that our own page breaks over two lines: the pieces were joined in the wrong order. They are the same as in another mushaf (f8.py).
+for b in(7,9,11):PICK[b].pop(33534)
+PICK[18][58579]=PICK[17][58579];PICK[11][1684]=PICK[9][1684];PICK[7].pop(71013);PICK[21][33738]=PICK[2][33738];PICK[21][33739]=PICK[2][33739]
+for b in(1,2,15):PICK[b][71301]=PICK[6][71301]     # a kasra was lost
 BOOKS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21];S=33.2;Q=4;BLACK=(0,0,0)
 SMALL=pickle.load(open('src.pkl','rb'));WORD={};MARK=collections.defaultdict(list);SIGN=collections.defaultdict(list);REC={}
 for p,v in sorted(META.items()):

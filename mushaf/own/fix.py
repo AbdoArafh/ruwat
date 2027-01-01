@@ -226,7 +226,89 @@ def meems():
     return {x[8]:x[2:5] for x in pickle.load(open('mm.pkl','rb')) if x[0]=='MM'}
 def cls(k,z):
     return {m[0] for m in XM[k][1][1] if abs(m[1]-z[6][2])<1} if z[6][0]=='M' and len(z[6])>2 else set()
+# lone alifs in the print that are one piece with a hamza or a fatha (h3.py); glyph 547 is an alif whose hamza is dropped
+HEADED={(31,1,1),(46,76,7),(65,14,2),(79,66,1),(88,91,2),(105,41,1),(137,135,2),(146,38,1),(155,16,1),(196,132,1),(219,38,3),(242,33,1),(280,118,1),(335,76,1),(363,63,6),(507,48,2),(520,6,1),(545,112,11),(495,89,1)}
+@functools.lru_cache(None)
+def pairs():
+    """tanwins he wrote as two lines with a name each: page, item, lower line, upper line"""
+    import comp2 as c
+    o=[]
+    for w,r in home().items():
+        ms=c.H_[w][1];N=[j for j,l in enumerate(r['lab']) if l and l[0]=='M' and l[1]<len(ms) and ms[l[1]][0]=='F' and 6<r['box'][j][2]-r['box'][j][0]<12 and 3<r['box'][j][3]-r['box'][j][1]<7.5]
+        for a in N:
+            for b in N:
+                x,y=r['box'][a],r['box'][b]
+                if a!=b and abs(x[0]-y[0])<2 and 3.5<x[1]-y[1]<5.5 and x[3]<r['base']-20:o.append((r['p'],r['i'],a,b))
+    return o
+def bareagain(k,Z,LOG):
+    XP,M=XM[k][1]
+    for z in Z:
+        if not isinstance(z[0],int) or z[6][0]!='P' or tuple(z[:3]) not in HEADED:continue
+        p=XP[z[6][1]]
+        if len(p[4])!=1 or p[4][0][1]!=547 and tuple(z[:3])!=(495,89,1):continue
+        t=tuple(z[:3]);g=min(bare(),key=lambda a:abs(a[0]-z[0]));x,y,top=low(t);x2,y2,top2=low(g)
+        if t in((105,41,1),(495,89,1)):y=top+(y2-top2)            # the hamza is at its foot
+        z[:5]=[*g,z[3]+x-x2,z[4]+y-y2];LOG.append(('plain alif',k))
+        if t==(495,89,1):
+            for d in Z:
+                if d[0]=='BD':d[3]=x+z[3]-(x-x2)-0. if 0 else x2+z[3]
+    # the short line of a dropped hamza with a damma starts at the alif and goes out to its right, a third of the way down
+    for z in Z:
+        if isinstance(z[0],int) and z[6][0]=='P' and len(XP[z[6][1]][4])==1 and XP[z[6][1]][4][0][1]==547:
+            b=[v+z[3+n%2] for n,v in enumerate(REC[z[0],z[1]]['box'][z[2]])];g=XP[z[6][1]][4][0][0]
+            for f in Z:
+                if isinstance(f[0],int) and f[6][0]=='M' and len(f[6])>2 and 'FT' in cls(k,f) and abs(f[6][2]-g)<160:
+                    a=REC[f[0],f[1]]['box'][f[2]];f[3]=(b[0]+b[2])/2-.9-a[0];f[4]=b[1]+.36*(b[3]-b[1])-(a[1]+a[3])/2
+    # a tanwin of which only one line was drawn
+    X=[z[6][2] for z in Z if z[6][0]=='M' and len(z[6])>2];F=[m for m in M if m[0]=='F']
+    for m in F:
+        if any(abs(x-m[1])<1 for x in X):continue
+        n=[f for f in F if f is not m and 5<abs(f[1]-m[1])<40 and 60<abs(f[2]-m[2])<150 and f[2]<-500]
+        if not n:continue
+        f=n[0];L=[z for z in Z if isinstance(z[0],int) and z[6][0]=='M' and len(z[6])>2 and abs(z[6][2]-f[1])<1]
+        if len(L)!=1:continue
+        z=L[0];a=REC[z[0],z[1]]['box'][z[2]];x,y=(a[0]+a[2])/2+z[3],(a[1]+a[3])/2+z[4];P=min(pairs(),key=lambda q:abs(q[0]-z[0]));b,u=REC[P[0],P[1]]['box'][P[2]],REC[P[0],P[1]]['box'][P[3]]
+        dx,dy=x-(b[0]+b[2])/2,y-(b[1]+b[3])/2
+        if f[2]<m[2]:dy=y-(u[1]+u[3])/2
+        Z=[q for q in Z if q is not z]+[[P[0],P[1],j,dx,dy,z[5],z[6]] for j in P[2:]];LOG.append(('second line',k));X.append(m[1])
+    return Z
+@functools.lru_cache(None)
+def dashes():return pickle.load(open('dash.pkl','rb'))      # k -> colour of the small bar that stands for a dropped hamza, the part it stands before
+def dash(k,Z,LOG):
+    """the bar before an alif whose hamza is dropped: size, height and distance as on the app's page"""
+    d=dashes().get(k)
+    if not d:return
+    P=[z for z in Z if isinstance(z[0],int) and z[6][0]=='P'];j=d[1]
+    if j<0:                                                 # the alif is in the next word
+        z=min(P,key=lambda z:edge(z)[0]);x=edge(z)[0]-14.4;y=home()[XM[k][0]]['base']
+    else:
+        L=[z for z in P if z[6][1]==j]
+        if not L:LOG.append(('dash?',k));return
+        z=L[0]
+        if j:
+            x=edge(z)[1];go=14.4-(min(edge(y)[0] for y in P if y[6][1]==j-1)-x)
+            if go>0:
+                for y in Z:
+                    if (y[6][1] if len(y[6])>1 else 0)>=j:ST_.move(y,-go) if isinstance(y[0],int) else y.__setitem__(3,y[3]-go)
+                LOG.append(('room for dash',k,round(float(go),1)))
+        r=REC[z[0],z[1]]['box'][z[2]];x=r[2]+z[3];y=r[3]+z[4]
+    Z.append(['DS',10.,3.2,float(x+2.2+5),float(y-1.6),d[0],('M',z[6][1],99999.)]);LOG.append(('dash',k))
 def last(k,Z,LOG):
+    w=XM[k][0]
+    if w==13067:
+        # two letters of his word had each other's name, so what should close up had opened
+        for z in Z:
+            if z[:2]==[103,144]:z[3]=0.
+    if w==46290:
+        # what was called a letter is the hamza, and the fatha is the one of the hamza
+        Z=[z for z in Z if z[:3]!=[360,34,1]]
+        for z in Z:
+            if z[:3]==[360,34,0]:z[2]=3;z[3]=0.
+            elif z[:2]==[360,34]:z[3]=0.
+    if w==51720:
+        t=next(z for z in Z if z[:3]==[402,58,2]);Z=[z for z in Z if z[:3]!=[402,58,4]]+[[402,58,4,*t[3:]]]
+    dash(k,Z,LOG)
+    Z=bareagain(k,Z,LOG)
     w=XM[k][0];h=home().get(w);o=[];real=lambda z:isinstance(z[0],int)
     # the small meem is his own, not an oval
     for z in Z:
