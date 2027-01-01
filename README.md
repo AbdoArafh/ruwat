@@ -24,6 +24,8 @@ The pages are those published by [Islamweb](https://www.islamweb.net), Ministry 
 
 The PDFs have some misprinted ayah numbers, such as 1390 for 139. The converter corrects 190 of them, all listed in [`mushaf/ayah_numbers.json`](mushaf/ayah_numbers.json). Every mistake found in the PDFs is described in [this list](docs/pdf-mistakes.md). It also corrects a few other misprints, such as a missing word, a stray dot or an ayah number one word late, each listed in [`mushaf/marks.json`](mushaf/marks.json). Nothing else in the file is changed.
 
+**Our own mushaf** is a second choice in settings, a trial in Hafs for now. Its 604 pages are in [`shared/ours.bin`](shared/ours.bin). They were written for this app with our own pen, based on the handwriting of the calligrapher Uthman Taha in the first Madinah mushaf of the King Fahd Complex, and the words stand where they stand there. It is not issued or approved by the Complex.
+
 On screens with room to spare, the app draws the letters up to 10% taller and slightly heavier, and opens the lines, for easier reading. Every letter stays in its line and place. The optional decorations and surah headings are ours, drawn around the text. They are not part of the published pages.
 
 Found a mistake in a page? Please open an issue with the riwayah and the page number.
