@@ -583,8 +583,25 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Chosen:** a word that is whole and only the calligrapher's own keeps every sign exactly where he wrote it (7,014 drawn words). Elsewhere a sign moves off another by the least that clears it. The small meem is his own.
 - **Measured:** places where signs lie on signs went from 697 to 4. Words with any overlap went from 1,931 to 891, nearly all slight. All 6,233 ayah numbers read from the print have the right digits. All 20 riwayat pass the count of ayat and words.
 - **Learned:** looking finds the kind of fault, a test finds all of that kind. Looking alone missed the lost digit twice.
-- **Checked by eye after the repairs:** about 700 repaired words and 20 whole pages, not all 604 pages again. Not yet tried on a phone.
+- **Checked by eye after the repairs:** about 700 repaired words and 20 whole pages. The rest is in section 55.
 - No picture here: it would show the traced letters, which stay private.
+
+## 55. A third look at all 604 pages
+
+- **Problem:** after the repairs of section 54 nobody had looked at all the pages again, and the trial had not been tried on a phone screen.
+- **Tried:** all 604 pages once more, in mixed riwayat. It looked clean, with three odd spots on pages 264, 364 and 139. Following the first two led to real faults, some of them serious.
+- **What was wrong**
+  - Four words read in the wrong order or had a stray piece, on pages 15, 262, 264 and 550. Our own pages break those words over two lines, and the program had joined the pieces by their place on the line.
+  - In Warsh and al-Asbahani an alif whose hamza is dropped was sometimes borrowed from a word where the hamza is one stroke with the alif, so the hamza still showed: 48 drawn words. The earlier repair covered only alifs that had stayed in their own word.
+  - The small coloured bar that stands for a dropped hamza was missing in 355 drawn words. An early step had thrown it away as a piece too low to be a letter.
+  - The short line on such an alif crossed it, or sat on its left. It now starts at the alif and goes out to its right, as on our pages.
+  - In two words of the print, two strokes had each other's name, or a hamza had the name of a letter (pages 103 and 360). One word had a waw too many (455). Five tanwins had one line instead of two. Three riwayat had lost a kasra on page 552.
+- **Chosen:** each fault became a test over all 128,983 drawn words: every sign of our page is there or is part of a letter's stroke, no lone alif has a hamza our page lacks, every letter has the size and height of its kind, letters come in order, and no piece of our page is left out. What the tests still list was looked at, one sample of each kind, and is right.
+- **Measured:** all 20 riwayat pass the count of ayat and words. Signs lying on signs: 3 places.
+- **Tried on a pretended phone,** not a real one: a desktop browser with the screen size, sharpness and touch of a Pixel 5, a Galaxy S9+ and a Galaxy tablet. Eight pages, seven swipes, holding and sliding on the mushaf button, and a tour of all riwayat on one page: no errors, and the slowest change of riwayah took 42 ms on that computer. A real phone is still to be tried.
+- **Learned:** the eye passed over words in the wrong order three times, because every letter looked right. Comparing with our own page, word by word, is what finds such faults.
+- **Found in our own app on the way:** Hisham's page 550 has a stray «لا» at the start of a line. It is in the published PDF. It waits for the owner's word, like every change to the text.
+- No picture, for the same reason as in section 54.
 
 ## Numbers for posts
 
