@@ -625,6 +625,21 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![All the letters standing alone, and the name of the app](pictures/57-chisel-pen.png)
 
+## 58. Our own font: a lesson in naskh
+
+- **Problem:** the pen of section 57 was right, but the hand was not. The owner said: look at a lesson in naskh.
+- **Read:** the beginners' copybook of Alkhattat, from the copybook of the calligrapher Mukhtar Alam. It shows the order of the strokes and measures almost every letter in dots.
+- **What we had wrong:**
+  - The tails of raa, waw, meem, taa, ain and haa were cut off square. They are written with the corner of the nib, and end in a point.
+  - The alif was a ruler. It is a leaf: a point at both ends, full in the middle, five dots tall.
+  - The dot was a leaning square. It stands on its corner.
+  - The heads of faa, qaf and waw were open. A dot is pressed inside them.
+- **Chosen:** the pen in the program can now be lifted: each point of a stroke may say how much of the nib still touches the paper. All 32 letters were written again with it.
+- **Went wrong:** the first bowls of seen, sad and noon were narrow and pointed underneath, and the stem of lam-alif shook, because two of its points were in the wrong order.
+- **Not done:** joined forms, marks, and how soft the edges should be. Checked by eye only.
+
+![The same letters, now with the corner of the pen](pictures/58-pen-corner.png)
+
 ## Numbers for posts
 
 | | |

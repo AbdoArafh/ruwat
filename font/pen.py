@@ -1,7 +1,8 @@
 """A chisel pen in code: a flat nib of one width, held at one angle. Thick and thin come only from the direction of the movement.
 
 Lengths are in dots, the calligrapher's measure. x grows to the right, y up, and the line is y = 0. A stroke is a list of points
-(x, y) for the middle of the nib, or (x, y, angle) where the hand turns the pen, as calligraphers do to finish on its corner.
+(x, y) for the middle of the nib, (x, y, angle) where the hand turns the pen, or (x, y, angle, touch) where it lifts the pen to
+write with its corner: touch is the part of the nib still on the paper. Tails end that way, in a point.
 """
 import math
 import numpy as np
@@ -30,10 +31,12 @@ def smooth(points, steps=26):
     return np.concatenate(out)
 
 
-def nib(x, y, angle, size=1):
+def nib(x, y, angle, touch, size=1):
     """The mark of the nib standing still"""
     a, c = math.radians(angle), np.array([x, y])
-    u, v = np.array([math.cos(a), math.sin(a)]) * WIDTH * size / 2, np.array([-math.sin(a), math.cos(a)]) * EDGE * size / 2
+    touch = min(1, max(.04, touch))
+    u = np.array([math.cos(a), math.sin(a)]) * WIDTH * size * touch / 2
+    v = np.array([-math.sin(a), math.cos(a)]) * EDGE * size * min(1, .25 + touch) / 2
     return [c + u + v, c + u - v, c - u - v, c - u + v]
 
 
@@ -44,19 +47,20 @@ def ink(strokes):
         size = 1
         if s[0] == 'small':
             _, size, s = s
-        n = [nib(x, y, a, size) for x, y, _, a in smooth([(q[0], q[1], 1, q[2] if len(q) > 2 else ANGLE) for q in s], 40)]
+        points = [(*q, *(ANGLE, 1)[len(q) - 2:]) for q in s]
+        n = [nib(x, y, a, t, size) for x, y, t, a in smooth([(x, y, t, a) for x, y, a, t in points], 40)]
         parts += [MultiPoint(a + b).convex_hull for a, b in zip(n, n[1:])]
-    return unary_union(parts).buffer(.05, 12).buffer(-.105, 12).buffer(.055, 12)   # hardly rounded: how soft the ink is will be chosen at the end
+    return unary_union(parts).buffer(.05, 12).buffer(-.09, 12).buffer(.04, 12)   # hardly rounded: how soft the ink is will be chosen at the end
 
 
 def dot(x, y):
-    """A short press, down to the right"""
-    return [[(x - .28, y + .12), (x + .28, y - .12)]]
+    """A short press, down to the right, with the pen turned so that the dot stands on its corner"""
+    return [[(x - .19, y + .17, 48, .92), (x + .19, y - .17, 48, .92)]]
 
 
 def two(x, y):
-    return dot(x - .56, y) + dot(x + .56, y + .1)
+    return dot(x - .56, y - .04) + dot(x + .56, y + .04)
 
 
 def three(x, y):
-    return two(x, y) + dot(x + .1, y + 1.08)
+    return two(x, y) + dot(x + .02, y + .95)
