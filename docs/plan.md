@@ -98,6 +98,8 @@ Each stage is built and tested in the web app first. The Android app then follow
 - Give it a name of its own.
 - The rules that our pages follow in code, such as which letters grow long, must move into the font where they can, so that it also works outside our app.
 
+**Web app, full screen on phones:** a full screen mode that hides the phone's status bar at the top and its button bar at the bottom, because some phones keep both showing and the page loses that space. It needs a switch in settings, an easy way out, and a check on phones with a camera cutout. iPhones may not allow it for web apps, so check what they can do.
+
 **Later stage, a shorter credits list:** keep in the app only the credits that are needed, after checking what each licence asks for. The rest stays in `licences.txt`.
 
 **After the far future:** build the web app with Vite, with real modules instead of parts joined into one file.
