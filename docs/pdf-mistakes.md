@@ -1,12 +1,12 @@
 # Mistakes in the PDF mushafs
 
-The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 916 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
+The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have found in them: 917 places. Made by `mushaf/mistakes.py` from the lists the converter uses, so please don't edit it by hand.
 
 | Kind | Places | In the app | List |
 |---|---|---|---|
 | Misprinted ayah numbers | 190 | corrected | `mushaf/ayah_numbers.json` |
 | Marks, words and ayah ends found first | 23 | corrected | `mushaf/marks.json` |
-| Marks and letters found in stages 7 and 7.5 | 703 | corrected | `mushaf/letters.json` |
+| Marks and letters found in stages 7 and 7.5 | 704 | corrected | `mushaf/letters.json` |
 
 ## How to read the lists
 
@@ -28,7 +28,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | [Qunbul, قنبل](#qunbul-4) | 6 | 1 | 108 | 115 |
 | [Al-Duri (from Abu Amr), الدوري](#al-duri-from-abu-amr-5) | 5 | 1 | 53 | 59 |
 | [Al-Susi, السوسي](#al-susi-6) | 6 | 1 | 56 | 63 |
-| [Hisham, هشام](#hisham-7) | 1 | 0 | 9 | 10 |
+| [Hisham, هشام](#hisham-7) | 1 | 0 | 10 | 11 |
 | [Ibn Dhakwan, ابن ذكوان](#ibn-dhakwan-8) | 1 | 1 | 15 | 17 |
 | [Shubah, شعبة](#shubah-9) | 0 | 2 | 14 | 16 |
 | [Hafs, حفص](#hafs-10) | 0 | 1 | 10 | 11 |
@@ -699,6 +699,7 @@ The twenty mushafs come from the PDFs of Islamweb. This is every mistake we have
 | 292 | 8 | 17:100 | 9 لأمسكتم | The fatha of the hamza is printed inside the hamza; it should be above it | King Fahd text of another riwayah |
 | 310 | 4 | 19:66 (Hafs 67) | 9 يك | Extra damma on ي | printed mushaf, page 310 |
 | 494 | 2 | 43:61 (Hafs 62) | 2 يصدنكم | Missing damma on م | printed mushaf, page 494 |
+| 550 | 12 | 60:10 | 38 ولا | Extra small لا before the word, a shape used nowhere else in the mushafs | the other 19 mushafs |
 | 599 | 12 | 100:2 | 1 فالموريات | Missing kasra on ت | printed mushaf, page 599 |
 
 ## Ibn Dhakwan 8
