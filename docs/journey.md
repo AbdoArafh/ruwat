@@ -514,6 +514,15 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Checked:** words touch in only one place, by a few dots. Nothing moves between Hafs and Shubah except the 8 words. Not tried on a real phone.
 - **Warsh, counted:** 570 of the 998 words on these pages are written differently in the published texts. Most of that is only the shape of the signs, such as a round sukun. With the same signs as Hafs, 208 remain.
 
+## 50. The whole Quran, in every riwayah
+
+- **Goal:** all 604 pages of the private trial, for all 20 riwayat. Hafs is the calligrapher's own page. In the others, every word that differs is put together from his own strokes, and our app's pages decide which words differ and how.
+- **Size of it:** 128,996 changed words, 105,310 changed lines. For 156 of them he never wrote the needed letters alone, so they were joined from pieces of other words. The first joins doubled a letter in one word and gave some words the wrong last letter. Those were found by eye and redone.
+- **Words in the wrong place:** a test page showed a word floating above its line. Counting ayat and words had not caught it, since nothing was missing. So each word was compared with the print after taking away the ink of every other word. Of 88,353 pieces, 89 pages had one or more that did not sit on its own ink. The opposite test, printed ink that no word covers, found one missing word and 21 ayah frames beside their place. All were put right.
+- **Checked:** by script in the trial app, on every page of every riwayah: the ayah count, the ayah ends and the words that can be chosen. All 20 agree with our app. By eye: about 25 pages, on phone, half screen and desktop, light and dark.
+- **Not checked:** the other pages by eye, and real phones. Lines with many long words are squeezed: 742 in all, 231 of them by more than 5%, and the worst by 13%. A few basmalas sit slightly off the print.
+- **Kept private:** the pages are in a private test copy of the app. Only the programs are on GitHub, in the branch `own-mushaf`, without the letters, scans or places.
+
 ## Numbers for posts
 
 | | |
