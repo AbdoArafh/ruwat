@@ -640,6 +640,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The same letters, now with the corner of the pen](pictures/58-pen-corner.png)
 
+## 59. Credits in the app
+
+- **Problem:** About had one line of credit, for the pages and two fonts. Most of the people whose work is in the app were named only in a licence file.
+- **Chosen:** a list under About in settings, closed until it is tapped: pages, fonts, tafsirs, translations, the qiraat book, recitations, ayah times and icons. Each row opens its source.
+- **Missed at first:** the calligraphy of the surah headings, from quran.com. Found by comparing the list with everything the build puts in.
+- **Later:** when our own mushaf comes into the app, the list will name the calligrapher Uthman Taha, whose handwriting it starts from.
+- **Tested:** in a desktop browser at phone size in both languages, and on a wide short window. Not on a real phone.
+
+![The credits, in Arabic and English](pictures/59-credits.png)
+
 ## Numbers for posts
 
 | | |

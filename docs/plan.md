@@ -98,6 +98,8 @@ Each stage is built and tested in the web app first. The Android app then follow
 - Give it a name of its own.
 - The rules that our pages follow in code, such as which letters grow long, must move into the font where they can, so that it also works outside our app.
 
+**Later stage, a shorter credits list:** keep in the app only the credits that are needed, after checking what each licence asks for. The rest stays in `licences.txt`.
+
 **After the far future:** build the web app with Vite, with real modules instead of parts joined into one file.
 
 Prayer times, adhan, qibla and hadith are out of scope.
