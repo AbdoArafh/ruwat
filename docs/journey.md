@@ -556,7 +556,35 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
   - Our app's own pages draw a few signs twice on one spot. 18 words had taken both.
 - **Chosen:** a gap closes only as far as nothing touches, and the two pieces of a letter travel together. Dots of letters that did not move went back to their place in the print, and a pause sign that sat on a vowel was lifted above it (279 places).
 - **Measured:** drawn words with a large overlap went from 155 to 7. The 7 are signs touching a letter or another sign. All 20 riwayat still pass the count of ayat and words.
-- **Not checked:** each page was seen in one riwayah only, before these fixes. After them, about 40 of the repaired words and 3 whole pages were looked at, and the rest was left to the tests. Not yet tried on a phone.
+- **Not checked then:** each page had been seen in one riwayah only, before these fixes. The second look is in section 54.
+
+## 54. A second look, and can the moves be predicted?
+
+- **Problem:** two questions were open. Did the repairs of section 53 leave anything behind? And the sharp scan has its words in other places than the print: is there a pattern, so that the places could be calculated?
+- **The pattern, measured** on 602 pages and 77,375 words, in dots of a page 759 dots wide. Each word's place was guessed from the others and compared with its real place.
+
+| Guessed from | Up and down: half are within | Sideways: half are within | Sideways: within 1 dot |
+|---|---|---|---|
+| One rule for the page | 0.65 | 2.07 | 26% |
+| Its line | 0.47 | 1.23 | 42% |
+| Its two neighbours | 0.46 | 0.70 | 63% |
+
+- **Chosen:** up and down can be predicted, sideways cannot, because words were moved one by one. So every word's place was measured on the print, on all 604 pages, and nothing was guessed.
+- **The second look:** all 604 pages again, each in another riwayah than the first time. It found only two faults, on pages 416 and 495. But each fault led to a test for its kind, and the tests found many more that the eye had passed over.
+- **What went wrong,** counted in drawn words. A word drawn the same way in several riwayat counts once.
+  - In 228, the small alif had gone together with its madd.
+  - In 70, a hamza that is one stroke with its alif stayed where the riwayah has none.
+  - In 526, the two lines of a tanwin had moved by different amounts. In the worst they became one thick line that reads as a plain vowel.
+  - 553 had a sign lying on another sign.
+  - In 62, the small meem was a plain oval.
+  - In a few, half of an old tanwin stood beside the new vowel.
+  - Colours sat on the wrong letter where two letters share a stroke or one is drawn inside the other (over 800).
+  - The number 14 on page 552 had lost a digit, in every riwayah. The earlier test counted the circles, not the digits.
+- **Chosen:** a word that is whole and only the calligrapher's own keeps every sign exactly where he wrote it (7,014 drawn words). Elsewhere a sign moves off another by the least that clears it. The small meem is his own.
+- **Measured:** places where signs lie on signs went from 697 to 4. Words with any overlap went from 1,931 to 891, nearly all slight. All 6,233 ayah numbers read from the print have the right digits. All 20 riwayat pass the count of ayat and words.
+- **Learned:** looking finds the kind of fault, a test finds all of that kind. Looking alone missed the lost digit twice.
+- **Checked by eye after the repairs:** about 700 repaired words and 20 whole pages, not all 604 pages again. Not yet tried on a phone.
+- No picture here: it would show the traced letters, which stay private.
 
 ## Numbers for posts
 
