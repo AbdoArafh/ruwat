@@ -23,6 +23,25 @@ The number of every shape and style is fixed in `numbers.json`. `convert.py` rea
 
 The predicted x is `previous x + floor((advance × size × 50 + 50000) / 100000)`, using the previous letter's advance and size, starting from 0. Letters are in drawing order. Draw nothing outside the crop box.
 
+## Our own mushaf
+
+`shared/ours.bin` holds the pages written in our own hand, in Hafs for now. All numbers are little-endian.
+
+    "TQM2", u16 page count, u8 ayat ending on each page
+    u32 offsets[page count + 1]
+    one zlib block per page
+
+One unit is a hundredth of the unit the letters are measured in, and y points down. Each page block holds:
+
+1. varint line count, then for each line: signed y of the line the letters stand on, varint 1 for a basmala above a surah
+2. varint frame count, then for each surah name: left, top, right, bottom, signed
+3. the page box: left, top, right, bottom, signed
+4. varint count of pieces, then for each: one letter for its kind (`w` word, `b` basmala, `p` pause sign, `n` ayah number, `s` star of a quarter, `j` sajda sign, `l` sajda line), varint line, signed x, varint width, varint operation count
+5. varint length of the x part
+6. the operations of all pieces (`M L C Z`), then all x differences, then all y differences, signed. Here one step is four units and y points up, from the left of the piece and its line
+
+The light pen is stored. The medium pen is drawn from it: the same outline with a line of 0.13 letter units around it.
+
 ## Book numbers
 
 These follow the source files, checked against the label inside each PDF. Qalun has no label and was identified by being the only one left.

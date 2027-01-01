@@ -76,7 +76,7 @@ function withHeads(p,n,book){return n<3?p:p.hd??=(()=>{const{ys,pitch,list,title
   for(const h of heads)add[h.l]=h.l?Math.max(0,pitch*2-(ys[h.l]-ys[h.l-1])):0;
   const near=y=>ys.reduce((b,v,i)=>Math.abs(v-y)<Math.abs(ys[b]-y)?i:b,0),sum=add.map((_,i)=>add.slice(0,i+1).reduce((a,b)=>a+b,0));
   for(let i=2;i<L.length;i+=4)L[i]+=sum[near(L[i])];if(!heads[0].l)box[1]=Math.min(box[1],ys[0]-pitch*1.72);box[3]+=sum.at(-1);
-  return{box,L,heads:heads.map(h=>({s:h.s,y:ys[h.l]+sum[h.l],d:pitch*1.13,h:pitch*.86}))}})()}
+  return{...p.own&&{own:true,frames:[],lines:p.lines.map((l,i)=>({...l,y:l.y+sum[i]}))},box,L,heads:heads.map(h=>({s:h.s,y:ys[h.l]+sum[h.l],d:pitch*1.13,h:pitch*.86}))}})()}
 
 // The first two pages are built like the opening of a printed mushaf: a pointed crest with fine rays, a strap border,
 // scrolls around a scalloped window, the name of the surah in a cartouche joined to it, and a second cartouche below.

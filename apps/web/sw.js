@@ -1,7 +1,8 @@
 // Keeps the whole app on the phone. build.py fills in FILES: every file, its fingerprint and size.
 const FILES = {}/*FILES*/;
 const CACHE = 'mushaf', root = self.registration.scope;
-const isData = p => p.startsWith("mushaf/");
+const isOurs = p => p.startsWith("ours/"); // our own mushaf: only for readers who chose it
+const isData = p => p.startsWith("mushaf/") || isOurs(p);
 const key = p => root + p + '?h=' + FILES[p][0];
 const TYPE = {txt: 'text/plain; charset=utf-8', html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', woff2: 'font/woff2', png: 'image/png', webmanifest: 'application/manifest+json'};
 const reply = (p, body) => new Response(body, {headers: {'content-type': TYPE[p.split('.').pop()] || 'application/octet-stream'}});
@@ -33,13 +34,14 @@ async function get(p, strict) {
 // app in the background for days, so waiting until it is closed could mean never.
 self.addEventListener('install', e => e.waitUntil((async () => {
   const whole = await (await caches.open(CACHE)).match(root + 'complete');
-  const need = Object.keys(FILES).filter(p => whole || !isData(p));
+  const ours = await (await caches.open(CACHE)).match(root + 'complete-ours');
+  const need = Object.keys(FILES).filter(p => isOurs(p) ? ours : whole || !isData(p));
   for (let i = 0; i < need.length; i += 4) await Promise.all(need.slice(i, i + 4).map(p => get(p, true)));
   await self.skipWaiting();
 })()));
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  const cache = await caches.open(CACHE), keep = new Set([root + 'complete', ...Object.keys(FILES).map(key)]);
+  const cache = await caches.open(CACHE), keep = new Set([root + 'complete', root + 'complete-ours', ...Object.keys(FILES).map(key)]);
   let update = false;
   for (const r of await cache.keys()) if (!keep.has(r.url)) { update = true; await cache.delete(r); }
   await self.clients.claim();
