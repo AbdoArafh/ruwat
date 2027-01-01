@@ -86,6 +86,7 @@ s=s[:i]+r'''function wordsOf({L}){const words=[];let last=null;
 i=s.index("isWord=w=>!w.L.some(");j=s.index(",REAL=new Map()",i);s=s[:i]+"isWord=w=>w.code>=0"+s[j:]
 fn("  const list=WD.other[b]?.[g.h[0]];if(list)at=list.findIndex","  const code=(await realOf(b,o))[i]?.code;if(!(code>=0))return{h:-1,k:0};for(const h of g.h)if(code>=WD.at[h]&&code<WD.at[h]+WD.count[h])return{h,k:code-WD.at[h]};return{h:-1,k:0}}")
 r("list=WD.other[b]?.[g.h[0]];return(list?list[at]:[at]).map(i=>all[i]).filter(Boolean)}","code=WD.at[h]+k;return all.filter(w=>w.code===code)}")
+r("x=q.L[i+1],a=shapes[q.L[i]].adv*styles[q.L[i+3]][0]/2000","h=shapes[q.L[i]],x=q.L[i+1]+(h.l===undefined?0:h.b[0]),a=h.l===undefined?h.adv*styles[q.L[i+3]][0]/2000:h.b[2]-h.b[0]")
 (O/'app.js').write_text(s)
 h=(O/'index.html').read_text();h=h.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('<title>رواة Ruwat</title>','<title>Ruwat: the 1405 mushaf trial</title><meta name="claude:search" content="Private trial of the Ruwat mushaf app with all 604 pages copied from the 1405 AH mushaf of Madinah, in all 20 riwayat.">',1);(O/'index.html').write_text(h)
 f=[p for p in O.rglob('*') if p.is_file()];print(len(f),'files',sum(p.stat().st_size for p in f)/1e6,'MB')

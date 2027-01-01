@@ -14,9 +14,11 @@ Run from a work folder that holds the data and a link named `repo` to this repos
 | Letters of the source, split into words and named | `seg2.py`, `lab.py`, `lab1.py`, `shp.py`, `gl.py` |
 | Each word moved to its printed place | `put2.py`, then `refit.py`, `refit2.py`, `refit3.py`, `dedup.py` for words that landed wrong |
 | Check: printed ink no word covers | `gapink.py` |
+| The basmalas | `refb.py`, `v558.py` |
 | Light records of every placed word | `meta.py` |
 | What each riwayah changes | `model.py`, `diff.py`, `prune.py`, then `cmfix.py` once |
 | Changed words put together | `comp2.py`, `stitch.py` |
 | Pause signs, ayah ends | `pauses.py`, `ends.py` |
 | Pages of all riwayat | `pages.py` |
-| Trial app and its tests | `mkapp.py`, `shot.js`, `owntest.js`, `tap.js` |
+| Words and signs that touch, on every line | `clash.py`, then `cl2.py` to see them |
+| Trial app and its tests | `mkapp.py`, `shot.js`, `owntest.js`, `tap.js`, `frame.js`, `many.py` |

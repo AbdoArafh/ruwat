@@ -21,6 +21,11 @@ for p,v in sorted(META.items()):
 size=lambda r:(max(b[2] for b in r['box'])-min(b[0] for b in r['box']),max(b[3] for b in r['box'])-min(b[1] for b in r['box']))
 for k,l in SIGN.items():
     m=np.median([size(r) for r in l],0);SIGN[k]=[r for r in l if abs(size(r)[0]-m[0])<1.6 and abs(size(r)[1]-m[1])<1.6]
+def reach(P,B,base):
+    """how far a word goes: its letters, and a hamza or small letter that stands on the line beside them. P, B: (x0,y0,x1,y1)"""
+    lo=min(b[0] for b in P);hi=max(b[2] for b in P);sd=sorted(b for b in B if b[3]-b[1]>=5.5 and b[2]-b[0]>=4 and -16<(b[1]+b[3])/2-base<9)
+    for b in sd:hi=max(hi,b[2])
+    return min([lo]+[b[0] for b in sd]),hi
 def pparts(r):return [b for b,l in zip(r['box'],r['lab']) if l and l[0]=='P'] or r['box']
 SOFF={}
 for k,l in SIGN.items():SOFF[k]=np.median([(min(b[0] for b in r['box'])-min(b[0] for b in pparts(WORD[r['of']][-1])),max(b[3] for b in r['box'])-r_['base']) for r in l for r_ in [WORD[r['of']][-1]]],0)
@@ -149,7 +154,7 @@ def build(p):
         # what stands on the line, right to left; a pause sign goes with its word
         items=[]
         for r in q:
-            if 'lab' in r:P=pparts(r);items.append(dict(k='w',r=r,L=min(b[0] for b in P),R=max(b[2] for b in P),s=own(r)))
+            if 'lab' in r:L_,R_=reach(pparts(r),[r['box'][j] for j in r.get('part',range(len(r['box'])))],r['base']);items.append(dict(k='w',r=r,L=L_,R=R_,s=own(r)))
             elif r['k']=='ayah':items.append(dict(k='n',r=r,L=r['frame'][0]-FW*SF,R=r['frame'][0]+FW*SF))
             elif r['k'] in('star','basmala'):items.append(dict(k=r['k'],r=r,L=min(b[0] for b in r['box']),R=max(b[2] for b in r['box']),s=own(r)))
         items.sort(key=lambda t:-(t['L']+t['R']))
@@ -181,8 +186,7 @@ def build(p):
                             else:rep['dropped']+=1;continue
                         elif len(ids)>1 or len(WORD[w])>1 or COMP[pk[-1]][0] is None:notes.append(('uncomposed',b,w))
                         else:
-                            C=close(pk[0]);u['s']=C;u['key']=('c',pk[0]);P=[edge(z) for z in C if isinstance(z[0],int) and z[6][0]=='P']
-                            u['L']=min(a for a,_ in P);u['R']=max(a for _,a in P)
+                            C=close(pk[0]);u['s']=C;u['key']=('c',pk[0]);bx_=lambda z:(lambda e,b:(e[0],b[1]+z[4],e[1],b[3]+z[4]))(edge(z),REC[z[0],z[1]]['box'][z[2]]);P=[bx_(z) for z in C if isinstance(z[0],int) and z[6][0]=='P'];u['L'],u['R']=reach(P,[bx_(z) for z in C if isinstance(z[0],int)],t['r']['base'])
                     d=DP[b].get(w) if b!=10 else None
                     if d is not None:
                         d=tuple('W2' if x=='W?' and hP[w]!=('W?',) else x for x in d)
@@ -214,6 +218,14 @@ def build(p):
             return new,chg
         def nextline(b,w,l):
             return any(r['k']=='ayah' and r.get('of')==w for r in R if r['line']!=l) or any(r['k']=='ayah' and r.get('of')==w for r in META.get(p+1,[])[:3])
+        def sbox(t):
+            o=[]
+            for z in t['s']:
+                if isinstance(z[0],str):o.append(((z[3]-z[1]/2,z[4]-z[2]/2,z[3]+z[1]/2,z[4]+z[2]/2),True,z));continue
+                e=edge(z);b=REC[z[0],z[1]]['box'][z[2]];bx=(e[0],b[1]+z[4],e[1],b[3]+z[4]);small=z[6][0]=='M' if len(z)>6 else False
+                # only signs on or under the line: those above have their own room
+                o.append((bx,small and (bx[1]+bx[3])/2>t['r']['base']-12 and tuple(z[5] if isinstance(z[5],tuple) else ())!=BLACK,z))
+            return o
         def lay(new,first):
             """right to left; the ends of the line stay where they are"""
             old=items;Rt=old[0]['R'];Lt=old[-1]['L'];g0=[a['L']-b['R'] for a,b in zip(old,old[1:])];usual=float(np.median([g for g in g0 if g>0] or [5]));at={id(t['r']):i for i,t in enumerate(old) if t.get('r')}
@@ -221,14 +233,26 @@ def build(p):
             for a,b in zip(new,new[1:]):
                 i,j=at.get(id(a.get('r')),-9),at.get(id(b.get('r')),-9)
                 gaps.append(g0[i] if j==i+1 and i>=0 else (8. if 'n' in(a['k'],b['k']) else min(9,max(4,usual)))*SF)
+            # a small sign that is not in Hafs, such as a small waw or a dot, keeps clear of the next word
+            if not first:
+                for i,(a,b) in enumerate(zip(new,new[1:])):
+                    if a['k']!='w' or b['k']!='w' or not(a['key'][0]=='c' or b['key'][0]=='c'):continue
+                    dx=a['L']-gaps[i]-b['R'];A=sbox(a);Q=sbox(b);need=0
+                    for u,cu,_ in A:
+                        for v,cv,_ in Q:
+                            if not(cu or cv) or u[1]>v[3]+.5 or v[1]>u[3]+.5:continue
+                            if u[0]-(v[2]+dx)<.8 and u[2]>v[0]+dx and (u[0]+u[2])/2>(v[0]+v[2])/2+dx:need=max(need,min(9,v[2]+dx-u[0]+.8))
+                    if need>.5:gaps[i]+=need;rep['signs cleared']+=1
             wd=[t['R']-t['L'] for t in new];room=Rt-Lt;short=room<470 and p>2;f=1.;d=room-sum(wd)-sum(gaps);shift=0.
             if len(new)==1:shift=(d/2 if short else 0);d=0
             if d>0 and gaps:
                 add=min(d,len(gaps)*(4 if short else 40));gaps=[g+add/len(gaps) for g in gaps];shift=(d-add)/2
             elif d<-.05 and gaps:
                 can=[max(0,(g-2.2)*.55) for g in gaps];c=sum(can);k=min(1,-d/c) if c else 0;gaps=[g-k*x for g,x in zip(gaps,can)];d+=k*c
+                if d<-.02*room: # very full: the words stand closer before they are made narrower
+                    can=[max(0,(g-1.2)*.8) for g in gaps];c=sum(can);k=min(1,(-d-.02*room)/c) if c else 0;gaps=[g-k*x for g,x in zip(gaps,can)];d+=k*c
                 if d<-.05:
-                    grow=min(-d,max(0,(xr-xl)-room) if short else 1.5 if p>2 else 24);Rt+=grow/2;room+=grow;f=(room-sum(gaps))/sum(wd)
+                    grow=min(-d,max(0,(xr-xl)-room) if short else min(6,max(1.5,-d-.03*room)) if p>2 else 24);Rt+=grow/2;room+=grow;f=(room-sum(gaps))/sum(wd)
             x=Rt-shift;o=[];mn=f
             for i,t in enumerate(new):
                 # everything of the unit is multiplied by f, then moved
