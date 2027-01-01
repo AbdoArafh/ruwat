@@ -1,18 +1,14 @@
-#!/usr/bin/env python3
-"""A reed pen in code. A letter is the path of the pen, not an outline: the outline is the ink that the nib leaves.
+"""A chisel pen in code: a flat nib of one width, held at one angle. Thick and thin come only from the direction of the movement.
 
-Lengths are in dots: 1 is the width of the nib, and the calligrapher's dot. x grows to the right, y up, and the line is y = 0.
-A stroke is a list of (x, y, width, angle): where the middle of the nib is, how wide the nib is there, and the angle of its edge
-in degrees. 125 is the resting angle: thick when it moves down to the left, thin when it moves up to the left.
+Lengths are in dots, the calligrapher's measure. x grows to the right, y up, and the line is y = 0. A stroke is a list of points
+(x, y) for the middle of the nib, or (x, y, angle) where the hand turns the pen, as calligraphers do to finish on its corner.
 """
 import math
 import numpy as np
-from shapely.geometry import MultiPoint, Point
+from shapely.geometry import MultiPoint
 from shapely.ops import unary_union
 
-THICK = .34   # the nib is a little thick, so a stroke never vanishes
-REST = 125
-LIGHT = .86   # how wide the nib is in letters, beside the dots
+WIDTH, EDGE, ANGLE = .80, .24, 68   # the flat side of the nib, its thickness, and its slope in degrees
 
 
 def smooth(points, steps=26):
@@ -34,26 +30,33 @@ def smooth(points, steps=26):
     return np.concatenate(out)
 
 
-def nib(x, y, w, a, square=False):
-    """The ink of the nib standing still. A cut reed is worn round at its corners, and only a dot is pressed square"""
-    a = math.radians(a)
-    u, v = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
-    w, t, c = max(w, .02) / 2, THICK * min(1, max(w, .1)) / 2, np.array([x, y])
-    if square:
-        return [c + u*w*p + v*t*q for p, q in ((1, 1), (1, -1), (-1, -1), (-1, 1))]
-    return [c + u*w*math.cos(k) + v*t*math.sin(k) for k in np.linspace(0, 2*math.pi, 20, endpoint=False)]
+def nib(x, y, angle, size=1):
+    """The mark of the nib standing still"""
+    a, c = math.radians(angle), np.array([x, y])
+    u, v = np.array([math.cos(a), math.sin(a)]) * WIDTH * size / 2, np.array([-math.sin(a), math.cos(a)]) * EDGE * size / 2
+    return [c + u + v, c + u - v, c - u - v, c - u + v]
 
 
 def ink(strokes):
-    """The shape of some strokes together"""
+    """The shape of some strokes together. ('small', size, stroke) is written with a smaller pen"""
     parts = []
     for s in strokes:
-        square = len(s) == 2
-        n = [nib(q[0], q[1], q[2] * (1 if square else LIGHT), q[3], square) for q in smooth([(q + (1, REST))[:4] if len(q) == 2 else (q + (REST,))[:4] for q in s])]
+        size = 1
+        if s[0] == 'small':
+            _, size, s = s
+        n = [nib(x, y, a, size) for x, y, _, a in smooth([(q[0], q[1], 1, q[2] if len(q) > 2 else ANGLE) for q in s], 40)]
         parts += [MultiPoint(a + b).convex_hull for a, b in zip(n, n[1:])]
-    g = unary_union(parts)
-    return g.buffer(.05, 12).buffer(-.1, 12).buffer(.05, 12)   # the ink rounds the corners a little
+    return unary_union(parts).buffer(.05, 12).buffer(-.105, 12).buffer(.055, 12)   # hardly rounded: how soft the ink is will be chosen at the end
 
 
-def dot(x, y, w=1.02):
-    return [[(x+.33, y+.25, w, REST), (x-.33, y-.25, w, REST)]]
+def dot(x, y):
+    """A short press, down to the right"""
+    return [[(x - .28, y + .12), (x + .28, y - .12)]]
+
+
+def two(x, y):
+    return dot(x - .56, y) + dot(x + .56, y + .1)
+
+
+def three(x, y):
+    return two(x, y) + dot(x + .1, y + 1.08)

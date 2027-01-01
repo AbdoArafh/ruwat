@@ -613,6 +613,18 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![The line before and after](pictures/56-stray-la.png)
 
+## 57. Our own font: a real pen
+
+- **Problem:** the owner looked at the first letters and said they are a beginner's naskh. They were right: flat heads, bent bowls, and a pen that did not behave like one.
+- **Tried:** five letters again, with the proportions of the 1405 mushaf. They looked much closer, but the owner saw at once that they were painted with a brush. The thickness had been set by hand at every point.
+- **Chosen:** a chisel pen. The nib is a flat edge of one width at one angle, and nobody sets the thickness: it comes from the direction of the movement. The hand may turn the pen, as calligraphers do, to finish a tail on the corner of the nib.
+- **Measured:** the thickness of the ink against the direction of the stroke, at 81,021 places on 4 pages of that mushaf. Strokes are thickest, 0.8 dots, at about 150 degrees and thinnest, 0.45 dots, at about 75. That is what a flat nib at 70 degrees leaves, 0.7 dots wide and 0.3 thick, with a mean error of 0.05. Ours is 0.8 by 0.24 at 68 degrees.
+- **What came by itself:** the slanting cuts at both ends of the alif and the thin rise at the end of the baa. They were never drawn.
+- **Now:** all the letters standing alone, 32 forms. This replaces the 19 letters of section 52.
+- **Not done:** joined forms, marks, and how soft the edges should be. Checked by eye only.
+
+![All the letters standing alone, and the name of the app](pictures/57-chisel-pen.png)
+
 ## Numbers for posts
 
 | | |

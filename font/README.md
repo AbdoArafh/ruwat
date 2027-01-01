@@ -1,9 +1,11 @@
 # Our font
 
-Drawn by us from nothing: no other font and no scan is used here. A letter is stored as the movement of a reed pen, and the program works out the ink. To correct a letter, move the pen.
+Drawn by us: a letter is stored as the movement of a chisel pen, and the program works out the ink. To correct a letter, move the pen. No other font is used.
 
-- `pen.py`: the pen.
-- `letters.py`: how the pen moves in each letter. 19 letters standing alone, first draft.
+The style follows the naskh of the 1405 AH Madinah mushaf. The width and the angle of the pen and the proportions of the letters were measured from it. Its outlines are not copied or stored here.
+
+- `pen.py`: the pen. One width, one angle. Thick and thin come only from the direction of the movement.
+- `letters.py`: how the pen moves in each letter. All the letters standing alone, 32 forms.
 - `sheet.py`: draws all of them in `sheet.png`.
 
-Still to draw: the joined forms, the other letters, the marks, the wide forms that fill a line, and the signs of each riwayah. The font is not in any app yet.
+Still to draw: the joined forms, the marks, the wide forms that fill a line, and the signs of each riwayah. How soft the edges of the ink are will be chosen at the end. The font is not in any app yet.
