@@ -607,9 +607,9 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 - **Problem:** page 550 of Hisham began a line with a small «لا» that is not part of 60:10. It is in the published PDF. The app showed it too.
 - **What it is:** its drawing is used nowhere else in the twenty mushafs.
-- **Chosen:** with the owner's approval the converter takes it out, and the line is spread to fill its width again, as the lines around it do. It is in `mushaf/letters.json` and in the [list of mistakes](pdf-mistakes.md), now 917 places.
+- **Chosen:** with the owner's approval the converter takes it out, and the line is spread to fill its width again, as the lines around it do. It is in `mushaf/letters.json` and in the [list of mistakes](pdf-mistakes.md), now 919 places.
 - **Measured:** the old and new mushaf files were compared on all 604 pages of all 20 mushafs. Only this line differs, by one shape. Ayat and search came out the same. In the list of matched words the ayah no longer needs its special entry.
-- **Found on the way:** 18 mushafs have a pause sign ج before these words. Hisham's and Khalaf's do not. Nothing was added.
+- **Found on the way:** 18 mushafs have a pause sign ج before these words. Hisham's and Khalaf's did not. Printed mushafs of Hisham and of Khalaf have it, and so do two King Fahd mushafs of Hafs. With the owner's approval it was added to both, the words of the line moving a little closer to make room. Again only those two lines changed.
 
 ![The line before and after](pictures/56-stray-la.png)
 
@@ -633,7 +633,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Tafsirs and translations | 10, about 22 MB, each optional |
 | Words matched across the mushafs | about 1.55 million; 111 left out |
 | Words drawn alike in all 20 mushafs | 51,272 of 77,432 |
-| Marks and letters corrected in stages 7 and 7.5, and after | 704 |
+| Marks and letters corrected in stages 7 and 7.5, and after | 706 |
 | Riwayat that search covers | all, from 7 published texts and 13 read from the pages |
 | Recitations | 321, of which 314 can be followed ayah by ayah |
 
