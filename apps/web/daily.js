@@ -85,7 +85,7 @@ function keptHtml(row){const b=book(),side=S.ar?0:1,when=d=>{const n=today()-d;r
 function keptOpen(d){if(d.old){const x=S.past[d.old];S.riw=sel=x.riw}go(+d.p);const a=d.a?S.ayat[d.a]:d.n?S.notes[d.n]:null;if(a)pick(startOf(book(),ayahOf(book(),a)))}
 
 // ---- a copy in a file: what the reader made, and the looks. Not what was downloaded. ----
-const LOOKS=['theme','deco','colour','keep','pick','left','ar','alike'],MADE=['marks','ayat','notes','khatm','past'];
+const LOOKS=['theme','deco','ownDeco','colour','keep','pick','left','ar','alike'],MADE=['marks','ayat','notes','khatm','past'];
 const copyRow=()=>`<div class="set cp"><p>${t('copy')}<small>${t('copyS')}</small></p><button class="act" id="cpOut">${t('copyOut')}</button><button class="act" id="cpIn">${t('copyIn')}</button><input type="file" id="cpFile" accept=".json,application/json" hidden></div>`;
 function copyOut(){const d=new Date,p=n=>String(n).padStart(2,'0'),o={app:'ruwat',version:1,made:d.toISOString()};for(const k of['riw','page',...LOOKS,...MADE])o[k]=S[k];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=`ruwat-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);toast(t('copyDone'))}
@@ -93,7 +93,7 @@ function copyOut(){const d=new Date,p=n=>String(n).padStart(2,'0'),o={app:'ruwat
 function copyRead(x){const d=JSON.parse(x);if(d?.app!=='ruwat'||d.version!==1)throw 0;const int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b,list=(l,f)=>Array.isArray(l)?l.filter(e=>{try{return f(e)}catch{return false}}):[],num_=n=>Number.isFinite(n)&&n>=0;
   const place=a=>int(a.s,1,114)&&num_(a.v)&&a.v<=INDEX[a.s-1][2],o={marks:list(d.marks,p=>int(p,1,PG)),ayat:list(d.ayat,place).map(({s,v})=>({s,v})),notes:list(d.notes,n=>place(n)&&typeof n.text==='string'&&n.text.trim()&&num_(n.at)).map(({s,v,text,at})=>({s,v,text:text.slice(0,20000),at})),past:list(d.past,x=>int(x.p,1,PG)&&int(x.riw,0,R.length-1)&&int(x.day,0,1e5)).map(({p,riw,day})=>({p,riw,day})),khatm:{}};
   for(const[i,k]of Object.entries(d.khatm||{})){if(!int(+i,0,R.length-1)||!k)continue;const times=int(k.times,0,1e4)?k.times:0;if(int(k.days,1,1e4)&&int(k.read,0,PG-1)&&['day','end'].every(q=>int(k[q],0,1e5))&&int(k.per,1,PG)&&int(k.from,1,PG)&&int(k.goal,1,PG))o.khatm[i]={days:k.days,read:k.read,times,end:k.end,per:k.per,day:k.day,from:k.from,goal:k.goal};else if(times)o.khatm[i]={times}}
-  o.looks={};if(PAPER[d.theme])o.looks.theme=d.theme;if(d.deco==='none'||Object.hasOwn(DECO,d.deco))o.looks.deco=d.deco;for(const k of LOOKS.slice(2))if(typeof d[k]==='boolean')o.looks[k]=d[k];if(int(d.page,1,PG)&&int(d.riw,0,R.length-1))o.at=[d.page,d.riw];return o}
+  o.looks={};if(PAPER[d.theme])o.looks.theme=d.theme;for(const k of['deco','ownDeco'])if(d[k]==='none'||Object.hasOwn(DECO,d[k]))o.looks[k]=d[k];for(const k of LOOKS.slice(3))if(typeof d[k]==='boolean')o.looks[k]=d[k];if(int(d.page,1,PG)&&int(d.riw,0,R.length-1))o.at=[d.page,d.riw];return o}
 // Added to what is here, never in place of it. Of two notes on one ayah the newer stays, and of two khatmahs the one read later.
 function copyMix(o){const same=(a,b)=>a.s===b.s&&a.v===b.v,by=(a,b)=>a.s-b.s||a.v-b.v;S.marks=[...new Set([...S.marks,...o.marks])].sort((a,b)=>a-b);for(const a of o.ayat)if(!S.ayat.some(b=>same(a,b)))S.ayat.push(a);S.ayat.sort(by);
   for(const n of o.notes){const i=S.notes.findIndex(m=>same(n,m));if(i<0)S.notes.push(n);else if(n.at>S.notes[i].at)S.notes[i]=n}S.notes.sort(by);

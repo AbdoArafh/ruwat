@@ -674,7 +674,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Ayah numbers:** a turquoise ring between gold lines with a bud above and below. This works in our own mushaf. The printed mushafs keep the markers of their print, in gold.
 - **What went wrong:** the first flowers looked like wallpaper, so they now grow on scrolls that run into each other. The headings were flat gold, and now carry the same flowers. On wide screens the plaque ran over the border.
 - **Speed:** the first page took 449 ms to draw on the test computer. The pattern repeats, so each piece is now drawn once and placed again: 116 ms.
-- **Where:** settings, as a sixth style. Plain stays the default.
+- **Where:** settings, as a sixth style. Our own mushaf opens in it, as the owner asked, and the printed mushafs stay plain. Each of the two remembers its own style.
 - **Tested:** in a desktop browser at phone, wide and half-height sizes, white, sepia and dark, with a printed mushaf too. Not on a real phone.
 
 ![Our mushaf in turquoise: Al-Fatihah, the last page, and the start of Al Imran](pictures/61-firuzi.png)

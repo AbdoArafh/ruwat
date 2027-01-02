@@ -66,7 +66,8 @@ const DECO={
     band(g,x,y,w,h){rect(g,x,y,w,h,C.pale);const c=[C.red,C.line,C.gold];along(w,17,(X,i)=>{gem(g,x+X,y+h/2,7,7,c[(i%3+3)%3]);gem(g,x+X,y+h/2,3,3,C.paper)});rect(g,x,y,w,h,null,2,C.red);rect(g,x+2.5,y+2.5,w-5,h-5,null,.6,C.line)},
     slot(g,x,y,w,h){plate(g,x,y+2.5,w,h-5,C.paper,1.1,C.line)},text:()=>C.line,page(g,x,y,r){star(g,x,y,r*1.16,16,.88,C.red);dot(g,x,y,r*.92,C.paper,1,C.line)},
     head(g,x,y,w,h){const b=h*.18,c=[C.red,C.line,C.gold];rect(g,x,y,w,h,C.pale);for(const Y of[y+b/2,y+h-b/2])along(w,12,(X,i)=>{gem(g,x+X,Y,6,b/2,c[(i%3+3)%3]);gem(g,x+X,Y,2.4,b*.2,C.paper)});for(const Y of[y+b,y+h-b])rect(g,x,Y-.5,w,1,C.ink);rect(g,x,y,w,h,null,1.4,C.ink)}}};
-const deco=()=>DECO[S.deco],framed=n=>!!deco()&&!(deco().bare&&n>2);// bare: only the first two pages, the headings and the ayah numbers are decorated
+// each hand keeps its own choice: the printed pages start plain, ours starts in turquoise
+const styled=()=>S.hand==='ours'?'ownDeco':'deco',deco=()=>DECO[S[styled()]],framed=n=>!!deco()&&!(deco().bare&&n>2);// bare: only the first two pages, the headings and the ayah numbers are decorated
 let titles;const decoFonts=()=>titles??=Promise.all([document.fonts.load('30px Title','\ue001'),document.fonts.load('20px Mushaf','سورة'),document.fonts.load('20px Marker','١'),document.fonts.load('20px Ui','Juz')]).catch(()=>{});
 
 // a page with room for a heading before each surah that starts on it
@@ -114,7 +115,7 @@ function strapBand(g,x,y,w,b,P,unit){rect(g,x,y,w,b,P.s);const n=Math.max(2,Math
 const card=(g,W,h,d=0)=>{g.beginPath();for(const m of[1,-1]){const X=v=>m*(v*W+(v>.5?d:v*d)),Y=v=>v*h+(v<0?-d:d*.6),q=[[0,-.74],[.05,-.58,.17,-.6,.27,-.52],[.36,-.5,.4,-.38,.47,-.34],[.6,-.34,.7,-.08,1,.04],[.86,.12,.84,.36,.6,.44],[.42,.3,.2,.28,0,.44]];if(m>0){g.moveTo(X(0),Y(-.74));for(const c of q.slice(1))g.bezierCurveTo(X(c[0]),Y(c[1]),X(c[2]),Y(c[3]),X(c[4]),Y(c[5]))}else for(let i=5;i>0;i--){const c=q[i],p=q[i-1].slice(-2);g.bezierCurveTo(X(c[2]),Y(c[3]),X(c[0]),Y(c[1]),X(p[0]),Y(p[1]))}}g.closePath()};
 // the scenery is the same for both pages and all riwayat, so it is drawn once and kept
 let scene={};
-function drawOpening(g,s,x,o,riw,q){const P=deco().colours(),{w,h,ry,k,eye}=o,ch=o.card,key=[w,h,q,S.deco,S.theme].join();if(scene.key!==key){const c=document.createElement('canvas');c.width=Math.round(w*q);c.height=Math.round(h*q);const d=c.getContext('2d');d.scale(q,q);const cw=deco().scene?.(d,0,o)??scenery(d,0,o,P);scene={key,c,cw}}
+function drawOpening(g,s,x,o,riw,q){const P=deco().colours(),{w,h,ry,k,eye}=o,ch=o.card,key=[w,h,q,S[styled()],S.theme].join();if(scene.key!==key){const c=document.createElement('canvas');c.width=Math.round(w*q);c.height=Math.round(h*q);const d=c.getContext('2d');d.scale(q,q);const cw=deco().scene?.(d,0,o)??scenery(d,0,o,P);scene={key,c,cw}}
   const{c,cw}=scene,cx=x+w/2,at=m=>h/2+m*(ry+5*k+eye+ch*.44);g.drawImage(c,x,0,c.width/q,c.height/q);title(g,s,cx,at(-1)-ch*.05,ch*.54,cw*1.2,P.t);label(g,who(riw).join(' '),cx,at(1)-ch*.12,18*k,cw*1.32,P.t,words());label(g,loc(s)+'',cx,at(1)+ch*.24,16*k,cw,P.t,S.ar?'Marker':words())}
 function scenery(g,x,o,P){const D=deco(),{w,h,rx,ry,k,ray,crest,strap,eye,side,wide}=o,cx=x+w/2,cy=h/2,ch=o.card,x0=x+side-strap-4*k,w0=w-(side-strap-4*k)*2,y0=ray+crest,h0=h-y0*2;
   const row=(X,Y,a,len)=>{const n=Math.max(1,Math.round(len/(crest*1.06))),u=len/n;g.save();g.translate(X,Y);g.rotate(a);for(let i=0;i<n;i++){g.save();g.translate((i+.5)*u,0);merlon(g,u,crest,P,ray*.9);g.restore()}g.restore()};
