@@ -689,6 +689,17 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 - **Phones:** unpacking runs beside the app, not in it, so turning pages is as smooth as before, measured with the processor slowed six times.
 - **Tested:** 16 pages drawn by the old and the new app give the same picture, dot for dot. Choosing words and opening offline work. In a desktop browser, not on a real phone.
 
+## 63. Nearly half the curves were repeats
+
+- **Two questions from the owner:** can the curves be simpler without losing quality, and are there really no identical words?
+- **Simpler curves:** we looked for the fewest curves that follow the same line. Allowed to move by 0.08 of a letter unit or more, square dots turned round. Allowed only 0.04, every shape held, but the file shrank by just 7%. Not used: the repeats below save more and change nothing.
+- **Words:** all 77,432 are different. Among 1,500 picked at random, the closest pair is still a tenth of a dot apart, and the typical word and its closest twin differ by more than half a dot.
+- **Small marks:** here we had been wrong. Dots, vowels and other small shapes repeat exactly: 9,591 shapes stand in 515,000 places, and they hold 48% of all curves.
+- **Chosen:** each worthwhile shape is kept once, and a page only says which one stands where. Nothing is merged because it is similar, only because it is the same.
+- **Result:** 14.4 MB became **12.1 MB**, from 23.3 MB at first. That is 48% smaller, and all 604 pages still come back byte for byte.
+
+![Words with their closest twins, laid over each other: none are the same](pictures/63-twins.png)
+
 ## Numbers for posts
 
 | | |
@@ -696,7 +707,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Riwayat | 20 names of narrators, plus a second way of Warsh, in 20 mushafs |
 | PDFs | about 95 MB |
 | Mushaf file | about 9 MB |
-| Our own mushaf | 604 pages in Hafs, 14.4 MB (23.3 MB before packing) |
+| Our own mushaf | 604 pages in Hafs, 12.1 MB (23.3 MB before packing) |
 | Different letter drawings | 994 |
 | Letters placed on pages | about 12.6 million |
 | Misprinted ayah numbers corrected | 190 |

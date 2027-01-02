@@ -6,6 +6,8 @@
 // last one arrived, its two handles lie along its chord, and the other edge of the stroke is near. So each number is told
 // as its distance from a guess, and a decision tree, grown from our own pages, picks the chances for it. Likely numbers
 // then take a fraction of a bit (range coding, in the form known as rANS).
+// Dots, vowels and other small marks often come back exactly the same. Those are kept once, in a list, and a page only
+// says which one stands where.
 // Only + - * / and square roots are used, so that every device works out the same guesses.
 const PEN=(()=>{const NF=32;
 const A=(x,y)=>x||y?Math.round(atan(y,x)):0;
@@ -21,10 +23,15 @@ function page(D,io){const w=!!D,d=D||{lines:[],frames:[],box:[],items:[]},f=io.f
  for(const it of d.items)it.c=it.ops.length;return d}
 // the last segments of the contour: where each begins, its chord
 const SX=new Int32Array(4096),SY=new Int32Array(4096),EX=new Int32Array(4096),EY=new Int32Array(4096);
-function outline(it,t,w,io){const O=it.ops,Q=it.p,f=io.f,W4=it.w>>2;let o=0,q=0,X=0,Y=0,hx=0,hy=0,nc=0,bw=0;
+// a number from 0 up as the kind of number that is told best, and back
+const up=v=>v&1?-(v+1)/2:v/2,low=v=>v<0?-2*v-1:2*v;
+function outline(it,t,w,io){const O=it.ops,Q=it.p,f=io.f,W4=it.w>>2;let o=0,q=0,X=0,Y=0,hx=0,hy=0,nc=0,bw=0,p1=-2,p2=-2,p3=-2;
  for(;;nc++){
-  f.fill(0);f[0]=t;f[1]=nc;f[2]=hx;f[3]=hy;f[4]=Y;f[5]=W4;f[6]=X;f[7]=bw;if(!io.val(3,w?(o<O.length?1:0):0))break;
-  if(w)o++;else O.push(77);let dx=w?Q[q]:0,dy=w?Q[q+1]:0;dx=io.val(4,dx);f[8]=dx;dy=io.val(5,dy);if(!w)Q.push(dx,dy);q+=2;X+=dx;Y+=dy;hx=dx;hy=dy;
+  f.fill(0);f[0]=t;f[1]=nc;f[2]=hx;f[3]=hy;f[4]=Y;f[5]=W4;f[6]=X;f[7]=bw;f[9]=p1;f[10]=p2;const id=w&&it.use?it.use[o]??-1:-1,g=io.val(3,w?(o<O.length?id<0?1:-1:0):0);if(!g)break;
+  // one of the list: its number in three steps, then its place
+  if(g<0){f[14]=p3;const a=low(io.val(15,up(id>>8)));f[11]=a;const b=low(io.val(16,up(id>>4&15)));f[11]=a*16+b;const s=(a*16+b)*16+low(io.val(17,up(id&15))),m=io.list[s];f[8]=0;f[11]=m.w;f[12]=m.h;f[13]=s;
+   const dx=io.val(4,w?Q[q]:0);f[8]=dx;const dy=io.val(5,w?Q[q+1]:0);X+=dx;Y+=dy;hx=dx;hy=dy;p3=p2;p2=p1;p1=s;if(w){o+=m.ops.length;q+=m.p.length}else{O.push(...m.ops);Q.push(dx,dy);for(let i=2;i<m.p.length;i++)Q.push(m.p[i])}X+=m.x;Y+=m.y;if(!nc)bw=W4;continue}
+  p3=p2;p2=p1;p1=-1;if(w)o++;else O.push(77);let dx=w?Q[q]:0,dy=w?Q[q+1]:0;dx=io.val(4,dx);f[8]=dx;dy=io.val(5,dy);if(!w)Q.push(dx,dy);q+=2;X+=dx;Y+=dy;hx=dx;hy=dy;
   let px=0,py=0,Tx=0,Ty=0,lc=0,lc2=0,lc3=0,lt=0,lt2=0,lo=0,ns=0,n=0,mnx=0,mxx=0;const X0=X,Y0=Y;
   for(;;ns++){
    const sw=Math.abs(Ty)>Math.abs(Tx),sx=Tx<0?-1:1,sy=Ty<0?-1:1,oct=(sw?4:0)+(sx<0?2:0)+(sy<0?1:0),fx=(x,y)=>sw?y*sy:x*sx,fy=(x,y)=>sw?x*sx:y*sy,ta=fx(Tx,Ty),tb=fy(Tx,Ty),sl=ta?tb/ta:0,hX=fx(-px,-py),hY=fy(-px,-py);
@@ -58,11 +65,13 @@ function model(b){let at=0;const int=()=>{let n=0,m=1,c;do{c=b[at++];n+=(c&127)*
  const grow=()=>{const i=N.length,q=int();N.push(0,q);if(q){const t=int();N[i]=t&1?-(t+1)/2:t/2;grow();N[i+1]=q+N.length*64;grow()}else{N[i]=C.length;const l=[];let s=-1,n=int();while(n--){s+=1+int();l.push([s,int()])}l.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);let c=0;for(const[s,f]of l){C.push(s|f<<6|c<<18);c+=f+1}if(c!==4096)throw Error('pen')}};
  while(at<b.length){roots.push(N.length);grow()}return{N:Int32Array.from(N),C:Int32Array.from(C),roots:Int32Array.from(roots)}}
 function leafOf(N,i,f){let q;while(q=N[i+1])i=f[(q&63)-1]<=N[i]?i+2:q>>6;return N[i]}
-function read(m,b){let at=4,x=b[0]|b[1]<<8|b[2]<<16|b[3]<<24;const f=new Int32Array(NF),{N,C,roots}=m;
- return page(null,{f,val(k){let j=leafOf(N,roots[k],f),c=C[j];const s=x&4095;let d=s-(c>>18),r=c>>6&4095;while(d>r){c=C[++j];d=s-(c>>18);r=c>>6&4095}
+// the list of repeated shapes: kept like the words of one page, each with its size and where it ends
+const list=d=>d.items.map(({ops,p})=>{let x=0,y=0,q=0,x0=0,x1=0,y0=0,y1=0;for(const o of ops){for(let k=o===67?3:o===90?0:1;k--;){x+=p[q++];y+=p[q++];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}return{ops,p,w:x1-x0,h:y1-y0,x,y}});
+function read(m,b,l=[]){let at=4,x=b[0]|b[1]<<8|b[2]<<16|b[3]<<24;const f=new Int32Array(NF),{N,C,roots}=m;
+ return page(null,{f,list:l,val(k){let j=leafOf(N,roots[k],f),c=C[j];const s=x&4095;let d=s-(c>>18),r=c>>6&4095;while(d>r){c=C[++j];d=s-(c>>18);r=c>>6&4095}
   x=(r+1)*(x>>12)+d;if(x<32768){x=x<<16|b[at]|b[at+1]<<8;at+=2}
   let u=c&63;if(u>15){let e=(u>>2)-2;u=4+(u&3);while(e>0){const n=e>8?8:e;u=u<<n|x&(1<<n)-1;x>>=n;if(x<32768){x=x<<16|b[at]|b[at+1]<<8;at+=2}e-=n}}return u>>1^-(u&1)}})}
-return{page,model,read,leafOf,split,NF,FIELDS:15}})();
-if(typeof importScripts==='function'){let trees;const unz=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+return{page,model,list,read,leafOf,split,NF,FIELDS:18}})();
+if(typeof importScripts==='function'){let trees,marks;const unz=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
   // first the trees, then one page at a time; the outlines go back as the text that the browser draws from
-  onmessage=async({data:{id,model,page}})=>{if(model){trees=unz(model).then(PEN.model);return}try{const p=PEN.read(await trees,page);for(const i of p.items){let x=0,y=0,q=0,d='';for(const o of i.ops){d+=String.fromCharCode(o);for(let k=o===67?3:o===90?0:1;k--;){x+=i.p[q++];y+=i.p[q++];d+=x+' '+y+' '}}i.d=d;i.t=String.fromCharCode(i.t);delete i.ops;delete i.p}postMessage({id,p})}catch(e){postMessage({id,e:String(e)})}}}
+  onmessage=async({data:{id,model,shapes,page}})=>{if(model){trees=unz(model).then(PEN.model);marks=trees.then(m=>PEN.list(PEN.read(m,shapes)));return}try{const p=PEN.read(await trees,page,await marks);for(const i of p.items){let x=0,y=0,q=0,d='';for(const o of i.ops){d+=String.fromCharCode(o);for(let k=o===67?3:o===90?0:1;k--;){x+=i.p[q++];y+=i.p[q++];d+=x+' '+y+' '}}i.d=d;i.t=String.fromCharCode(i.t);delete i.ops;delete i.p}postMessage({id,p})}catch(e){postMessage({id,e:String(e)})}}}

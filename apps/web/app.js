@@ -39,7 +39,7 @@ const markEnds=new Set(),isEnd=s=>s===AYAT?.marker||markEnds.has(s);
 function load(n,b,print){return ourHand(b)&&!print?hand.pages[n]??=ourPage(n).catch(e=>{delete hand.pages[n];delete hand.chunks[(n-1)>>3];throw e}):printed(n).then(f=>f(b))}
 // The pages are unpacked beside the app, by pen.js
 function pen(){const w=new Worker(OUR_PEN),wait={};let id=0;const fail=e=>{for(const k in wait)wait[k][1](e);hand.pen=null;w.terminate()};w.onerror=fail;w.onmessage=({data:{id,p,e}})=>{const[ok,no]=wait[id];delete wait[id];p?ok(p):no(Error(e))};
-  const ready=blocks(OUR_TREES).then(b=>w.postMessage({model:b[0]}));ready.catch(fail);return page=>new Promise((ok,no)=>{const i=id++;wait[i]=[ok,no];ready.then(()=>w.postMessage({id:i,page}),no)})}
+  const ready=blocks(OUR_TREES).then(b=>w.postMessage({model:b[0],shapes:b[1]}));ready.catch(fail);return page=>new Promise((ok,no)=>{const i=id++;wait[i]=[ok,no];ready.then(()=>w.postMessage({id:i,page}),no)})}
 async function ourPage(n){const c=(n-1)>>3;hand.chunks[c]??=blocks(OURS[c]);hand.pen??=pen();if(hand.style<0)hand.style=styles.push([OWN.size,0,20,20,20])-1;
   const{lines:at,frames,box,items}=await hand.pen((await hand.chunks[c])[(n-1)&7]),lines=at.map(([y,t])=>({y,title:!!t})),L=new Int32Array(items.length*4);
   items.forEach(({t,l,x,w,d},j)=>{const h={u:OWN.u,adv:w*2000/OWN.size,d,own:t},s=shapes.push(h)-1;if(t==='n'){const[x,y]=d.slice(1).split(' ',2);h.ring=[x-RING[0],+y];h.num=d.split('Z').slice(4).join('Z');markEnds.add(s)}if(t==='p')PAUSE.add(s);if(t==='s'||t==='j')ALONE.add(s);L.set([s,x,lines[l].y,hand.style],j*4)});

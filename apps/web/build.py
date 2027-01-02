@@ -40,14 +40,14 @@ raw2 = (shared / "ours.bin").read_bytes()
 assert raw2[:4] == b"TQM3"
 count, = struct.unpack_from("<H", raw2, 4)
 ends = list(raw2[6:6 + count])  # how many ayat end on each page
-offsets2 = struct.unpack_from(f"<{count + 2}I", raw2, 6 + count)  # first the trees that pen.js reads with, then the pages
+offsets2 = struct.unpack_from(f"<{count + 3}I", raw2, 6 + count)  # first the trees that pen.js reads with and the repeated shapes, then the pages
 (out / "ours/p").mkdir(parents=True)
 ours = []
 for c in range(0, count, 8):
-    body = pack([raw2[offsets2[p + 1]:offsets2[p + 2]] for p in range(c, min(count, c + 8))])
+    body = pack([raw2[offsets2[p + 2]:offsets2[p + 3]] for p in range(c, min(count, c + 8))])
     ours.append(f"ours/p/{c // 8}-{hashlib.sha256(body).hexdigest()[:10]}.bin")
     (out / ours[-1]).write_bytes(body)
-body = pack([raw2[offsets2[0]:offsets2[1]]])
+body = pack([raw2[offsets2[0]:offsets2[1]], raw2[offsets2[1]:offsets2[2]]])
 trees = f"ours/trees-{hashlib.sha256(body).hexdigest()[:10]}.bin"
 (out / trees).write_bytes(body)
 body = (web / "pen.js").read_bytes()
