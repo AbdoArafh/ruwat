@@ -37,16 +37,22 @@ for c in range(0, pages, 8):
 
 # Our own mushaf: also 8 pages in a file, but only for readers who choose it in the settings.
 raw2 = (shared / "ours.bin").read_bytes()
-assert raw2[:4] == b"TQM2"
+assert raw2[:4] == b"TQM3"
 count, = struct.unpack_from("<H", raw2, 4)
 ends = list(raw2[6:6 + count])  # how many ayat end on each page
-offsets2 = struct.unpack_from(f"<{count + 1}I", raw2, 6 + count)
+offsets2 = struct.unpack_from(f"<{count + 2}I", raw2, 6 + count)  # first the trees that pen.js reads with, then the pages
 (out / "ours/p").mkdir(parents=True)
 ours = []
 for c in range(0, count, 8):
-    body = pack([raw2[offsets2[p]:offsets2[p + 1]] for p in range(c, min(count, c + 8))])
+    body = pack([raw2[offsets2[p + 1]:offsets2[p + 2]] for p in range(c, min(count, c + 8))])
     ours.append(f"ours/p/{c // 8}-{hashlib.sha256(body).hexdigest()[:10]}.bin")
     (out / ours[-1]).write_bytes(body)
+body = pack([raw2[offsets2[0]:offsets2[1]]])
+trees = f"ours/trees-{hashlib.sha256(body).hexdigest()[:10]}.bin"
+(out / trees).write_bytes(body)
+body = (web / "pen.js").read_bytes()
+pen = f"ours/pen-{hashlib.sha256(body).hexdigest()[:10]}.js"
+(out / pen).write_bytes(body)
 
 # Where every ayah ends, made by mushaf/ayat.py for exactly this mushaf file.
 ayat = json.loads((shared / "ayat.json").read_text())
@@ -85,8 +91,8 @@ assert app.count("/*search.js*/") == 1
 app = app.replace("/*deco.js*/", (web / "deco.js").read_text()).replace("/*search.js*/", (web / "search.js").read_text()).replace("/*words.js*/", (web / "words.js").read_text()).replace("/*read.js*/", (web / "read.js").read_text()).replace("/*book.js*/", (web / "book.js").read_text()).replace("/*listen.js*/", (web / "listen.js").read_text()).replace("/*daily.js*/", (web / "daily.js").read_text())
 assert app.count("/*mushaf*/[]") == 1
 app = app.replace("/*mushaf*/[]", json.dumps(names, separators=(",", ":")))
-assert app.count("/*ours*/[[],[]]") == 1
-app = app.replace("/*ours*/[[],[]]", json.dumps([ours, ends], separators=(",", ":")))
+assert app.count("/*ours*/[[],[],'','']") == 1
+app = app.replace("/*ours*/[[],[],'','']", json.dumps([ours, ends, trees, pen], separators=(",", ":")))
 # All parts share one scope, and a second function with the same name would quietly replace the first.
 named = re.findall(r"(?:^|[;}])\s*(?:async )?function\*? (\w+)\(", app, re.M)
 assert len(named) == len(set(named)), f"used twice: {sorted(n for n in set(named) if named.count(n) > 1)}"

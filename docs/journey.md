@@ -679,6 +679,16 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Our mushaf in turquoise: Al-Fatihah, the last page, and the start of Al Imran](pictures/61-firuzi.png)
 
+## 62. Our mushaf, 38% smaller, with nothing lost
+
+- **Problem:** our mushaf took 23.3 MB, because every word has its own outline. The request was to make it smaller without losing any quality at all.
+- **Idea:** general packers see only numbers. But an outline is a chain of curves, and we know its rules. We measured them: a curve leaves within about 2 degrees of where the last one arrived, and the line between its two handles runs along its chord to within half a step. So each number is stored as its distance from a good guess.
+- **First try:** mixing many small predictions, as the strongest packers do. 39% smaller, but about 0.2 seconds a page on the test computer and far more on a phone, with tables too large to send.
+- **Chosen:** decision trees grown from our own pages, which pick the chances for each number. As tight, and about ten times faster. The trees take 0.34 MB of the file.
+- **Result:** 23.3 MB became **14.4 MB**. All 604 pages were read back and are the same, byte for byte.
+- **Phones:** unpacking runs beside the app, not in it, so turning pages is as smooth as before, measured with the processor slowed six times.
+- **Tested:** 16 pages drawn by the old and the new app give the same picture, dot for dot. Choosing words and opening offline work. In a desktop browser, not on a real phone.
+
 ## Numbers for posts
 
 | | |
@@ -686,7 +696,7 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 | Riwayat | 20 names of narrators, plus a second way of Warsh, in 20 mushafs |
 | PDFs | about 95 MB |
 | Mushaf file | about 9 MB |
-| Our own mushaf | 604 pages in Hafs, 23 MB |
+| Our own mushaf | 604 pages in Hafs, 14.4 MB (23.3 MB before packing) |
 | Different letter drawings | 994 |
 | Letters placed on pages | about 12.6 million |
 | Misprinted ayah numbers corrected | 190 |

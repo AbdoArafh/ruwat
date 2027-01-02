@@ -27,11 +27,20 @@ The predicted x is `previous x + floor((advance × size × 50 + 50000) / 100000)
 
 `shared/ours.bin` holds the pages written in our own hand, in Hafs for now. All numbers are little-endian.
 
+    "TQM3", u16 page count, u8 ayat ending on each page
+    u32 offsets[page count + 2]
+    the trees, one zlib block
+    the pages, one block each
+
+`apps/web/pen.js` reads it and `pen_pack.js` writes it. Nothing is rounded: the same numbers come back. Each number is stored as its distance from a guess, with the chances that a decision tree gives for it, in range coding (rANS: 12-bit chances, a state of 31 bits, 16 bits at a time). `pen_tree.c` grows the trees from a quarter of our own pages, and the chances are counted on all of them. In the trees, each place is a varint question + 1 and a signed limit, or 0 and the chances: how many, then for each class the gap to the one before and the chance - 1, out of 4096.
+
+The same pages as plain numbers are made by `node mushaf/pen_pack.js --open shared/ours.bin PLAIN.bin`:
+
     "TQM2", u16 page count, u8 ayat ending on each page
     u32 offsets[page count + 1]
     one zlib block per page
 
-One unit is a hundredth of the unit the letters are measured in, and y points down. Each page block holds:
+One unit is a hundredth of the unit the letters are measured in, and y points down. Each plain page holds:
 
 1. varint line count, then for each line: signed y of the line the letters stand on, varint 1 for a basmala above a surah
 2. varint frame count, then for each surah name: left, top, right, bottom, signed

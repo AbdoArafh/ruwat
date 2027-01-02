@@ -34,14 +34,15 @@ function printed(n){return pages[n]??=(async()=>{const c=(n-1)>>3;chunks[c]??=bl
 // ---- our mushaf ----
 // Written for this app, see docs/journey.md. Hafs only for now; the other riwayat keep their printed pages.
 // A page gives the same {box,L} as a printed one, but each letter of L is a whole word, pause sign or ayah number.
-const[OURS,OUR_ENDS]=/*ours*/[[],[]],ourHand=b=>S.hand==='ours'&&b===10&&OURS.length>0,hand={chunks:{},pages:{},style:-1},OWN={size:100,u:12.5};
+const[OURS,OUR_ENDS,OUR_TREES,OUR_PEN]=/*ours*/[[],[],'',''],ourHand=b=>S.hand==='ours'&&b===10&&OURS.length>0,hand={chunks:{},pages:{},style:-1},OWN={size:100,u:12.5};
 const markEnds=new Set(),isEnd=s=>s===AYAT?.marker||markEnds.has(s);
 function load(n,b,print){return ourHand(b)&&!print?hand.pages[n]??=ourPage(n).catch(e=>{delete hand.pages[n];delete hand.chunks[(n-1)>>3];throw e}):printed(n).then(f=>f(b))}
-async function ourPage(n){const c=(n-1)>>3;hand.chunks[c]??=blocks(OURS[c]);const b=await unz((await hand.chunks[c])[(n-1)&7]),r=reader(b),four=()=>[r.sig(),r.sig(),r.sig(),r.sig()];if(hand.style<0)hand.style=styles.push([OWN.size,0,20,20,20])-1;
-  const lines=Array.from({length:r.int()},()=>({y:r.sig(),title:!!r.int()})),frames=Array.from({length:r.int()},four),box=four(),items=Array.from({length:r.int()},()=>({t:String.fromCharCode(b[r.at++]),l:r.int(),x:r.sig(),w:r.int(),c:r.int()})),split=r.int();
-  let o=r.at;const X=reader(b,items.reduce((a,i)=>a+i.c,o)),Y=reader(b,X.at+split),L=new Int32Array(items.length*4);
-  items.forEach((i,j)=>{let x=0,y=0,d='';for(const e=o+i.c;o<e;o++){d+=String.fromCharCode(b[o]);for(let k={77:1,76:1,67:3,90:0}[b[o]];k--;){x+=X.sig();y+=Y.sig();d+=x+' '+y+' '}}
-    const h={u:OWN.u,adv:i.w*2000/OWN.size,d,own:i.t},s=shapes.push(h)-1;if(i.t==='n'){const[x,y]=d.slice(1).split(' ',2);h.ring=[x-RING[0],+y];h.num=d.split('Z').slice(4).join('Z')}if(i.t==='n')markEnds.add(s);if(i.t==='p')PAUSE.add(s);if(i.t==='s'||i.t==='j')ALONE.add(s);L.set([s,i.x,lines[i.l].y,hand.style],j*4)});
+// The pages are unpacked beside the app, by pen.js
+function pen(){const w=new Worker(OUR_PEN),wait={};let id=0;const fail=e=>{for(const k in wait)wait[k][1](e);hand.pen=null;w.terminate()};w.onerror=fail;w.onmessage=({data:{id,p,e}})=>{const[ok,no]=wait[id];delete wait[id];p?ok(p):no(Error(e))};
+  const ready=blocks(OUR_TREES).then(b=>w.postMessage({model:b[0]}));ready.catch(fail);return page=>new Promise((ok,no)=>{const i=id++;wait[i]=[ok,no];ready.then(()=>w.postMessage({id:i,page}),no)})}
+async function ourPage(n){const c=(n-1)>>3;hand.chunks[c]??=blocks(OURS[c]);hand.pen??=pen();if(hand.style<0)hand.style=styles.push([OWN.size,0,20,20,20])-1;
+  const{lines:at,frames,box,items}=await hand.pen((await hand.chunks[c])[(n-1)&7]),lines=at.map(([y,t])=>({y,title:!!t})),L=new Int32Array(items.length*4);
+  items.forEach(({t,l,x,w,d},j)=>{const h={u:OWN.u,adv:w*2000/OWN.size,d,own:t},s=shapes.push(h)-1;if(t==='n'){const[x,y]=d.slice(1).split(' ',2);h.ring=[x-RING[0],+y];h.num=d.split('Z').slice(4).join('Z');markEnds.add(s)}if(t==='p')PAUSE.add(s);if(t==='s'||t==='j')ALONE.add(s);L.set([s,x,lines[l].y,hand.style],j*4)});
   return{box,L,lines,frames,own:true}}
 // the words of one line of ours: each is one shape already, in reading order
 function ourWords(L){const words=[];for(let i=0;i<L.length;i+=4){const h=shapes[L[i]],x0=L[i+1],x1=x0+h.adv*OWN.size/2000,w=words.at(-1);if(h.own==='l')continue;if(h.own==='p'&&w){w.L.push(...L.slice(i,i+4));w.end=Math.min(w.end,x0);continue}words.push({x0,x1,end:x0,L:[...L.slice(i,i+4)],mark:h.own==='n'})}
