@@ -66,7 +66,7 @@ const DECO={
     band(g,x,y,w,h){rect(g,x,y,w,h,C.pale);const c=[C.red,C.line,C.gold];along(w,17,(X,i)=>{gem(g,x+X,y+h/2,7,7,c[(i%3+3)%3]);gem(g,x+X,y+h/2,3,3,C.paper)});rect(g,x,y,w,h,null,2,C.red);rect(g,x+2.5,y+2.5,w-5,h-5,null,.6,C.line)},
     slot(g,x,y,w,h){plate(g,x,y+2.5,w,h-5,C.paper,1.1,C.line)},text:()=>C.line,page(g,x,y,r){star(g,x,y,r*1.16,16,.88,C.red);dot(g,x,y,r*.92,C.paper,1,C.line)},
     head(g,x,y,w,h){const b=h*.18,c=[C.red,C.line,C.gold];rect(g,x,y,w,h,C.pale);for(const Y of[y+b/2,y+h-b/2])along(w,12,(X,i)=>{gem(g,x+X,Y,6,b/2,c[(i%3+3)%3]);gem(g,x+X,Y,2.4,b*.2,C.paper)});for(const Y of[y+b,y+h-b])rect(g,x,Y-.5,w,1,C.ink);rect(g,x,y,w,h,null,1.4,C.ink)}}};
-const deco=()=>DECO[S.deco];
+const deco=()=>DECO[S.deco],framed=n=>!!deco()&&!(deco().bare&&n>2);// bare: only the first two pages, the headings and the ayah numbers are decorated
 let titles;const decoFonts=()=>titles??=Promise.all([document.fonts.load('30px Title','\ue001'),document.fonts.load('20px Mushaf','سورة'),document.fonts.load('20px Marker','١'),document.fonts.load('20px Ui','Juz')]).catch(()=>{});
 
 // a page with room for a heading before each surah that starts on it
@@ -82,7 +82,7 @@ function withHeads(p,n,book){return n<3?p:p.hd??=(()=>{const{ys,pitch,list,title
 // scrolls around a scalloped window, the name of the surah in a cartouche joined to it, and a second cartouche below.
 // In print the lower one holds an ornament; here it says the riwayah and the page, so these pages need no other bars.
 // The lines are shaped to the window and its letters are as large as it allows. A short screen scrolls
-function opening(p,n,book,w,H){const k=clamp(w/412,.76,1.7),wide=w>520,ray=13*k,crest=(wide?36:40)*k,strap=13*k,card=66*k,eye=26*k,side=(wide?ray*.6+crest:3*k)+strap+4*k,ends=ray+crest+strap+7*k;
+function opening(p,n,book,w,H){const k=clamp(w/412,.76,1.7),wide=w>520,ray=13*k,crest=(wide?36:40)*k,strap=13*k,card=66*k,eye=26*k,side=(wide?ray*.6+crest:3*k)+strap+4*k,ends=ray+crest+strap+(deco().bare?24:7)*k;
   const rx=w/2-side-11*k,h=Math.max(H,(rx+ends+card+eye)*2+12*k),ry=Math.min(rx*1.22,h/2-ends-card-eye);let best;
   for(let open=1.1;open<1.8;open+=.05){const q=layOut(n,book,p,1,1,open),{ys}=q.ay,mid=(q.box[0]+q.box[2])/2,e=ys.map(()=>[1e9,-1e9]),near=y=>ys.reduce((b,v,i)=>Math.abs(v-y)<Math.abs(ys[b]-y)?i:b,0);
     for(let i=0;i<q.L.length;i+=4){const r=e[near(q.L[i+2])],x=q.L[i+1],a=shapes[q.L[i]].adv*styles[q.L[i+3]][0]/2000;r[0]=Math.min(r[0],x);r[1]=Math.max(r[1],x+a)}
@@ -114,7 +114,7 @@ function strapBand(g,x,y,w,b,P,unit){rect(g,x,y,w,b,P.s);const n=Math.max(2,Math
 const card=(g,W,h,d=0)=>{g.beginPath();for(const m of[1,-1]){const X=v=>m*(v*W+(v>.5?d:v*d)),Y=v=>v*h+(v<0?-d:d*.6),q=[[0,-.74],[.05,-.58,.17,-.6,.27,-.52],[.36,-.5,.4,-.38,.47,-.34],[.6,-.34,.7,-.08,1,.04],[.86,.12,.84,.36,.6,.44],[.42,.3,.2,.28,0,.44]];if(m>0){g.moveTo(X(0),Y(-.74));for(const c of q.slice(1))g.bezierCurveTo(X(c[0]),Y(c[1]),X(c[2]),Y(c[3]),X(c[4]),Y(c[5]))}else for(let i=5;i>0;i--){const c=q[i],p=q[i-1].slice(-2);g.bezierCurveTo(X(c[2]),Y(c[3]),X(c[0]),Y(c[1]),X(p[0]),Y(p[1]))}}g.closePath()};
 // the scenery is the same for both pages and all riwayat, so it is drawn once and kept
 let scene={};
-function drawOpening(g,s,x,o,riw,q){const P=deco().colours(),{w,h,ry,k,eye}=o,ch=o.card,key=[w,h,q,S.deco,S.theme].join();if(scene.key!==key){const c=document.createElement('canvas');c.width=Math.round(w*q);c.height=Math.round(h*q);const d=c.getContext('2d');d.scale(q,q);const cw=scenery(d,0,o,P);scene={key,c,cw}}
+function drawOpening(g,s,x,o,riw,q){const P=deco().colours(),{w,h,ry,k,eye}=o,ch=o.card,key=[w,h,q,S.deco,S.theme].join();if(scene.key!==key){const c=document.createElement('canvas');c.width=Math.round(w*q);c.height=Math.round(h*q);const d=c.getContext('2d');d.scale(q,q);const cw=deco().scene?.(d,0,o)??scenery(d,0,o,P);scene={key,c,cw}}
   const{c,cw}=scene,cx=x+w/2,at=m=>h/2+m*(ry+5*k+eye+ch*.44);g.drawImage(c,x,0,c.width/q,c.height/q);title(g,s,cx,at(-1)-ch*.05,ch*.54,cw*1.2,P.t);label(g,who(riw).join(' '),cx,at(1)-ch*.12,18*k,cw*1.32,P.t,words());label(g,loc(s)+'',cx,at(1)+ch*.24,16*k,cw,P.t,S.ar?'Marker':words())}
 function scenery(g,x,o,P){const D=deco(),{w,h,rx,ry,k,ray,crest,strap,eye,side,wide}=o,cx=x+w/2,cy=h/2,ch=o.card,x0=x+side-strap-4*k,w0=w-(side-strap-4*k)*2,y0=ray+crest,h0=h-y0*2;
   const row=(X,Y,a,len)=>{const n=Math.max(1,Math.round(len/(crest*1.06))),u=len/n;g.save();g.translate(X,Y);g.rotate(a);for(let i=0;i<n;i++){g.save();g.translate((i+.5)*u,0);merlon(g,u,crest,P,ray*.9);g.restore()}g.restore()};
@@ -157,4 +157,74 @@ function frame(g,x,w,h,u,n,riw,first){const D=deco(),m=D.side?5:0,b=BAND*u,X=x+m
   D.band(g,X,top,W2,b,true);put(S.ar,top,true,S.ar?'سورة '+s[0]:s[1]);put(!S.ar,top,true,S.ar?'الجزء '+ORD[juz(n)-1]:'Juz '+juz(n));
   D.band(g,X,low,W2,b,false);put(S.left||!S.pick&&!S.ar,low,false,who(riw).join(' '));D.page(g,x+w/2,low+b/2,b*.6);label(g,S.ar?loc(n):String(n),x+w/2,low+b/2,b*.62,b*1.1,D.text(),S.ar?'Marker':words())}
 // a small sample for the settings: a band, a heading and the space for text
-function looks(g,D){C=tones(S.theme);g.fillStyle=C.paper;g.fillRect(0,0,330,190);if(D){D.side_?.(g,8,40,314,150,D.side*1.2);D.band(g,D.side?8:0,6,D.side?314:330,40,true);D.head(g,24,66,282,54)}title(g,1,165,93,D?31:44,D?116:200,D?D.text():C.ink);g.strokeStyle=C.ink;g.globalAlpha=.28;g.lineWidth=5;g.beginPath();for(const y of D?[143,166]:[20,43,143,166]){g.moveTo(34,y);g.lineTo(296,y)}g.stroke();g.globalAlpha=1}
+function looks(g,D){C=tones(S.theme);g.fillStyle=C.paper;g.fillRect(0,0,330,190);if(D){D.side_?.(g,8,40,314,150,D.side*1.2);D.band?.(g,D.side?8:0,6,D.side?314:330,40,true);D.head(g,24,66,282,54)}title(g,1,165,93,D?31:44,D?116:200,D?D.text():C.ink);g.strokeStyle=C.ink;g.globalAlpha=.28;g.lineWidth=5;g.beginPath();for(const y of D?[143,166]:[20,43,143,166]){g.moveTo(34,y);g.lineTo(296,y)}g.stroke();g.globalAlpha=1}
+
+// Firuzi: lapis and turquoise under fine scrolls of small white flowers, gold outlines, pointed arches with medallions.
+// Inspired by the illumination of the first Madinah mushaf; every shape here is our own and drawn by this code.
+const FZ=()=>{const n=S.theme==='dark'||S.theme==='black';return{lapis:n?'#122a63':'#17388a',teal:n?'#1d6474':'#2b8ea6',pale:n?'#1a3a42':'#d3ebea',mist:n?'#5fa9b4':'#9fd3d6',gold:n?'#a98238':'#c2943f',bright:n?'#c9a45a':'#e0b964',milk:n?'#e2dccd':'#fffaf0',e:n?'#090d18':'#141b38',paper:C.paper,ink:C.ink}};
+// a curve through points with a lobe between each two; `b` is how far a lobe swells
+const lobed=(g,p,b)=>{g.moveTo(...p[0]);for(let i=1;i<p.length;i++){const[x,y]=p[i-1],[X,Y]=p[i];g.quadraticCurveTo((x+X)/2+(Y-y)*b,(y+Y)/2-(X-x)*b,X,Y)}};
+const rope=(g,f,k,F,hue=F.gold)=>{g.lineJoin='round';for(const[w,c]of[[4.6,F.e],[3.3,hue],[1,F.bright]])shape(g,f,null,w*k,c)};
+function blossom(g,x,y,r,F,c=F.milk,q=0){for(const[d,f]of[[.13*r,F.e],[0,c]])for(let i=0;i<5;i++){const a=q+i*TAU/5;dot(g,x+Math.cos(a)*r*.56,y+Math.sin(a)*r*.56,r*.4+d,f)}dot(g,x,y,r*.24,F.gold)}
+const leaflet=(g,x,y,a,l,c,e)=>{g.save();g.translate(x,y);g.rotate(a);shape(g,()=>{g.moveTo(0,0);g.quadraticCurveTo(l*.45,-l*.5,l,0);g.quadraticCurveTo(l*.45,l*.28,0,0)},c,l*.07,e);g.restore()};
+// a field of small scrolls: each turns against its neighbour, and the right half mirrors the left
+// a picture of a piece that comes back many times: drawn once at the size of the screen, then only placed
+const STAMP=new Map();function stamp(g,name,x,y,w,h,draw){const m=g.getTransform(),q=Math.hypot(m.a,m.b),key=[name,w,h,q,S.theme].join();let c=STAMP.get(key);if(!c){if(STAMP.size>24)STAMP.clear();c=document.createElement('canvas');c.width=Math.ceil(w*q);c.height=Math.ceil(h*q);const d=c.getContext('2d');d.scale(q,q);draw(d);STAMP.set(key,c)}g.drawImage(c,x,y,c.width/q,c.height/q)}
+function garden(g,x,y,w,h,s,F,stem,leafs){const o=1;for(const m of[1,-1])for(const v of[1,-1]){g.save();g.translate(x+w/2,y+h/2);g.scale(m,v);stamp(g,['garden',s,stem,leafs].join(),-o,-o,w/2+o*2,h/2+o*2,d=>{d.translate(o,o);quarter(d,w,h,s,F,stem,leafs)});g.restore()}}
+function quarter(g,w,h,s,F,stem,leafs){const nx=Math.max(1,Math.round(w/2/s)),c=w/2/nx,ny=Math.max(1,Math.round(h/2/c)),d=h/2/ny,R=c*.49,at=a=>{const r=R*(1-a/12.5);return[r*Math.cos(a),r*Math.sin(a)*d/c]};
+    // one stem runs from scroll to scroll, over one and under the next
+    for(let j=0;j<ny;j++)shape(g,()=>{g.moveTo(0,(j+.5)*d);for(let i=0;i<nx;i++){const X=i*c,u=(i+j)%2?1:-1;g.bezierCurveTo(X+c*.05,(j+.5+u*.62)*d,X+c*.95,(j+.5+u*.62)*d,X+c,(j+.5)*d)}},null,c*.045,stem);
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const o=(i+j)%2?1:-1;g.save();g.translate((i+.5)*c,(j+.5)*d);g.scale(1,o);
+      shape(g,()=>{for(let a=0;a<8.1;a+=.15)g.lineTo(...at(a))},null,c*.045,stem);
+      for(let n=0;n<13;n++){const a=.2+n*.58,[X,Y]=at(a),l=c*(.2-n*.007);leaflet(g,X,Y,a+Math.PI/2+(n%2?.8:-.8),l,leafs[n%leafs.length],F.e)}
+      for(const[a,r,q]of[[.9,.06,1],[2.3,.085,0],[3.9,.06,1],[5.3,.085,0]])blossom(g,...at(a),c*r,F,q?F.bright:F.milk,a);
+      if((i+j)%2)for(const[l,q]of[[.25,F.e],[.225,F.milk]])for(let b=0;b<6;b++){const a=b*TAU/6;dot(g,Math.cos(a)*c*l*.58,Math.sin(a)*c*l*.58,c*l*.42,q)}else for(const[l,q]of[[.27,F.bright],[.17,F.milk]])for(let b=0;b<8;b++)leaflet(g,0,0,b*TAU/8+(l<.2?.39:0),c*l,q,F.e);
+      dot(g,0,0,c*.07,F.gold,c*.015,F.e);g.restore()}
+    for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++)blossom(g,i*c,j*d,c*.1,F,(i+j)%2?F.mist:F.milk,.3)}
+// a lobed medallion, pointed above and below
+const medal=(g,x,y,a,b)=>()=>{const q=[];for(let i=0;i<=8;i++){const t=i*TAU/8-Math.PI/2,r=i%4===0?1:i%2?.72:.86;q.push([x+a*r*Math.cos(t),y+b*(i%4===0?1:r)*Math.sin(t)])}lobed(g,q,.26);g.closePath()};
+// one arch of the crest; its base lies on y = 0
+function arch(g,u,h,tip,F,k){const side=m=>[[-.5,-.34],[-.4,-.52],[-.24,-.68],[-.1,-.82],[0,-1]].map(([a,b])=>[a*u*m,b*h]),L=side(1),f=()=>{lobed(g,L,.24);const R=side(-1).reverse();for(let i=1;i<R.length;i++){const[x,y]=R[i-1],[X,Y]=R[i];g.quadraticCurveTo((x+X)/2+(Y-y)*.24,(y+Y)/2-(X-x)*.24,X,Y)}},all=()=>{f();g.lineTo(u/2,1);g.lineTo(-u/2,1);g.closePath()};
+  for(const[X,Y]of[[0,-h]]){rect(g,X-.6*k,Y-tip*.5,1.2*k,tip*.5,F.gold);for(const m of[1,-1])leaflet(g,X,Y-tip*.2,-Math.PI/2+m*.8,tip*.42,F.gold,F.e);gem(g,X,Y-tip*.62,2.3*k,tip*.34,F.gold)}
+  shape(g,all,F.lapis);g.save();g.beginPath();all();g.clip();garden(g,-u/2,-h,u,h,u*.25,F,F.gold,[F.teal,F.mist]);
+  // turquoise between two arches, and a medallion in the middle of each
+  for(const m of[1,-1]){const q=()=>{g.save();g.translate(m*u/2,0);g.scale(-m,1);lobed(g,[[u*.3,2],[u*.2,-h*.16],[u*.1,-h*.3],[0,-h*.5]],.25);g.restore()};shape(g,()=>{q();g.lineTo(m*u/2,2);g.closePath()},F.teal);rope(g,q,.5*k,F);blossom(g,m*u*.43,-h*.13,u*.07,F)}
+  const M=medal(g,0,-h*.44,u*.25,h*.27);shape(g,M,F.teal);rope(g,M,.55*k,F);const I=medal(g,0,-h*.44,u*.13,h*.14);shape(g,I,F.lapis);shape(g,I,null,.8*k,F.bright);blossom(g,0,-h*.44,u*.068,F);for(const v of[1,-1])leaflet(g,0,-h*.44+v*h*.15,v*Math.PI/2,h*.09,F.milk,F.e);
+  g.restore();rope(g,f,.72*k,F)}
+// the plaque with the name: a lobed dome over a waved foot
+const dome=(g,W,h,d=0)=>()=>{const p=[[-1,.34],[-.9,.06],[-.66,-.2],[-.36,-.42],[-.13,-.6],[0,-.84]].map(([a,b])=>[a*(W+d),b*h-(b<0?d:0)]),q=p.map(([a,b])=>[-a,b]).reverse();lobed(g,[...p,...q.slice(1)],.2);g.quadraticCurveTo((W+d)*.86,h*.5+d,(W+d)*.5,h*.42+d);g.quadraticCurveTo((W+d)*.2,h*.36+d,0,h*.48+d);g.quadraticCurveTo(-(W+d)*.2,h*.36+d,-(W+d)*.5,h*.42+d);g.quadraticCurveTo(-(W+d)*.86,h*.5+d,-(W+d),h*.34);g.closePath()};
+function firuziOpening(g,x,o){const F=FZ(),{w,h,rx,ry,k,ray,crest,strap,eye,side,wide}=o,cx=x+w/2,cy=h/2,ch=o.card,x0=x+side-strap-4*k,w0=w-(side-strap-4*k)*2,y0=ray+crest,h0=h-y0*2,tip=ray*.95;
+  g.save();g.beginPath();g.rect(x,0,w,h);g.clip();
+  const row=(X,Y,a,l,tip)=>{const n=Math.max(1,Math.round(l/(crest*1.5))),u=l/n;g.save();g.translate(X,Y);g.rotate(a);for(let i=0;i<n;i++){g.save();g.translate((i+.5)*u,0);stamp(g,['arch',tip,k].join(),-u*.6,-crest-tip,u*1.2,crest+tip+2,d=>{d.translate(u*.6,crest+tip);arch(d,u,crest,tip,F,k)});g.restore()}g.restore()};
+  if(wide){for(const[X,Y,a]of[[x0,y0,-1],[x0+w0,y0,1],[x0+w0,y0+h0,3],[x0,y0+h0,-3]]){g.save();g.translate(X,Y);g.rotate(a*Math.PI/4);g.translate(0,crest*.34);arch(g,crest*1.5,crest*1.42,tip*.5,F,k);g.restore()}row(x0,y0+h0,-Math.PI/2,h0,tip*.5);row(x0+w0,y0,Math.PI/2,h0,tip*.5)}
+  const xa=wide?x0:x,wa=wide?w0:w;row(xa,y0,0,wa,tip);row(xa+wa,y0+h0,Math.PI,wa,tip);
+  // the border: a dark strip with a gold chain
+  rect(g,x0,y0,w0,h0,F.e);const b=strap*.72;for(const[X,Y,W,a]of[[x0,y0,w0,0],[x0,y0+h0-b,w0,0],[x0+b,y0,h0,1],[x0+w0,y0,h0,1]]){g.save();g.translate(X,Y);g.rotate(a*Math.PI/2);const n=Math.round(W/(b*1.25)),u=W/n;for(let i=0;i<n;i++)i%2?blossom(g,(i+.5)*u,b/2,b*.24,F):shape(g,()=>g.ellipse((i+.5)*u,b/2,u*.52,b*.2,0,0,TAU),F.teal,.9*k,F.gold);g.restore()}
+  rect(g,x0,y0,w0,h0,null,1.6*k,F.gold);const ix=x0+b,iy=y0+b,iw=w0-b*2,ih=h0-b*2;rect(g,ix,iy,iw,ih,F.lapis);
+  g.save();g.beginPath();g.rect(ix,iy,iw,ih);g.clip();garden(g,ix,iy,iw,ih,34*k,F,F.gold,[F.teal,F.mist]);
+  // a turquoise field that rises to a point above and below; the lapis stays in the corners
+  const apex=ih/2-5*k,low=Math.min(ry*.5,apex*.45),half=[];for(let i=0;i<=8;i++){const t=i/8;half.push([-(iw/2)*(1-t),-(low+(apex-low)*(.88*Math.sin(t*Math.PI/2)**.5+.12*t**7))])}
+  const edge=(v)=>()=>{g.save();g.translate(cx,cy);g.scale(1,v);lobed(g,[...half,...half.slice(0,-1).reverse().map(([a,c])=>[-a,c])],.2);g.restore()};
+  const field=()=>{g.save();g.translate(cx,cy);lobed(g,[...half,...half.slice(0,-1).reverse().map(([a,c])=>[-a,c])],.2);const q=half.map(([a,c])=>[-a,-c]);g.lineTo(...q[0]);const r=[...q,...half.slice(0,-1).reverse().map(([a,c])=>[a,-c])];for(let i=1;i<r.length;i++){const[X,Y]=r[i-1],[U,V]=r[i];g.quadraticCurveTo((X+U)/2+(V-Y)*.2,(Y+V)/2-(U-X)*.2,U,V)}g.closePath();g.restore()};
+  shape(g,field,F.teal);g.save();g.beginPath();field();g.clip();garden(g,ix,iy,iw,ih,29*k,F,F.lapis,[F.lapis,F.mist,F.gold]);
+  g.restore();for(const v of[1,-1])rope(g,edge(v),.95*k,F);
+  // a medallion in each corner of the lapis
+  if(apex-low>70*k)for(const m of[1,-1])for(const v of[1,-1]){const X=cx+m*(iw/2-27*k),Y=cy+v*(ih/2-31*k),M=medal(g,X,Y,17*k,22*k);shape(g,M,F.teal);rope(g,M,.6*k,F);blossom(g,X,Y,7*k,F)}
+  g.restore();rect(g,ix,iy,iw,ih,null,1.5*k,F.gold);
+  // the window, in a wreath of gold leaves
+  const n=Math.max(7,Math.round((rx+ry)*Math.PI/(30*k)/4))*4,pt=(i,d)=>{const a=i*TAU/n-Math.PI/2;return[cx+(rx+d)*Math.cos(a),cy+(ry+d)*Math.sin(a),a]},ring=d=>()=>{const q=[];for(let i=0;i<=n;i++)q.push(pt(i,d).slice(0,2));lobed(g,q,.24);g.closePath()};
+  shape(g,ring(2.5*k),F.gold,9*k,F.e);shape(g,ring(2.5*k),null,7.4*k,F.gold);for(let i=0;i<n;i++){const[X,Y,a]=pt(i,3*k);for(const m of[1,-1]){leaflet(g,X,Y,a+m*.95,11*k,F.gold,F.e);leaflet(g,X,Y,a+m*.3,8*k,F.bright,F.e)}dot(g,X,Y,1.7*k,F.milk,.6*k,F.e)}
+  shape(g,ring(0),C.paper,1.5*k,F.e);shape(g,ring(1.6*k),null,1*k,F.bright);
+  // the two plaques
+  const cw=Math.min(iw*.37,128*k);for(const q of[-1,1]){g.save();g.translate(cx,cy+q*(ry+5*k+eye+ch*.42));g.scale(1,-q);shape(g,dome(g,cw,ch,3*k),F.gold,2*k,F.e);shape(g,dome(g,cw,ch),C.paper,1.1*k,F.e);
+    for(const m of[1,-1]){blossom(g,m*(cw+9*k),ch*.3,5*k,F);leaflet(g,0,-ch*.84-3*k,-Math.PI/2+m*.75,11*k,F.gold,F.e)}gem(g,0,-ch*.84-9*k,3*k,8*k,F.bright);blossom(g,0,ch*.48+eye*.42,5.4*k,F);for(const m of[1,-1])leaflet(g,m*6*k,ch*.48+eye*.42,m>0?0:Math.PI,11*k,F.gold,F.e);g.restore()}
+  g.restore();return cw}
+const nameplate=(g,x,y,w,h)=>()=>{const r=h*.3;g.moveTo(x+r*1.5,y);g.lineTo(x+w-r*1.5,y);g.quadraticCurveTo(x+w-r*1.4,y+r*.9,x+w-r*.5,y+r*.9);g.quadraticCurveTo(x+w-r*.45,y+h*.42,x+w,y+h/2);g.quadraticCurveTo(x+w-r*.45,y+h*.58,x+w-r*.5,y+h-r*.9);g.quadraticCurveTo(x+w-r*1.4,y+h-r*.9,x+w-r*1.5,y+h);g.lineTo(x+r*1.5,y+h);g.quadraticCurveTo(x+r*1.4,y+h-r*.9,x+r*.5,y+h-r*.9);g.quadraticCurveTo(x+r*.45,y+h*.58,x,y+h/2);g.quadraticCurveTo(x+r*.45,y+h*.42,x+r*.5,y+r*.9);g.quadraticCurveTo(x+r*1.4,y+r*.9,x+r*1.5,y);g.closePath()};
+DECO.firuzi={bare:true,mark:()=>FZ().gold,pick:()=>{const F=FZ();return[F.teal,F.milk,F.gold]},colours:()=>({t:C.ink}),scene:firuziOpening,text:()=>C.ink,
+  page(g,x,y,r){const F=FZ();r*=.94;shape(g,medal(g,x,y,r*1.5,r*1.06),F.teal);dot(g,x,y,r,C.paper,2.2,F.e);dot(g,x,y,r,null,1.3,F.gold)},
+  head(g,x,y,w,h){stamp(g,'head',x-3,y-3,w+6,h+6,d=>{d.translate(3-x,3-y);DECO.firuzi.heading(d,x,y,w,h)})},
+  heading(g,x,y,w,h){const F=FZ(),p=w*.5,f=nameplate(g,x+(w-p)/2,y+4.5,p,h-9);rect(g,x,y,w,h,F.lapis);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();garden(g,x,y,w,h,h*.5,F,F.gold,[F.teal,F.mist]);g.restore();
+    rect(g,x+1.5,y+1.5,w-3,h-3,null,5,F.e);rect(g,x+1.5,y+1.5,w-3,h-3,null,3.4,F.gold);rect(g,x+1.5,y+1.5,w-3,h-3,null,.7,F.bright);shape(g,f,F.teal,7,F.e);shape(g,f,null,5.4,F.gold);shape(g,f,C.paper,1.2,F.e)},
+  // the end of an ayah: a turquoise ring between gold lines, with a bud above and below
+  ayah(g,x,y,r){const F=FZ();for(const v of[1,-1]){g.save();g.translate(x,y+v*r*.95);g.scale(1,v);for(const m of[1,-1])shape(g,()=>{g.moveTo(0,r*.04);g.bezierCurveTo(m*r*.1,r*.2,m*r*.4,r*.16,m*r*.52,-r*.14);g.bezierCurveTo(m*r*.34,0,m*r*.14,-r*.04,0,r*.04)},F.gold);shape(g,()=>{g.moveTo(-r*.15,r*.02);g.quadraticCurveTo(-r*.16,r*.22,0,r*.5);g.quadraticCurveTo(r*.16,r*.22,r*.15,r*.02);g.closePath()},F.gold);g.restore()}
+    dot(g,x,y,r,C.paper);dot(g,x,y,r*.94,null,r*.13,F.teal);dot(g,x,y,r*1.015,null,r*.05,F.gold)}};

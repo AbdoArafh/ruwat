@@ -666,6 +666,19 @@ How Ruwat was made: what we tried, what went wrong, what we chose and why. Newes
 
 ![Page 300 in our own hand](pictures/60-our-hand.png)
 
+## 61. Turquoise: an opening, headings and ayah numbers of our own
+
+- **Request:** decoration for our mushaf, inspired by the first Madinah mushaf: only the first two pages, the surah headings and the ayah numbers.
+- **First try:** it also had side borders and bars above and below. That was more than was asked, so they were taken out. Every other page keeps the plain margins.
+- **Taken as inspiration:** lapis and turquoise fields under small white flowers, gold outlines, a row of pointed arches, a domed plaque with the name. **Ours:** every shape, the plan that fits a phone, and the riwayah and page in the lower plaque. Nothing was traced, and it is all drawn by code.
+- **Ayah numbers:** a turquoise ring between gold lines with a bud above and below. This works in our own mushaf. The printed mushafs keep the markers of their print, in gold.
+- **What went wrong:** the first flowers looked like wallpaper, so they now grow on scrolls that run into each other. The headings were flat gold, and now carry the same flowers. On wide screens the plaque ran over the border.
+- **Speed:** the first page took 449 ms to draw on the test computer. The pattern repeats, so each piece is now drawn once and placed again: 116 ms.
+- **Where:** settings, as a sixth style. Plain stays the default.
+- **Tested:** in a desktop browser at phone, wide and half-height sizes, white, sepia and dark, with a printed mushaf too. Not on a real phone.
+
+![Our mushaf in turquoise: Al-Fatihah, the last page, and the start of Al Imran](pictures/61-firuzi.png)
+
 ## Numbers for posts
 
 | | |
